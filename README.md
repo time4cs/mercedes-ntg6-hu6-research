@@ -6,7 +6,7 @@ Can Apple CarPlay and Android Auto use the full width of the factory NTG6 displa
 
 ## Help build an open-source solution
 
-**First research target — W213 facelift, 12.3-inch display, HU6 API 081.** Reports for API 080, FreshUp 3.7 and FreshUp 4 are welcome. Record the full build separately. Partial-width results help establish a baseline.
+**All Mercedes-Benz models equipped with MBUX NTG6 (HU6) are in scope.** We welcome reports from every vehicle series, display size and software version. Fullscreen compatibility must be verified for each configuration. Partial-width results help establish a baseline.
 
 - [Submit a projection measurement](https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=projection.md) for one platform, or [discuss an observation](https://github.com/time4cs/mercedes-ntg6-hu6-research/discussions).
 - [Compare public projects](research/public-projects.md) and see what evidence would establish native fullscreen support.
@@ -34,7 +34,7 @@ Start with the [Dataset A and B comparison](research/comparative-analysis.md). T
 - [Embedded resources](research/embedded-resources.md) summarizes why neither resource can be attributed to a fullscreen patch.
 - [Display architecture](research/display-architecture.md) explains how to measure visible content.
 - [Persistence and recovery](research/persistence-and-recovery.md) separates restart behavior from complete restoration.
-- [Research roadmap](research/research-roadmap.md) includes a report template for the W213 facelift with HU6 API 081 and a 12.3-inch display.
+- [Research roadmap](research/research-roadmap.md) includes a report template for any NTG6 / HU6 configuration.
 
 ## Working hypothesis for native fullscreen
 
