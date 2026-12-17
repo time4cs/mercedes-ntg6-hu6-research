@@ -2,6 +2,8 @@
 
 Start with the W213 facelift, HU6 API 081 and 12.3-inch display. This is a target configuration without a confirmed fullscreen result.
 
+For the first comparison, prioritize cars where both wired platforms already work with factory smartphone integration. The question is whether more of the screen can show useful content. Record left and right margins separately and distinguish black bars from a factory sidebar. Keep reports involving newly enabled phone integration in a separate group.
+
 1. **Establish a baseline.** Collect a redacted factory observation for each platform with phone OS, connection mode and visible bounds.
 2. **Compare rendering.** Use the [display model](display-architecture.md) to distinguish extra visible content from scaling. Seek comparable observations for API 080.
 3. **Separate the platforms.** Look for reports where only one platform changes. Check whether documented configuration differences alone explain the change.

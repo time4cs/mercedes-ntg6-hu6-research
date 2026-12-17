@@ -14,3 +14,5 @@ The contributor examined the contents of the two largest embedded .NET resources
 High entropy is consistent with compression, encryption or custom packaging. These measurements cannot distinguish them. Text searches do not cover every binary encoding of a number.
 
 Elsewhere in the application, the review found fullscreen state and hashing references. No evidence connects either resource to a specific projection platform. Neither resource can be identified as a fullscreen patch from this evidence.
+
+A [later observation of the running desktop application](macos-bench.md#a-separate-desktop-observation) covered reopening a panel with no vehicle attached. It did not determine when these resources are loaded.

@@ -23,6 +23,10 @@ python3 tools/viewport.py 1280 720 960 720
 
 The calculation assumes rectangular bounds. It cannot infer stream resolution, cropping or distortion.
 
+## Disconnected bench tests
+
+[Read the macOS and Windows ARM64 observations](research/macos-bench.md). Windows detected the generic USB test devices, while the application still reported no board. A separate panel-reopen test did not identify a fullscreen patch. Neither experiment measured projection on a vehicle.
+
 ## Independent static analysis
 
 Start with the [Dataset A and B comparison](research/comparative-analysis.md). The two reviews suggest separate tracking of Android Auto and CarPlay fullscreen state. They leave open whether the platforms share a renderer.
