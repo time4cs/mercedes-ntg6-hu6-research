@@ -33,6 +33,19 @@ Can Apple CarPlay and Android Auto use the full width of the factory NTG6 displa
 
 ## Help build an open-source solution
 
+Choose a task below or [browse all open issues](https://github.com/time4cs/mercedes-ntg6-hu6-research/issues). Comment on an issue before starting so other contributors can coordinate with you.
+
+| What you can contribute | Where to start | Equipment |
+| --- | --- | --- |
+| Python tests | [#1 Test viewport calculations](https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/1) · Good first issue | Python only |
+| Technical illustration | [#2 Show cropping, stretching and full width](https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/2) · Good first issue | Drawing tools only |
+| Python development | [#3 Validate measurement reports offline](https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/3) | Python only |
+| Apple CarPlay observations | [#4 Record a wired baseline](https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/4) | Existing wired CarPlay setup |
+| Android Auto observations | [#5 Record a wired baseline](https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/5) | Existing wired Android Auto setup |
+| Comparative analysis | [#6 Compare both platforms on one display](https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/6) | Matched reports or both phones |
+
+See [how to contribute](CONTRIBUTING.md) for an example. No task above requires flashing a board or changing vehicle settings.
+
 We welcome reports for every display size and software version. Record the HU6 build and screen dimensions separately for Apple CarPlay and Android Auto. Partial-width results help establish a baseline.
 
 - [Submit a projection measurement](https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=projection.md) for one platform, or [discuss an observation](https://github.com/time4cs/mercedes-ntg6-hu6-research/discussions).
