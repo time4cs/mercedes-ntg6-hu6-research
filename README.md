@@ -2,7 +2,16 @@
 
 Can Apple CarPlay and Android Auto use the full width of the factory NTG6 display without aftermarket hardware? This independent community project collects reproducible evidence for each platform separately.
 
-**Status — open question.** No standard coding procedure or compatible HU6 build has been verified here. The first contribution is a reproducible fingerprint of a microcontroller image.
+**Status — open question.** No standard coding procedure or compatible HU6 build has been verified here. Two contributor reports describe separate Windows applications. Neither establishes which changes are necessary on a vehicle.
+
+## Independent static analysis
+
+Start with the [Dataset A and B comparison](research/comparative-analysis.md). The two reviews suggest separate tracking of Android Auto and CarPlay fullscreen state. They leave open whether the platforms share a renderer.
+
+- [Embedded resources](research/embedded-resources.md) summarizes why neither resource can be attributed to a fullscreen patch.
+- [Display architecture](research/display-architecture.md) explains how to measure visible content.
+- [Persistence and recovery](research/persistence-and-recovery.md) separates restart behavior from complete restoration.
+- [Research roadmap](research/research-roadmap.md) includes a report template for the W213 facelift with HU6 API 081 and a 12.3-inch display.
 
 ## Working hypothesis for native fullscreen
 
@@ -23,9 +32,9 @@ The contributor found references to width checks, RemoteUI, separate binary chan
 
 The reported setup requires a **Raspberry Pi Pico 2 W (RP2350)**. The offline Python tools require no board. The exact board requirement and the need for additional hardware during everyday projection remain unverified.
 
-Sample 001 contains DHCP references. Its [UF2 header report](research/firmware-analysis.md) records 683,008 bytes and 1,334 blocks. SHA-256 for the complete file is `4852550fc39ee61fd7b031db52619ed85b7b88761629360673b02dff7f54e100`.
+The [UF2 review](research/firmware-analysis.md) found RP2350 family headers and DHCP references. The board model and behavior remain unverified.
 
-The contributor reports USB Ethernet, saved hotspot settings, automatic Wi-Fi reconnection, communication with HU6 and Windows, and privileged access management. A reported message suggests USB activity may occur without Wi-Fi. Static strings cannot establish what happens on connection. The firmware is excluded from this repository.
+The contributor reports USB Ethernet, saved hotspot settings, automatic Wi-Fi reconnection, communication with HU6 and Windows, and privileged access management. A reported message suggests USB activity may occur without Wi-Fi. Static strings cannot establish what happens on connection.
 
 **Recovery remains unverified.** The contributor reports a workflow involving persistent root and an irreversible Pico OTP secure boot option. License backups, system archives and individual rollback controls do not establish full recovery after a failed modification. Do not assume that connecting the board is read-only.
 
@@ -43,9 +52,9 @@ The contributor reports USB Ethernet, saved hotspot settings, automatic Wi-Fi re
 - [Study USB architecture](research/usb-architecture.md) and check the CDC-ECM hypothesis.
 - [Review UF2 evidence](research/firmware-analysis.md) for RP2350 and the proposed Raspberry Pi Pico 2 W platform.
 
-## Reproduce the metadata
+## Offline metadata tools
 
-Use Python 3.8+ with a local file you are authorized to inspect. Both tools use the standard library and read files offline.
+Use Python 3.8+ with a local file you are authorized to inspect. Both tools use the standard library and read files offline. Keep file hashes and exact sizes private.
 
 ```sh
 python3 tools/firmware-info.py sample.uf2

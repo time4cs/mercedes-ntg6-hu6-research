@@ -4,7 +4,7 @@ CDC-ECM is a candidate Ethernet-over-USB interface. Its presence would establish
 
 For each authorized bench observation, record the host, peripheral, interface class and subclass, and whether the operating system reports a network interface. Compare against the [USB-IF document library](https://www.usb.org/documents). Keep each device pair separate so a development board observation cannot be mistaken for a factory phone connection.
 
-No descriptors have been verified for sample 001. Share a sanitized summary only.
+No descriptors have been verified for the reviewed image. Share a sanitized summary only.
 
 ## Open questions about data flow
 
