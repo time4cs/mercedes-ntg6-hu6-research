@@ -4,9 +4,36 @@ Can Apple CarPlay and Android Auto use the full width of the factory NTG6 displa
 
 **Status — open question.** No standard coding procedure or compatible HU6 build has been verified here. Contributor reports describe separate Windows applications. None establishes which changes are necessary on a vehicle.
 
+## Mercedes-Benz model index for MBUX NTG6 / HU6
+
+**Every Mercedes-Benz vehicle equipped with NTG6 / HU6 is in scope, including models absent from this list.** The table gives approximate model years to help owners find their series. Equipment varies by market, build date and options. A model code or year alone cannot confirm the installed head unit or fullscreen support.
+
+| Family | Model | Series codes | Approximate years to check |
+| --- | --- | --- | --- |
+| Compact | A-Class hatchback / sedan | W177 / V177 | From 2018 |
+| Compact | B-Class | W247 | From 2018 |
+| Compact | CLA Coupé / Shooting Brake | C118 / X118 | From 2019 |
+| SUV | GLA | H247 | From 2020 |
+| SUV | GLB | X247 | From 2019 |
+| SUV | GLC / GLC Coupé | X253 / C253 | Facelift, 2019–2023 |
+| SUV | GLE / GLE Coupé | V167 / C167 | From 2018–2019 |
+| SUV | GLS | X167 | From 2019 |
+| Passenger car | E-Class sedan / estate | W213 / S213 | Facelift, 2020–2023 |
+| Passenger car | E-Class Coupé / Cabriolet | C238 / A238 | Facelift, 2020–2023 |
+| Passenger car | CLS | C257 | Varies by model year |
+| Performance | Mercedes-AMG GT 4-Door Coupé | X290 | Varies by model year |
+| Mercedes-EQ | EQA / EQB | H243 / X243 | From 2021 |
+| Mercedes-EQ | EQC | N293 | 2019–2023 |
+| Mercedes-EQ | EQV | W447 | From 2020 |
+| Van | V-Class | W447 | Check equipment |
+| Van | Sprinter | W907 / W910 | From 2018, check equipment |
+| Van | T-Class / Citan / EQT | W420 | Check equipment |
+
+“From” marks an approximate starting point. Later revisions may use a different infotainment generation. Check the installed system before comparing results. See the [HU6 compatibility matrix](research/firmware-compatibility.md) for measured evidence.
+
 ## Help build an open-source solution
 
-**All Mercedes-Benz models equipped with MBUX NTG6 (HU6) are in scope.** We welcome reports from every vehicle series, display size and software version. Fullscreen compatibility must be verified for each configuration. Partial-width results help establish a baseline.
+We welcome reports for every display size and software version. Record the HU6 build and screen dimensions separately for Apple CarPlay and Android Auto. Partial-width results help establish a baseline.
 
 - [Submit a projection measurement](https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=projection.md) for one platform, or [discuss an observation](https://github.com/time4cs/mercedes-ntg6-hu6-research/discussions).
 - [Compare public projects](research/public-projects.md) and see what evidence would establish native fullscreen support.
