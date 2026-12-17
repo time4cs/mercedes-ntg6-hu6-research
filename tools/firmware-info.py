@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Compute a file fingerprint locally."""
 import argparse
 import hashlib

@@ -1,8 +1,27 @@
-# Mercedes-Benz MBUX NTG6 / HU6 Research
+# Mercedes-Benz MBUX NTG6 / HU6 — Fullscreen Apple CarPlay & Android Auto
 
 Can Apple CarPlay and Android Auto use the full width of the factory NTG6 display without aftermarket hardware? This independent community project collects reproducible evidence for each platform separately.
 
-**Status — open question.** No standard coding procedure or compatible HU6 build has been verified here. Two contributor reports describe separate Windows applications. Neither establishes which changes are necessary on a vehicle.
+**Status — open question.** No standard coding procedure or compatible HU6 build has been verified here. Contributor reports describe separate Windows applications. None establishes which changes are necessary on a vehicle.
+
+## Help build an open-source solution
+
+**First research target — W213 facelift, 12.3-inch display, HU6 API 081.** Reports for API 080, FreshUp 3.7 and FreshUp 4 are welcome. Record the full build separately. Partial-width results help establish a baseline.
+
+- [Submit a projection measurement](https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=projection.md) for one platform, or [discuss an observation](https://github.com/time4cs/mercedes-ntg6-hu6-research/discussions).
+- [Compare public projects](research/public-projects.md) and see what evidence would establish native fullscreen support.
+- [Read the fullscreen state analysis](research/fullscreen-state.md) to distinguish a selected option from a measured result.
+
+### Measure visible screen coverage offline
+
+Measure the active panel and visible projection rectangle in the same units on a front-facing photo. Pass panel width, panel height, visible width and visible height in that order. This synthetic example leaves a quarter of the panel width outside projection.
+
+```sh
+python3 tools/viewport.py 1280 720 960 720
+# Width 75.00% | Height 100.00% | Rectangular area 75.00%
+```
+
+The calculation assumes rectangular bounds. It cannot infer stream resolution, cropping or distortion.
 
 ## Independent static analysis
 
@@ -68,3 +87,7 @@ The parser checks block framing and summarizes headers. It cannot certify comple
 Engineers, researchers and owners can start with one [redacted observation](CONTRIBUTING.md). Partial-width results are useful too. See [security reporting](SECURITY.md) before sharing.
 
 This project is independent of Mercedes-Benz. Work only on authorized hardware in a controlled environment. Third-party firmware remains subject to its original ownership and licensing terms.
+
+## License scope
+
+The [MIT License](tools/LICENSE) applies only to original Python source files in `tools/`. Firmware, research documents and third-party materials are excluded. This project grants no rights to redistribute third-party firmware.

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Summarize UF2 headers without extracting or running payloads."""
 import argparse
 import collections
