@@ -2,6 +2,8 @@
 
 Can Apple CarPlay and Android Auto use the full width of the factory NTG6 display without aftermarket hardware? This independent community project collects reproducible evidence for each platform separately.
 
+**Project website:** <https://time4cs.github.io/mercedes-ntg6-hu6-research/>
+
 **Status — open question.** No standard coding procedure or compatible HU6 build has been verified here. Contributor reports describe separate Windows applications. None establishes which changes are necessary on a vehicle.
 
 ## Mercedes-Benz model index for MBUX NTG6 / HU6

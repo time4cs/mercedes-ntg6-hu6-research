@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercedes-Benz MBUX NTG6 / HU6 — Open-Source Fullscreen CarPlay &amp; Android Auto Research</title>
+<meta name="description" content="Independent, community-driven research into native fullscreen Apple CarPlay and Android Auto on Mercedes-Benz MBUX NTG6 (HU6). Open-source measurement tools, configuration analysis, and reproducible, responsibly-disclosed methods — no paid activation, no exploit code.">
+<meta name="keywords" content="Mercedes NTG6, HU6, MBUX, fullscreen CarPlay, fullscreen Android Auto, native fullscreen, Apple CarPlay, Android Auto, open source, reverse engineering, RemoteUI, aap.ini, carplay25.ini, W213, W177, W247, C118, H247, X247, X253, V167, X167, C257, C238, A238, EQA, EQB, EQC, EQV, V-Class, Sprinter, infotainment, head unit, 1920, 1280, projection">
+<link rel="canonical" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/">
+<meta name="robots" content="index, follow">
+<meta name="author" content="mercedes-ntg6-hu6-research contributors">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mercedes-Benz MBUX NTG6 / HU6 — Open-Source Fullscreen CarPlay &amp; Android Auto Research">
+<meta property="og:description" content="Community research into native fullscreen Apple CarPlay and Android Auto on Mercedes-Benz MBUX NTG6 (HU6). Open-source tools and reproducible methods — no paid activation, no exploit code.">
+<meta property="og:url" content="https://time4cs.github.io/mercedes-ntg6-hu6-research/">
+<meta property="og:site_name" content="Mercedes NTG6 / HU6 Research">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Mercedes-Benz MBUX NTG6 / HU6 — Open-Source Fullscreen CarPlay &amp; Android Auto">
+<meta name="twitter:description" content="Open-source research into native fullscreen projection on Mercedes-Benz NTG6 / HU6.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Mercedes-Benz MBUX NTG6 / HU6 — Open-Source Fullscreen CarPlay & Android Auto Research",
+  "description": "Independent community research into native fullscreen Apple CarPlay and Android Auto on Mercedes-Benz MBUX NTG6 (HU6), with open-source measurement tools and reproducible methods.",
+  "about": ["Mercedes-Benz MBUX NTG6", "HU6 head unit", "Apple CarPlay", "Android Auto", "native fullscreen projection"],
+  "keywords": "Mercedes NTG6, HU6, MBUX, fullscreen CarPlay, fullscreen Android Auto, open source",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/time4cs/mercedes-ntg6-hu6-research",
+  "url": "https://time4cs.github.io/mercedes-ntg6-hu6-research/"
+}
+</script>
+
+<style>
+  :root { --fg:#16181d; --muted:#5a6270; --bg:#ffffff; --card:#f5f7fa; --accent:#0b63c4; --line:#e3e7ee; }
+  @media (prefers-color-scheme: dark){ :root{ --fg:#e6e9ef; --muted:#9aa4b2; --bg:#0d1117; --card:#161b22; --accent:#4c9bf0; --line:#262c36; } }
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+  .wrap{max-width:860px;margin:0 auto;padding:32px 20px 72px}
+  header h1{font-size:30px;line-height:1.25;margin:0 0 10px}
+  .lede{font-size:18px;color:var(--muted);margin:0 0 20px}
+  .cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600}
+  .cta.secondary{background:transparent;color:var(--accent);border:1px solid var(--accent);margin-left:8px}
+  h2{font-size:21px;margin:34px 0 10px;padding-top:10px;border-top:1px solid var(--line)}
+  a{color:var(--accent)}
+  ul{padding-left:20px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:620px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .card h3{margin:0 0 6px;font-size:16px}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  .models{columns:2;font-size:14px;color:var(--muted)}
+  @media(max-width:620px){.models{columns:1}}
+  code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:13px}
+  .note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--muted);font-size:14px}
+  footer{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Mercedes-Benz MBUX NTG6 / HU6 — Open-Source Fullscreen Apple CarPlay &amp; Android Auto Research</h1>
+  <p class="lede">An independent, community-driven project investigating whether Apple CarPlay and Android Auto can use the <strong>full width of the factory NTG6 display</strong> — openly, reproducibly, and without paid activation.</p>
+  <a class="cta" href="https://github.com/time4cs/mercedes-ntg6-hu6-research">View the project on GitHub</a>
+  <a class="cta secondary" href="https://github.com/time4cs/mercedes-ntg6-hu6-research/discussions">Join the discussion</a>
+</header>
+
+<p><strong>Status — open question.</strong> No standard coding procedure or compatible HU6 build has been independently verified here. Commercial tools charge €150–350 for fullscreen activation; this project exists so the method can be understood, documented and shared freely, the way the BMW community already did for its infotainment platform.</p>
+
+<h2>What this project publishes</h2>
+<div class="grid">
+  <div class="card"><h3>Configuration analysis</h3><p>The Android Auto (<code>aap.ini</code>, <code>aap39.ini</code>) and Apple CarPlay (<code>carplay25.ini</code>) projection fields, and the reported width change from 1280 to 1920.</p></div>
+  <div class="card"><h3>A method to find the change</h3><p>A reversible <em>config-only test</em> first, then an offline binary diff of the RemoteUI rendering component to locate exactly what a patch changes.</p></div>
+  <div class="card"><h3>Open-source tools</h3><p>Offline Python helpers: a fullscreen config generator, a binary-diff tool, a projection-coverage calculator and UF2 inspectors.</p></div>
+  <div class="card"><h3>Prior public research</h3><p>Citations to the responsibly-disclosed MBUX security research and to exploit-free open-source projection projects.</p></div>
+</div>
+
+<h2>Research documents</h2>
+<ul>
+  <li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/finding-the-fullscreen-change.md">Finding the fullscreen change</a> — the contributor method (config-only test + binary diff)</li>
+  <li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/remoteui-and-config.md">RemoteUI and projection configuration</a> — fields, filesystem layout, hypotheses</li>
+  <li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/root-and-fullscreen-architecture.md">Two-phase architecture</a> — privileged access vs. the fullscreen change</li>
+  <li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/prior-research-and-references.md">Prior public research &amp; references</a> — disclosed security work and open projects</li>
+  <li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/firmware-compatibility.md">HU6 compatibility matrix</a> — measured evidence by build and display</li>
+  <li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/display-architecture.md">Display architecture</a> &amp; <a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/public-projects.md">public projects</a></li>
+</ul>
+
+<h2>Which Mercedes-Benz models use MBUX NTG6 / HU6?</h2>
+<p>Every Mercedes-Benz vehicle equipped with NTG6 / HU6 is in scope. Equipment varies by market, build date and options — a model code alone cannot confirm the head unit.</p>
+<div class="models">
+A-Class W177 / V177 · B-Class W247 · CLA C118 / X118 · GLA H247 · GLB X247 · GLC X253 / C253 · GLE V167 / C167 · GLS X167 · E-Class W213 / S213 · E-Class Coupé C238 / Cabrio A238 · CLS C257 · AMG GT 4-Door X290 · EQA H243 · EQB X243 · EQC N293 · EQV W447 · V-Class W447 · Sprinter W907 / W910 · T-Class / Citan / EQT W420
+</div>
+
+<h2>Contribute</h2>
+<p>Automotive, embedded and security developers, and owners, are welcome. The most valuable contribution is a <strong>config-only test result</strong> or a <strong>redacted binary-diff summary</strong> for a specific build. No paid activation, no exploit code, and no third-party firmware is published here.</p>
+<ul>
+  <li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues">Open issues</a> — including good first issues that need no car</li>
+  <li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/CONTRIBUTING.md">How to contribute</a> · <a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/SECURITY.md">Security reporting</a></li>
+</ul>
+
+<p class="note"><strong>Disclaimer.</strong> This project is independent and not affiliated with or endorsed by Mercedes-Benz. Work only on hardware you own, in a controlled environment. The project documents architecture and methods at a reference level and does not publish exploit code, payloads or third-party firmware. Potential vulnerabilities should be handled through responsible disclosure.</p>
+
+<footer>
+  Open-source under the <a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/tools/LICENSE">MIT License</a> for original tools. ·
+  <a href="https://github.com/time4cs/mercedes-ntg6-hu6-research">github.com/time4cs/mercedes-ntg6-hu6-research</a>
+</footer>
+</div>
+</body>
+</html>

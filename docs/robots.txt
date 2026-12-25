@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://time4cs.github.io/mercedes-ntg6-hu6-research/sitemap.xml
