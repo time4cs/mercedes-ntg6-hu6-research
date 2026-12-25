@@ -1,0 +1,60 @@
+{
+  "updated": "2026-12-25",
+  "headline": "Mechanism documented. Waiting on a verified config-only result from a real car.",
+  "phases": [
+    {
+      "name": "Map the projection configuration fields",
+      "pct": 90,
+      "state": "prog"
+    },
+    {
+      "name": "Document the two-phase architecture (access vs change)",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Publish offline analysis tools",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Cite prior public security research & CVEs",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Confirmed config-only fullscreen on a known build",
+      "pct": 10,
+      "state": "open"
+    },
+    {
+      "name": "Redacted binary diff of the fullscreen change",
+      "pct": 5,
+      "state": "open"
+    },
+    {
+      "name": "CarPlay projection fields confirmed",
+      "pct": 20,
+      "state": "open"
+    },
+    {
+      "name": "Openly licensed, reproducible method both platforms",
+      "pct": 15,
+      "state": "open"
+    }
+  ],
+  "have": [
+    "Reported Android Auto values (width 1280\u21921920, density 360\u2192240, actualDensity 300\u2192200, aspect 1.5\u21921.0)",
+    "Two-phase model: access (Layer A) vs the fullscreen change (Layer B)",
+    "Offline tools: fullscreen_config.py, viewport.py, remoteui_diff.py",
+    "Prior research cited: Kaspersky/Securelist, Keen Lab, 13 CVEs incl. CVE-2023-34404 + Polkit CVE-2021-4034",
+    "Exploit-free alternative route documented (external projection device)",
+    "Structured measurement report form for community data"
+  ],
+  "missing": [
+    "A confirmed config-only result on a named build (does config alone widen it?)",
+    "A redacted binary-diff summary showing exactly what the fullscreen patch changes",
+    "Confirmation of the CarPlay config fields and resolutions",
+    "Per-build compatibility data (which builds accept the change)"
+  ]
+}
