@@ -9,24 +9,24 @@
 - Stock phone projection is narrower than the panel. Reported Android Auto change to go full width:
   displayWidth 1280 to 1920, density 360 to 240, actualDensity 300 to 200, pixelAspectRatio 1.5 to 1.0.
 - Android Auto config files: aap.ini, aap39.ini. Apple CarPlay config file: carplay25.ini.
-- Fullscreen has two layers: (A) write access to the head unit, which rests on already-published
-  vulnerabilities and may be patched on newer builds; (B) the fullscreen change itself (config values and,
-  on some builds, a small binary patch to the UI rendering component).
-- Status: no verified, openly licensed coding-only method is published yet. The project is waiting on a
-  confirmed config-only result and a redacted binary diff from a real car.
-- Exploit-free alternative: run open-source projection software (e.g. hudiy, open-headunit) on an external
-  device, without modifying the factory head unit.
-- Commercial activation reportedly costs 150 to 350 euros; this project exists to make the method free.
+- Two layers: (A) write access to the head unit (rests on already-published vulnerabilities, may be patched
+  on newer builds); (B) the fullscreen change itself (config values and, on some builds, a small binary patch).
+- Status: no verified, openly licensed coding-only method is published yet. Waiting on a confirmed config-only
+  result and a redacted binary diff from a real car.
+- Exploit-free alternative: run open-source projection software on an external device.
+- Commercial activation reportedly costs 150 to 350 euros; this project makes the method free.
 
-## Pages
+## Languages
+English (https://time4cs.github.io/mercedes-ntg6-hu6-research/), Deutsch (https://time4cs.github.io/mercedes-ntg6-hu6-research/de/), Français (https://time4cs.github.io/mercedes-ntg6-hu6-research/fr/), Italiano (https://time4cs.github.io/mercedes-ntg6-hu6-research/it/), Español (https://time4cs.github.io/mercedes-ntg6-hu6-research/es/), Română (https://time4cs.github.io/mercedes-ntg6-hu6-research/ro/), Русский (https://time4cs.github.io/mercedes-ntg6-hu6-research/ru/)
+
+## Key pages (English)
 - Home: https://time4cs.github.io/mercedes-ntg6-hu6-research/
 - Android Auto full screen: https://time4cs.github.io/mercedes-ntg6-hu6-research/android-auto-fullscreen.html
 - Apple CarPlay full screen: https://time4cs.github.io/mercedes-ntg6-hu6-research/carplay-fullscreen.html
-- How it works and tools required: https://time4cs.github.io/mercedes-ntg6-hu6-research/how-it-works.html
+- How it works and tools: https://time4cs.github.io/mercedes-ntg6-hu6-research/how-it-works.html
 - Live status: https://time4cs.github.io/mercedes-ntg6-hu6-research/status.html
-- Source repository: https://github.com/time4cs/mercedes-ntg6-hu6-research
+- Repository: https://github.com/time4cs/mercedes-ntg6-hu6-research
 
-## Models in scope (MBUX NTG6 / HU6)
+## Models (MBUX NTG6 / HU6)
 A-Class W177, B-Class W247, CLA C118, CLA Shooting Brake X118, GLA H247, GLB X247, GLC X253, GLE V167,
-GLS X167, E-Class W213 (and C238/A238), CLS C257, AMG GT X290, EQA H243, EQB X243, EQC N293,
-V-Class/EQV W447, Sprinter W907. Every Mercedes-Benz with NTG6/HU6 is in scope; equipment varies by build.
+GLS X167, E-Class W213, CLS C257, AMG GT X290, EQA H243, EQB X243, EQC N293, V-Class/EQV W447, Sprinter W907.

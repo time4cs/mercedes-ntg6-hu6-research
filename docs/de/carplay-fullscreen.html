@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apple CarPlay Vollbild auf Mercedes (NTG6 / HU6) — Open-Source-Forschung</title>
+<meta name="description" content="Apple CarPlay Vollbild auf Mercedes MBUX NTG6 / HU6: was über die CarPlay-Projektionskonfiguration bekannt ist, die offenen Lücken, die Tools und wie man am eigenen Fahrzeug testet. Open Source, ohne Bezahlfreischaltung.">
+<meta name="keywords" content="Apple CarPlay Vollbild Mercedes, CarPlay Vollbild NTG6, MBUX CarPlay Breitbild, carplay25.ini, HU6, Open Source">
+<link rel="canonical" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/de/carplay-fullscreen.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Apple CarPlay Vollbild auf Mercedes (NTG6 / HU6) — Open-Source-Forschung">
+<meta property="og:description" content="Apple CarPlay Vollbild auf Mercedes MBUX NTG6 / HU6: was über die CarPlay-Projektionskonfiguration bekannt ist, die offenen Lücken, die Tools und wie man am eigenen Fahrzeug testet. Open Source, ohne Bezahlfreischaltung.">
+<meta property="og:url" content="https://time4cs.github.io/mercedes-ntg6-hu6-research/de/carplay-fullscreen.html">
+<meta property="og:site_name" content="Mercedes NTG6 / HU6 Fullscreen Research">
+<meta property="og:locale" content="de">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Apple CarPlay Vollbild auf Mercedes (NTG6 / HU6) — Open-Source-Forschung">
+<meta name="twitter:description" content="Apple CarPlay Vollbild auf Mercedes MBUX NTG6 / HU6: was über die CarPlay-Projektionskonfiguration bekannt ist, die offenen Lücken, die Tools und wie man am eigenen Fahrzeug testet. Open Source, ohne Bezahlfreischaltung.">
+<link rel="alternate" hreflang="en" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/carplay-fullscreen.html">
+<link rel="alternate" hreflang="de" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/de/carplay-fullscreen.html">
+<link rel="alternate" hreflang="fr" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/fr/carplay-fullscreen.html">
+<link rel="alternate" hreflang="it" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/it/carplay-fullscreen.html">
+<link rel="alternate" hreflang="es" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/es/carplay-fullscreen.html">
+<link rel="alternate" hreflang="ro" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/ro/carplay-fullscreen.html">
+<link rel="alternate" hreflang="ru" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/ru/carplay-fullscreen.html">
+<link rel="alternate" hreflang="x-default" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/carplay-fullscreen.html">
+<link rel="stylesheet" href="/mercedes-ntg6-hu6-research/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Apple CarPlay Vollbild auf Mercedes (NTG6 / HU6) — Open-Source-Forschung", "url": "https://time4cs.github.io/mercedes-ntg6-hu6-research/de/carplay-fullscreen.html", "inLanguage": "de", "datePublished": "2026-12-25"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://time4cs.github.io/mercedes-ntg6-hu6-research/de/index.html"}, {"@type": "ListItem", "position": 2, "name": "Apple CarPlay Vollbild auf Mercedes", "item": "https://time4cs.github.io/mercedes-ntg6-hu6-research/de/carplay-fullscreen.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kann man Apple CarPlay auf einem Mercedes NTG6 auf Vollbild bringen?", "acceptedAnswer": {"@type": "Answer", "text": "Der Mechanismus dürfte dem von Android Auto entsprechen: eine Änderung der CarPlay-Projektionskonfiguration plus, auf manchen Builds, eine UI-Rendering-Änderung. Öffentliche CarPlay-Daten sind spärlicher. Hier ist noch keine verifizierte, offen lizenzierte Methode veröffentlicht."}}, {"@type": "Question", "name": "In welcher Datei stehen die CarPlay-Projektionseinstellungen?", "acceptedAnswer": {"@type": "Answer", "text": "Berichte verweisen auf eine CarPlay-Konfigurationsdatei (carplay25.ini) auf der Head-Unit. Die genauen Auflösungen und ob die Konfiguration allein genügt, müssen pro Build noch bestätigt werden."}}, {"@type": "Question", "name": "Gibt es einen exploit-freien Weg zu CarPlay-Vollbild?", "acceptedAnswer": {"@type": "Answer", "text": "Ja — Open-Source-Projektionssoftware (etwa auf einem Raspberry Pi mit CarPlay-Dongle) auf einem externen Gerät betreiben, in einer Auflösung, die Sie steuern, ohne die werkseitige Head-Unit zu verändern."}}]}</script>
+</head>
+<body>
+<nav class="nav"><div class="nav-inner">
+<a class="brand" href="/mercedes-ntg6-hu6-research/de/index.html"><span class="dot"></span>NTG6&nbsp;·&nbsp;HU6</a>
+<div class="nav-links"><a class="" href="/mercedes-ntg6-hu6-research/de/index.html">Start</a><a class="" href="/mercedes-ntg6-hu6-research/de/android-auto-fullscreen.html">Android Auto</a><a class="active" href="/mercedes-ntg6-hu6-research/de/carplay-fullscreen.html">CarPlay</a><a class="" href="/mercedes-ntg6-hu6-research/how-it-works.html">So funktioniert's</a><a class="" href="/mercedes-ntg6-hu6-research/status.html">Status</a><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research">GitHub ↗</a><span style="width:1px;height:18px;background:rgba(255,255,255,.2);margin:0 4px"></span><a class="" href="/mercedes-ntg6-hu6-research/carplay-fullscreen.html" hreflang="en" style="padding:7px 9px;text-transform:uppercase;font-size:12px">en</a><a class="active" href="/mercedes-ntg6-hu6-research/de/carplay-fullscreen.html" hreflang="de" style="padding:7px 9px;text-transform:uppercase;font-size:12px">de</a><a class="" href="/mercedes-ntg6-hu6-research/fr/carplay-fullscreen.html" hreflang="fr" style="padding:7px 9px;text-transform:uppercase;font-size:12px">fr</a><a class="" href="/mercedes-ntg6-hu6-research/it/carplay-fullscreen.html" hreflang="it" style="padding:7px 9px;text-transform:uppercase;font-size:12px">it</a><a class="" href="/mercedes-ntg6-hu6-research/es/carplay-fullscreen.html" hreflang="es" style="padding:7px 9px;text-transform:uppercase;font-size:12px">es</a><a class="" href="/mercedes-ntg6-hu6-research/ro/carplay-fullscreen.html" hreflang="ro" style="padding:7px 9px;text-transform:uppercase;font-size:12px">ro</a><a class="" href="/mercedes-ntg6-hu6-research/ru/carplay-fullscreen.html" hreflang="ru" style="padding:7px 9px;text-transform:uppercase;font-size:12px">ru</a></div>
+</div></nav>
+<main class="wrap">
+<p class="crumb"><a href="/mercedes-ntg6-hu6-research/de/index.html">Start</a> › Apple CarPlay Vollbild auf Mercedes</p>
+<section class="glass pad reveal">
+  <span class="eyebrow">Apple CarPlay · MBUX NTG6 / HU6</span>
+  <h1>Apple CarPlay Vollbild auf Mercedes</h1>
+  <p class="lede">Was über natives CarPlay-Vollbild auf NTG6 / HU6 bekannt ist, wo die offenen Lücken liegen und wie man hilft, sie zu schließen.</p>
+  <div class="btns"><a class="btn btn-primary" href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml">Messung melden</a></div>
+</section>
+<section class="glass pad">
+  <h2>Was für CarPlay bekannt ist</h2>
+  <table>
+    <tr><th>Element</th><th>Gemeldet</th><th>Hinweis</th></tr>
+    <tr><td>Feld</td><td><code>carplay25.ini</code></td><td>—</td></tr>
+    <tr><td>stock</td><td>~1280×708</td><td>1920×720</td></tr>
+    <tr><td>target</td><td class="num">1920</td><td>—</td></tr>
+  </table>
+  <p class="sub" style="margin-top:12px">Öffentliche CarPlay-Details sind spärlicher als bei Android Auto. Die CarPlay-Konfigurationsfelder zu bestätigen und ob die Konfiguration allein verbreitert, ist einer der wertvollsten offenen Beiträge.</p>
+</section>
+<section class="note warn">Hier ist noch keine verifizierte reine Software-Methode für CarPlay-Vollbild veröffentlicht, und die CarPlay-Konfiguration ist weniger dokumentiert als Android Auto. Ein CarPlay-Messbericht würde das am meisten voranbringen.</section>
+<section class="glass pad"><h2>Häufige Fragen</h2><div class="card" style="margin-bottom:12px"><h3>Kann man Apple CarPlay auf einem Mercedes NTG6 auf Vollbild bringen?</h3><p>Der Mechanismus dürfte dem von Android Auto entsprechen: eine Änderung der CarPlay-Projektionskonfiguration plus, auf manchen Builds, eine UI-Rendering-Änderung. Öffentliche CarPlay-Daten sind spärlicher. Hier ist noch keine verifizierte, offen lizenzierte Methode veröffentlicht.</p></div><div class="card" style="margin-bottom:12px"><h3>In welcher Datei stehen die CarPlay-Projektionseinstellungen?</h3><p>Berichte verweisen auf eine CarPlay-Konfigurationsdatei (carplay25.ini) auf der Head-Unit. Die genauen Auflösungen und ob die Konfiguration allein genügt, müssen pro Build noch bestätigt werden.</p></div><div class="card" style="margin-bottom:12px"><h3>Gibt es einen exploit-freien Weg zu CarPlay-Vollbild?</h3><p>Ja — Open-Source-Projektionssoftware (etwa auf einem Raspberry Pi mit CarPlay-Dongle) auf einem externen Gerät betreiben, in einer Auflösung, die Sie steuern, ohne die werkseitige Head-Unit zu verändern.</p></div></section>
+<section class="grid c2">
+  <a class="card" href="/mercedes-ntg6-hu6-research/de/android-auto-fullscreen.html"><h3>Android Auto Vollbild →</h3></a>
+  <a class="card" href="/mercedes-ntg6-hu6-research/how-it-works.html"><h3>So funktioniert's & Tools →</h3></a>
+</section>
+</main>
+<footer><div class="wrap"><div class="glass">
+<div class="foot-grid">
+<div><div class="brand" style="margin-bottom:8px"><span class="dot"></span>NTG6 · HU6 Fullscreen</div>
+<p class="sub" style="max-width:40ch;margin:0">Unabhängige Open-Source-Forschung zu nativem Vollbild für Apple CarPlay und Android Auto auf Mercedes-Benz MBUX NTG6 / HU6. Nicht mit Mercedes-Benz verbunden.</p></div>
+<div>
+<p style="margin:0 0 6px"><a href="/mercedes-ntg6-hu6-research/de/android-auto-fullscreen.html">Android Auto Vollbild</a></p>
+<p style="margin:0 0 6px"><a href="/mercedes-ntg6-hu6-research/de/carplay-fullscreen.html">Apple CarPlay Vollbild</a></p>
+<p style="margin:0 0 6px"><a href="/mercedes-ntg6-hu6-research/how-it-works.html">So funktioniert's & Tools</a></p>
+<p style="margin:0"><a href="/mercedes-ntg6-hu6-research/status.html">Live-Status</a></p>
+</div>
+<div>
+<p style="margin:0 0 6px"><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research">GitHub</a></p>
+<p style="margin:0 0 6px"><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml">Messung melden</a></p>
+<p style="margin:0"><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/SECURITY.md">Responsible disclosure</a></p>
+</div>
+</div>
+<hr class="sep"><p class="updated">Nur Dokumentation auf Referenzebene — kein Exploit-Code, keine Payloads, keine Fremd-Firmware. Arbeiten Sie nur an eigener Hardware. Zuletzt aktualisiert 2026-12-25.</p>
+</div></div></footer>
+</body></html>

@@ -44,7 +44,7 @@
     }
   ],
   "have": [
-    "Reported Android Auto values (width 1280\u21921920, density 360\u2192240, actualDensity 300\u2192200, aspect 1.5\u21921.0)",
+    "Reported Android Auto values (width 1280→1920, density 360→240, actualDensity 300→200, aspect 1.5→1.0)",
     "Two-phase model: access (Layer A) vs the fullscreen change (Layer B)",
     "Offline tools: fullscreen_config.py, viewport.py, remoteui_diff.py",
     "Prior research cited: Kaspersky/Securelist, Keen Lab, 13 CVEs incl. CVE-2023-34404 + Polkit CVE-2021-4034",

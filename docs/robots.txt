@@ -10,5 +10,7 @@ User-agent: PerplexityBot
 Allow: /
 User-agent: Google-Extended
 Allow: /
+User-agent: CCBot
+Allow: /
 
 Sitemap: https://time4cs.github.io/mercedes-ntg6-hu6-research/sitemap.xml
