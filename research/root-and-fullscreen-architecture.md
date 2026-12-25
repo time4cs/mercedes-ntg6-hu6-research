@@ -36,6 +36,15 @@ Once a shell exists, the change is at the Linux application and configuration le
 
 A separate contributor's diagnostic review found **no variant-coding toggle** for fullscreen, which points to this application-level mechanism rather than standard coding. See the [reported negative result](fullscreen-coding.md#a-reported-negative-result).
 
+### Independent corroboration
+
+A separate architectural review of how commercial enablement tools are structured — looking at the app/workflow layer, not the fullscreen rendering mechanism itself — corroborates this A/B split from another angle. It describes two distinct, non-overlapping enablement paths:
+
+- A **non-root coding path** over a diagnostic/OBD cable, which can toggle hardware-gated feature flags (for example, enabling wireless CarPlay/Android Auto) *if the vehicle already reports that hardware is present*. This path does not touch projection width or layout.
+- The **root path** described above (A), which is what the fullscreen change (B) actually depends on.
+
+This strengthens rather than contradicts the reported negative result: fullscreen is not reachable through ordinary variant coding because it sits on the other side of this split, at the application/configuration layer behind privileged access. No tool names, hosts, APIs or file contents from that review are reproduced here, consistent with this project's reference-level-only policy.
+
 ## What an open-source project still needs (no exploit required)
 
 These are the open, non-weaponized questions where contributions genuinely help:

@@ -12,6 +12,8 @@ Compare authorized read-only documentation for display geometry, layout and proj
 
 A contributor reviewed the System Activation function (reported identifier `036E`) on an HU6 unit over a diagnostic connection and reported capability and enablement entries for CarPlay, MirrorLink, CarLife, Android Auto and dashcam, but **no fullscreen CarPlay entry as a coding option**. If confirmed, this suggests fullscreen is not a variant-coding toggle on these units and is instead applied at the application and configuration level. A missing entry in one diagnostic dataset cannot rule out every build, so record the exact dataset revision and build with any such observation.
 
+A separate, independent review ([architectural corroboration](root-and-fullscreen-architecture.md#independent-corroboration)) reaches the same conclusion from the enablement-tool side: ordinary diagnostic-cable coding can toggle hardware-gated feature flags when the vehicle reports the hardware, but does not reach the projection layout layer at all.
+
 ## What the contributor observed
 
 A static review of a .NET Windows application reportedly found Bosch diagnostic and DoIP resources, support for downloading additional components, Android Auto configuration correction, width checks and a RemoteUI restart. The CarPlay references mention both a binary change and restoration. The complete binary changes were unavailable for inspection. A reference to a file or operation cannot establish that it runs on any particular HU6 build.
