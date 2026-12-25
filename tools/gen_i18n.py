@@ -6,7 +6,7 @@ import os, json, html, datetime
 BASE = "https://time4cs.github.io/mercedes-ntg6-hu6-research"
 ROOT = "/mercedes-ntg6-hu6-research/"
 REPO = "https://github.com/time4cs/mercedes-ntg6-hu6-research"
-OUT  = "/private/tmp/claude-501/s/873158557757/scratchpad/site/docs"
+OUT  = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs"))
 TODAY = datetime.date.today().isoformat()
 FORM = REPO + "/issues/new?template=measurement-report.yml"
 
@@ -506,6 +506,27 @@ S["ru"] = {
  "link_cp":"Apple CarPlay на весь экран","link_aa":"Android Auto на весь экран","link_status":"Статус в реальном времени","link_how":"Как это работает и инструменты",
 }
 
+# Accessibility labels: (skip link, menu, close menu, main navigation, breadcrumb)
+A11Y = {
+ "en":("Skip to main content","Menu","Close menu","Main navigation","Breadcrumb"),
+ "de":("Zum Hauptinhalt springen","Menü","Menü schließen","Hauptnavigation","Brotkrümelnavigation"),
+ "fr":("Aller au contenu principal","Menu","Fermer le menu","Navigation principale","Fil d’Ariane"),
+ "it":("Vai al contenuto principale","Menu","Chiudi il menu","Navigazione principale","Percorso di navigazione"),
+ "es":("Saltar al contenido principal","Menú","Cerrar el menú","Navegación principal","Ruta de navegación"),
+ "ro":("Sari la conținutul principal","Meniu","Închide meniul","Navigare principală","Cale de navigare"),
+ "ru":("Перейти к основному содержанию","Меню","Закрыть меню","Основная навигация","Навигационная цепочка"),
+ "nl":("Naar hoofdinhoud springen","Menu","Menu sluiten","Hoofdnavigatie","Kruimelpad"),
+ "pl":("Przejdź do głównej treści","Menu","Zamknij menu","Główna nawigacja","Ścieżka nawigacji"),
+ "pt":("Saltar para o conteúdo principal","Menu","Fechar o menu","Navegação principal","Caminho de navegação"),
+ "tr":("Ana içeriğe geç","Menü","Menüyü kapat","Ana gezinme","Sayfa yolu"),
+ "zh":("跳到主要内容","菜单","关闭菜单","主导航","面包屑导航"),
+ "uk":("Перейти до основного вмісту","Меню","Закрити меню","Основна навігація","Навігаційний ланцюжок"),
+ "cs":("Přejít na hlavní obsah","Menu","Zavřít menu","Hlavní navigace","Drobečková navigace"),
+ "sv":("Hoppa till huvudinnehållet","Meny","Stäng menyn","Huvudnavigering","Brödsmulor"),
+}
+def a11y(lang, key):
+    return html.escape(A11Y[lang][("skip","menu","close","nav","crumb").index(key)])
+
 def t(lang, key):
     return S.get(lang, S["en"]).get(key, S["en"][key])
 
@@ -545,9 +566,6 @@ def href(lang, kind, slug=None):
     if kind=="model":  return root_for(lang)+"models/"+slug+".html"
 def absurl(lang, kind, slug=None):
     return "https://time4cs.github.io"+href(lang,kind,slug)
-def css_href(depth):
-    return ROOT+"style.css"
-
 def hreflangs(kind, slug=None):
     """alternate links across languages for a translated page kind."""
     out = ""
@@ -557,12 +575,15 @@ def hreflangs(kind, slug=None):
     return out
 
 def head(lang, title, desc, kw, canonical, kind, slug=None, jsonld=None, cinematic=False):
-    css = ROOT+("home.css" if cinematic else "style.css")
-    extra = ""
-    if cinematic:
-        extra = ('<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">\n'
-                 '<link href="https://db.onlinewebfonts.com/c/8cb707a9b8a73f8a7403336b861c3074?family=BubbledotICG-FinePos" rel="stylesheet">\n'
-                 '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">\n')
+    # home.css is the shared theme (tokens, backdrop, header, buttons, sheet);
+    # style.css adds the content components used by interior pages.
+    sheets = ["home.css"] + ([] if cinematic else ["style.css"])
+    css = "\n".join(f'<link rel="stylesheet" href="{ROOT}{c}">' for c in sheets)
+    # The dot-matrix display face has no Cyrillic.
+    handjet = "&family=Handjet:wght@500" if (not cinematic and lang in ("ru","uk")) else ""
+    extra = (f'<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600{handjet}&display=swap" rel="stylesheet">\n'
+             '<link href="https://db.onlinewebfonts.com/c/8cb707a9b8a73f8a7403336b861c3074?family=BubbledotICG-FinePos" rel="stylesheet">\n'
+             '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">\n')
     blocks = "\n".join(f'<script type="application/ld+json">{json.dumps(j,ensure_ascii=False)}</script>' for j in (jsonld or []))
     alts = hreflangs(kind, slug) if kind in TRANSLATED else ""
     return f"""<!DOCTYPE html>
@@ -585,10 +606,12 @@ def head(lang, title, desc, kw, canonical, kind, slug=None, jsonld=None, cinemat
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{html.escape(title)}">
 <meta name="twitter:description" content="{html.escape(desc)}">
-{alts}{extra}<link rel="stylesheet" href="{css}">
+{alts}{extra}{css}
 {blocks}
 </head>
-<body{' class="home"' if cinematic else ''}>"""
+<body class="{'home' if cinematic else 'inner'}">
+<a class="skip" href="#main">{a11y(lang,'skip')}</a>
+<div class="bg" aria-hidden="true"><canvas id="bgfx"></canvas><div class="glow"></div><div class="grid"></div><div class="scrim"></div></div>"""
 
 LOGO_SVG = ('<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
             '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
@@ -596,64 +619,101 @@ LOGO_SVG = ('<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hi
             '<rect x="6" y="12" width="36" height="24" rx="5" fill="none" stroke="url(#g)" stroke-width="3"/>'
             '<rect x="12" y="17" width="24" height="14" rx="2" fill="url(#g)" opacity="0.9"/></svg>')
 
+NAV_ITEMS = [("index","nav_home"),("aa","nav_aa"),("cp","nav_cp"),("how","nav_how"),("status","nav_status")]
+
 def lang_links(kind, slug, active_lang, sheet=False):
-    cls = "lang-row" if sheet else "lang-menu"
-    idp = "" if sheet else ' id="langMenu"'
     inner = ""
     for lg in LANGS:
-        target_kind = kind if kind in TRANSLATED else "index"
-        a = " active" if lg==active_lang else ""
-        inner += f'<a class="{a.strip()}" href="{href(lg,target_kind,slug)}" hreflang="{lg}">{LANG_NAME[lg]}</a>'
-    return f'<div class="{cls}"{idp}>{inner}</div>'
+        # English-only pages: the current language points at the page itself, the others at their homepage
+        target_kind = kind if (kind in TRANSLATED or lg==active_lang) else "index"
+        cur = ' class="active" aria-current="page"' if lg==active_lang else ""
+        role = "" if sheet else ' role="menuitem" tabindex="-1"'
+        inner += f'<a{cur}{role} href="{href(lg,target_kind,slug)}" hreflang="{lg}" lang="{lg}">{LANG_NAME[lg]}</a>'
+    label = html.escape(t(active_lang,"lang_label"))
+    if sheet:
+        return f'<div class="lang-row" role="group" aria-label="{label}">{inner}</div>'
+    return f'<div class="lang-menu" id="langMenu" role="menu" aria-label="{label}">{inner}</div>'
 
-# glass nav (inner pages)
-def nav_glass(lang, active, kind, slug=None):
-    items = [("index","nav_home"),("aa","nav_aa"),("cp","nav_cp"),("how","nav_how"),("status","nav_status")]
-    links = ""
-    for k,label in items:
-        cls = " active" if k==active else ""
-        links += f'<a class="{cls.strip()}" href="{href(lang,k,slug if k==kind else None)}">{t(lang,label)}</a>'
-    links += f'<a href="{REPO}">GitHub ↗</a>'
-    # inline language short-links
-    langsw = ""
-    for lg in LANGS:
-        tk = kind if kind in TRANSLATED else "index"
-        a = " active" if lg==active_lang_marker(lg,lang) else ""
-        langsw += f'<a class="{a.strip()}" href="{href(lg,tk,slug)}" hreflang="{lg}" style="padding:7px 9px;text-transform:uppercase;font-size:12px">{lg}</a>'
-    return f"""<nav class="nav"><div class="nav-inner">
-<a class="brand" href="{href(lang,'index')}"><span class="dot"></span>NTG6&nbsp;·&nbsp;HU6</a>
-<div class="nav-links">{links}<span style="width:1px;height:18px;background:rgba(255,255,255,.2);margin:0 4px"></span>{langsw}</div>
-</div></nav>"""
+def nav_links(lang, active):
+    out = ""
+    for k,label in NAV_ITEMS:
+        cur = ' class="active" aria-current="page"' if k==active else ""
+        out += f'<a{cur} href="{href(lang,k)}">{t(lang,label)}</a>'
+    return out
 
-def active_lang_marker(lg, lang):
-    return lang if lg==lang else None
+def header(lang, active, kind, slug=None):
+    """Floating pill header, shared by every page."""
+    return f"""<header class="hdr">
+  <a class="logo" href="{href(lang,'index')}" aria-label="NTG6 / HU6 – {html.escape(t(lang,'nav_home'))}">{LOGO_SVG}</a>
+  <nav class="navpill" aria-label="{a11y(lang,'nav')}">{nav_links(lang,active)}</nav>
+  <div class="lang">
+    <button type="button" class="signin" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu" aria-label="{html.escape(t(lang,'lang_label'))}: {lang.upper()} – {LANG_NAME[lang]}">{lang.upper()}&nbsp;<span aria-hidden="true">▾</span></button>
+    {lang_links(kind,slug,lang)}
+  </div>
+  <a class="signin desktop" href="{FORM}">{t(lang,'contribute')}</a>
+  <button type="button" class="burger" aria-label="{a11y(lang,'menu')}" aria-haspopup="dialog" aria-expanded="false" aria-controls="navSheet"><span></span><span></span></button>
+</header>"""
+
+def page_end(lang, active, kind, slug=None, extra=""):
+    """Mobile menu sheet, scripts and closing tags, shared by every page."""
+    return f"""<div class="overlay"></div>
+<div class="sheet" id="navSheet" role="dialog" aria-modal="true" aria-label="{a11y(lang,'menu')}" tabindex="-1">
+  <button type="button" class="sheet-close" aria-label="{a11y(lang,'close')}"><span aria-hidden="true">×</span></button>
+  <nav aria-label="{a11y(lang,'nav')}">{nav_links(lang,active)}</nav>
+  <a class="sheet-signin" href="{FORM}">{t(lang,'contribute')}</a>
+  {lang_links(kind,slug,lang,sheet=True)}
+</div>
+<script src="{ROOT}main.js"></script>{extra}
+</body></html>"""
+
+# ---- interior page building blocks ----
+def icon(name, brand=False):
+    return f'<i class="fa-{"brands" if brand else "solid"} fa-{name}" aria-hidden="true"></i>'
+APPLE, ANDROID = icon("apple",True), icon("android",True)
+def ico(name):  return f'<span class="ico">{icon(name)}</span>'
+def step(n):    return f'<span class="ico num-ico" aria-hidden="true">{n}</span>'
+
+def inner_top(lang, active, kind, slug, crumb, icons, eyebrow, h1, lede, below=""):
+    """Header, breadcrumb and hero of an interior page; opens <main>."""
+    avatars = "".join(f'<span class="av">{i}</span>' for i in icons)
+    return f"""<div class="topbar">{header(lang,active,kind,slug)}</div>
+<main class="wrap" id="main" tabindex="-1">
+<nav class="crumb" aria-label="{a11y(lang,'crumb')}"><a href="{href(lang,'index')}">{t(lang,'nav_home')}</a> <span aria-hidden="true">›</span> <span aria-current="page">{crumb}</span></nav>
+<section class="phero">
+  <div class="trust anim" style="--d:0.05s">{avatars}<span class="trust-pill">{eyebrow}</span></div>
+  <h1 class="anim" style="--d:0.12s">{h1}</h1>
+  {lede}
+  {below}
+</section>"""
+
+def table_wrap(label, inner):
+    return f'<div class="table-wrap" role="region" tabindex="0" aria-label="{html.escape(label)}">{inner}</div>'
 
 def footer(lang):
     return f"""<footer><div class="wrap"><div class="glass">
 <div class="foot-grid">
-<div><div class="brand" style="margin-bottom:8px"><span class="dot"></span>NTG6 · HU6 Fullscreen</div>
-<p class="sub" style="max-width:40ch;margin:0">{t(lang,'footer_tag')}</p></div>
+<div><div class="brand">NTG6 · HU6 Fullscreen</div>
+<p class="sub">{t(lang,'footer_tag')}</p></div>
 <div>
-<p style="margin:0 0 6px"><a href="{href(lang,'aa')}">{t(lang,'link_aa')}</a></p>
-<p style="margin:0 0 6px"><a href="{href(lang,'cp')}">{t(lang,'link_cp')}</a></p>
-<p style="margin:0 0 6px"><a href="{href(lang,'how')}">{t(lang,'link_how')}</a></p>
-<p style="margin:0"><a href="{href(lang,'status')}">{t(lang,'link_status')}</a></p>
+<p><a href="{href(lang,'aa')}">{t(lang,'link_aa')}</a></p>
+<p><a href="{href(lang,'cp')}">{t(lang,'link_cp')}</a></p>
+<p><a href="{href(lang,'how')}">{t(lang,'link_how')}</a></p>
+<p><a href="{href(lang,'status')}">{t(lang,'link_status')}</a></p>
 </div>
 <div>
-<p style="margin:0 0 6px"><a href="{REPO}">GitHub</a></p>
-<p style="margin:0 0 6px"><a href="{FORM}">{t(lang,'report_cta')}</a></p>
-<p style="margin:0"><a href="{REPO}/blob/main/SECURITY.md">Responsible disclosure</a></p>
+<p><a href="{REPO}">GitHub</a></p>
+<p><a href="{FORM}">{t(lang,'report_cta')}</a></p>
+<p><a href="{REPO}/blob/main/SECURITY.md">Responsible disclosure</a></p>
 </div>
 </div>
 <hr class="sep"><p class="updated">{t(lang,'footer_disc')} {t(lang,'updated')} {TODAY}.</p>
-</div></div></footer>
-</body></html>"""
+</div></div></footer>"""
 
 def faq_jsonld(qas):
     return {"@context":"https://schema.org","@type":"FAQPage",
             "mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in qas]}
 def faq_html(qas):
-    return "".join(f'<div class="card" style="margin-bottom:12px"><h3>{html.escape(q)}</h3><p>{a}</p></div>' for q,a in qas)
+    return "".join(f'<div class="card"><h3>{html.escape(q)}</h3><p>{a}</p></div>' for q,a in qas)
 
 def model_chips(lang):
     return "".join(f'<a class="chip" href="{href(lang,"model",m[0])}">{html.escape(MLABEL[m[0]])}</a>' for m in MODELS)
@@ -665,13 +725,13 @@ def write(path, parts):
         f.write("\n".join(parts))
 
 def aa_table(lang):
-    return f"""<table>
-<tr><th>{t(lang,'tbl_field')}</th><th>{t(lang,'tbl_stock')}</th><th>{t(lang,'tbl_full')}</th><th>{t(lang,'tbl_meaning')}</th></tr>
+    return table_wrap(t(lang,'aa_sec'), f"""<table>
+<tr><th scope="col">{t(lang,'tbl_field')}</th><th scope="col">{t(lang,'tbl_stock')}</th><th scope="col">{t(lang,'tbl_full')}</th><th scope="col">{t(lang,'tbl_meaning')}</th></tr>
 <tr><td><code>displayWidth</code></td><td>1280</td><td class="num">1920</td><td>{meaning(lang,0)}</td></tr>
 <tr><td><code>density</code></td><td>360</td><td class="num">240</td><td>{meaning(lang,1)}</td></tr>
 <tr><td><code>actualDensity</code></td><td>300</td><td class="num">200</td><td>{meaning(lang,2)}</td></tr>
 <tr><td><code>pixelAspectRatio</code></td><td>1.5</td><td class="num">1.0</td><td>{meaning(lang,3)}</td></tr>
-</table>"""
+</table>""")
 MEAN = {
  "en":["Projection surface width (px)","Logical pixel density","Physical scaling density","1.0 = square pixels, no stretch"],
  "de":["Projektionsbreite (px)","Logische Pixeldichte","Physische Skalierungsdichte","1.0 = quadratische Pixel, keine Streckung"],
@@ -711,33 +771,16 @@ def page_index(lang):
       {"@context":"https://schema.org","@type":"WebSite","name":"Mercedes NTG6 / HU6 Fullscreen Research","url":canonical,"description":desc,"inLanguage":lang},
       faq_jsonld(qas),
     ]
-    navlinks = ""
-    for k,label in [("index","nav_home"),("aa","nav_aa"),("cp","nav_cp"),("status","nav_status")]:
-        cls=" active" if k=="index" else ""
-        navlinks += f'<a class="{cls.strip()}" href="{href(lang,k)}">{t(lang,label)}</a>'
-    sheetlinks = ""
-    for k,label in [("index","nav_home"),("aa","nav_aa"),("cp","nav_cp"),("how","nav_how"),("status","nav_status")]:
-        cls=" active" if k=="index" else ""
-        sheetlinks += f'<a class="{cls.strip()}" href="{href(lang,k)}">{t(lang,label)}</a>'
     stats = [("#",17,"",0,"stat1_lbl"),(">",1920,"",0,"stat2_lbl"),("*",2,"",0,"stat3_lbl"),("%",100,"%",0,"stat4_lbl")]
     stats_html = ""
     for i,(sym,c,suf,dec,lbl) in enumerate(stats):
-        stats_html += (f'<div class="stat anim" style="--d:{0.5+i*0.08:.2f}s"><span class="sym">{sym}</span>'
-                       f'<span class="val" data-count="{c}" data-suffix="{suf}" data-decimals="{dec}" data-i="{i}">0{suf}</span>'
+        stats_html += (f'<div class="stat anim" style="--d:{0.5+i*0.08:.2f}s"><span class="sym" aria-hidden="true">{sym}</span>'
+                       f'<span class="val" data-count="{c}" data-suffix="{suf}" data-decimals="{dec}" data-i="{i}">{c}{suf}</span>'
                        f'<span class="lbl">{t(lang,lbl)}</span></div>')
-    b = f"""<div class="bg"><canvas id="bgfx"></canvas><div class="glow"></div><div class="grid"></div><div class="scrim"></div></div>
-<div class="page">
-<header class="hdr">
-  <a class="logo" href="{href(lang,'index')}" aria-label="Home">{LOGO_SVG}</a>
-  <nav class="navpill">{navlinks}</nav>
-  <div class="lang">
-    <button class="signin" id="langBtn" aria-haspopup="true" aria-expanded="false">{lang.upper()} ▾</button>
-    {lang_links('index',None,lang)}
-  </div>
-  <a class="signin desktop" href="{FORM}">{t(lang,'contribute')}</a>
-  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
-</header>
+    b = f"""<div class="page">
+{header(lang,'index','index')}
 
+<main class="home-main" id="main" tabindex="-1">
 <section class="hero">
   <div class="trust anim" style="--d:0.05s">
     <span class="av"><i class="fa-brands fa-apple" aria-hidden="true"></i></span>
@@ -754,15 +797,10 @@ def page_index(lang):
 </section>
 
 <div class="stats">{stats_html}</div>
+</main>
 </div>
 
-<div class="overlay"></div>
-<div class="sheet" role="dialog" aria-modal="true">
-  {sheetlinks}
-  <a class="sheet-signin" href="{FORM}">{t(lang,'contribute')}</a>
-  {lang_links('index',None,lang,sheet=True)}
-</div>
-<script src="{ROOT}main.js"></script>"""
+{page_end(lang,'index','index')}"""
     return [head(lang,title,desc,kw,canonical,"index",jsonld=jl,cinematic=True), b]
 
 def _keyword_page(lang, kind):
@@ -780,12 +818,12 @@ def _keyword_page(lang, kind):
   <h2>{t(lang,'aa_sec')}</h2>
   <p class="sub">{t(lang,'aa_intro')}</p>
   {aa_table(lang)}
-  <p class="sub" style="margin-top:12px">{t(lang,'aa_files')} <a href="{REPO}/blob/main/tools/fullscreen_config.py">fullscreen_config.py</a>.</p>
+  <p class="sub after">{t(lang,'aa_files')} <a href="{REPO}/blob/main/tools/fullscreen_config.py">fullscreen_config.py</a>.</p>
 </section>
 <section class="grid c3">
-  <div class="card"><span class="ico">1️⃣</span><h3>{t(lang,'aa_step1_t')}</h3><p>{t(lang,'aa_step1_d')}</p></div>
-  <div class="card"><span class="ico">2️⃣</span><h3>{t(lang,'aa_step2_t')}</h3><p>{t(lang,'aa_step2_d')} <a href="{href(lang,'how')}">{t(lang,'link_how')} →</a></p></div>
-  <div class="card"><span class="ico">3️⃣</span><h3>{t(lang,'aa_step3_t')}</h3><p>{t(lang,'aa_step3_d')}</p></div>
+  <div class="card">{step(1)}<h3>{t(lang,'aa_step1_t')}</h3><p>{t(lang,'aa_step1_d')}</p></div>
+  <div class="card">{step(2)}<h3>{t(lang,'aa_step2_t')}</h3><p>{t(lang,'aa_step2_d')} <a href="{href(lang,'how')}">{t(lang,'link_how')} →</a></p></div>
+  <div class="card">{step(3)}<h3>{t(lang,'aa_step3_t')}</h3><p>{t(lang,'aa_step3_d')}</p></div>
 </section>
 <section class="note warn">{t(lang,'aa_warn')}</section>"""
         cross = f"""<section class="grid c2">
@@ -795,33 +833,30 @@ def _keyword_page(lang, kind):
     else:
         main_sec = f"""<section class="glass pad">
   <h2>{t(lang,'cp_sec')}</h2>
-  <table>
-    <tr><th>{t(lang,'cp_tbl_item')}</th><th>{t(lang,'cp_tbl_reported')}</th><th>{t(lang,'cp_tbl_note')}</th></tr>
+  <div class="table-wrap" role="region" tabindex="0" aria-label="{html.escape(t(lang,'cp_sec'))}"><table>
+    <tr><th scope="col">{t(lang,'cp_tbl_item')}</th><th scope="col">{t(lang,'cp_tbl_reported')}</th><th scope="col">{t(lang,'cp_tbl_note')}</th></tr>
     <tr><td>{t(lang,'tbl_field')}</td><td><code>carplay25.ini</code></td><td>—</td></tr>
     <tr><td>stock</td><td>~1280×708</td><td>1920×720</td></tr>
     <tr><td>target</td><td class="num">1920</td><td>—</td></tr>
-  </table>
-  <p class="sub" style="margin-top:12px">{t(lang,'cp_intro')}</p>
+  </table></div>
+  <p class="sub after">{t(lang,'cp_intro')}</p>
 </section>
 <section class="note warn">{t(lang,'cp_warn')}</section>"""
         cross = f"""<section class="grid c2">
   <a class="card" href="{href(lang,'aa')}"><h3>{t(lang,'link_aa')} →</h3></a>
   <a class="card" href="{href(lang,'how')}"><h3>{t(lang,'link_how')} →</h3></a>
 </section>"""
-    b = f"""{nav_glass(lang,kind,kind)}
-<main class="wrap">
-<p class="crumb"><a href="{href(lang,'index')}">{t(lang,'nav_home')}</a> › {t(lang,pre+'_h1')}</p>
-<section class="glass pad reveal">
-  <span class="eyebrow">{t(lang,pre+'_eyebrow')}</span>
-  <h1>{t(lang,pre+'_h1')}</h1>
-  <p class="lede">{t(lang,pre+'_lede')}</p>
-  <div class="btns"><a class="btn btn-primary" href="{FORM}">{t(lang,'report_cta')}</a></div>
-</section>
+    top = inner_top(lang,kind,kind,None,t(lang,pre+'_h1'),[ANDROID if kind=="aa" else APPLE],
+        t(lang,pre+'_eyebrow'),t(lang,pre+'_h1'),
+        f'<p class="lede anim" style="--d:0.28s">{t(lang,pre+"_lede")}</p>',
+        f'<div class="cta-row"><a class="cta" style="--d:0.4s" href="{FORM}">{t(lang,"report_cta")}</a></div>')
+    b = f"""{top}
 {main_sec}
 <section class="glass pad"><h2>{t(lang,'faq_heading')}</h2>{faq_html(qas)}</section>
 {cross}
 </main>
-{footer(lang)}"""
+{footer(lang)}
+{page_end(lang,kind,kind)}"""
     return [head(lang,title,desc,kw,canonical,kind,jsonld=jl), b]
 
 def page_aa(lang): return _keyword_page(lang,"aa")
@@ -839,29 +874,27 @@ def page_model(lang,m):
           {"@type":"ListItem","position":1,"name":t(lang,"nav_home"),"item":absurl(lang,"index")},
           {"@type":"ListItem","position":2,"name":f"{name} ({codes})","item":canonical}]},
         faq_jsonld(qas)]
-    b=f"""{nav_glass(lang,None,'model',slug)}
-<main class="wrap">
-<p class="crumb"><a href="{href(lang,'index')}">{t(lang,'nav_home')}</a> › {html.escape(name)}</p>
-<section class="glass pad reveal">
-  <span class="eyebrow">{html.escape(f('m_eyebrow'))}</span>
-  <h1>{html.escape(f('m_h1'))}</h1>
-  <p class="lede">{html.escape(f('m_lede'))}</p>
-  <div class="btns"><a class="btn btn-primary" href="{FORM}">{t(lang,'report_cta')}</a><a class="btn btn-ghost" href="{href(lang,'how')}">{t(lang,'link_how')}</a></div>
-</section>
+    top = inner_top(lang,None,'model',slug,html.escape(name),[APPLE,ANDROID],
+        html.escape(f('m_eyebrow')),html.escape(f('m_h1')),
+        f'<p class="lede anim" style="--d:0.28s">{html.escape(f("m_lede"))}</p>',
+        f'<div class="cta-row"><a class="cta" style="--d:0.4s" href="{FORM}">{t(lang,"report_cta")}</a>'
+        f'<a class="cta ghost" style="--d:0.48s" href="{href(lang,"how")}">{t(lang,"link_how")}</a></div>')
+    b=f"""{top}
 <section class="note warn">{html.escape(f('m_status'))}</section>
 <section class="grid c2">
-  <div class="card"><span class="ico">📐</span><h3>{html.escape(f('m_card1_t'))}</h3><p>{html.escape(f('m_card1_d'))}</p></div>
-  <div class="card"><span class="ico">🔎</span><h3>{html.escape(f('m_card2_t'))}</h3><p>{html.escape(f('m_card2_d'))} <a href="{REPO}/blob/main/research/firmware-compatibility.md">matrix ↗</a></p></div>
+  <div class="card">{ico('ruler-combined')}<h3>{html.escape(f('m_card1_t'))}</h3><p>{html.escape(f('m_card1_d'))}</p></div>
+  <div class="card">{ico('magnifying-glass')}<h3>{html.escape(f('m_card2_t'))}</h3><p>{html.escape(f('m_card2_d'))} <a href="{REPO}/blob/main/research/firmware-compatibility.md">matrix ↗</a></p></div>
 </section>
 <section class="glass pad">
   <h2>{html.escape(f('m_contrib_h'))}</h2>
   <p class="sub">{html.escape(f('m_contrib_d'))}</p>
-  <div class="btns"><a class="btn btn-primary" href="{FORM}">{t(lang,'report_cta')}</a></div>
+  <div class="btns"><a class="cta" href="{FORM}">{t(lang,'report_cta')}</a></div>
 </section>
-<section><h2 style="padding-left:6px">{t(lang,'m_other')}</h2><div class="chips">{model_chips(lang)}</div></section>
+<section class="glass pad"><h2>{t(lang,'m_other')}</h2><div class="chips">{model_chips(lang)}</div></section>
 <section class="glass pad"><h2>{t(lang,'faq_heading')}</h2>{faq_html(qas)}</section>
 </main>
-{footer(lang)}"""
+{footer(lang)}
+{page_end(lang,None,'model',slug)}"""
     return [head(lang,title,desc,kw,canonical,"model",slug=slug,jsonld=jl), b]
 
 # ---- English-only informational pages (how-it-works, status) ----
@@ -881,28 +914,27 @@ def page_how():
            ("viewport.py","Computes projection coverage / letterboxing.",REPO+"/blob/main/tools"),
            ("remoteui_diff.py","Offline diff to locate the change; emits a redacted summary.",REPO+"/blob/main/tools/remoteui_diff.py"),
            ("Prior public research","Disclosed MBUX security research and CVEs, plus exploit-free projection projects.",REPO+"/blob/main/research/prior-research-and-references.md")]
-    steps_html="".join(f'<div class="card"><span class="ico">{i}️⃣</span><h3>{html.escape(s[0])}</h3><p>{html.escape(s[1])}</p></div>' for i,s in enumerate(steps,1))
+    steps_html="".join(f'<div class="card">{step(i)}<h3>{html.escape(s[0])}</h3><p>{html.escape(s[1])}</p></div>' for i,s in enumerate(steps,1))
     tools_html=""
     for nm,d,url in tools:
-        link=f'<p style="margin:8px 0 0"><a href="{url}">Open ↗</a></p>' if url else ""
+        link=f'<p class="more"><a href="{url}" aria-label="Open {html.escape(nm)}">Open ↗</a></p>' if url else ""
         tools_html+=f'<div class="card"><h3>{html.escape(nm)}</h3><p>{html.escape(d)}</p>{link}</div>'
     jl=[{"@context":"https://schema.org","@type":"HowTo","name":"Find the native fullscreen change on Mercedes NTG6 / HU6","description":desc,
          "step":[{"@type":"HowToStep","position":i,"name":s[0],"text":s[1]} for i,s in enumerate(steps,1)]}]
-    b=f"""{nav_glass('en','how','how')}
-<main class="wrap">
-<p class="crumb"><a href="{href('en','index')}">Home</a> › How it works</p>
-<section class="glass pad reveal"><span class="eyebrow">🛠️ Method · reference level</span>
-<h1>How it could be done — and what tools it needs</h1>
-<p class="lede">Fullscreen on NTG6 / HU6 has two separate layers. Keeping them apart is what makes an open, legal, reproducible path possible.</p></section>
+    top = inner_top('en','how','how',None,"How it works",[icon("screwdriver-wrench")],"Method · reference level",
+        "How it could be done — and what tools it needs",
+        '<p class="lede anim" style="--d:0.28s">Fullscreen on NTG6 / HU6 has two separate layers. Keeping them apart is what makes an open, legal, reproducible path possible.</p>')
+    b=f"""{top}
 <section class="grid c2">
-<div class="card"><span class="ico">🔐</span><h3>Layer A — Access</h3><p>Write access to the projection config on the head unit. Rests on already-published vulnerabilities and may be closed on newer builds. Documented at reference level only — no exploit, payload or access method.</p></div>
-<div class="card"><span class="ico">🖼️</span><h3>Layer B — The fullscreen change</h3><p>The actual change: projection config values and, on some builds, a small binary patch to the UI rendering component. This is the part worth documenting openly.</p></div>
+<div class="card">{ico('lock')}<h3>Layer A — Access</h3><p>Write access to the projection config on the head unit. Rests on already-published vulnerabilities and may be closed on newer builds. Documented at reference level only — no exploit, payload or access method.</p></div>
+<div class="card">{ico('display')}<h3>Layer B — The fullscreen change</h3><p>The actual change: projection config values and, on some builds, a small binary patch to the UI rendering component. This is the part worth documenting openly.</p></div>
 </section>
-<section class="glass pad"><h2>The method, step by step</h2><div class="grid c2" style="margin-top:4px">{steps_html}</div></section>
-<section class="glass pad"><h2>Tools required</h2><p class="sub">Deliberately minimal. The open-source tools are offline and analytical — they describe a change, they do not perform access or flash anything.</p><div class="grid c2" style="margin-top:4px">{tools_html}</div></section>
+<section class="glass pad"><h2>The method, step by step</h2><div class="grid c2">{steps_html}</div></section>
+<section class="glass pad"><h2>Tools required</h2><p class="sub">Deliberately minimal. The open-source tools are offline and analytical — they describe a change, they do not perform access or flash anything.</p><div class="grid c2">{tools_html}</div></section>
 <section class="note warn"><strong>What this does not include.</strong> No exploit code, injection strings, ports, access methods, vendor or tool names, or third-party firmware. Potential new vulnerabilities go through <a href="{REPO}/blob/main/SECURITY.md">responsible disclosure</a>.</section>
 </main>
-{footer('en')}"""
+{footer('en')}
+{page_end('en','how','how')}"""
     return [head("en",title,desc,kw,canonical,"how",jsonld=jl), b]
 
 STATUS_DATA = {
@@ -955,22 +987,19 @@ def page_status():
           "Mercedes NTG6 / HU6: what is done, what is missing, and the single result the project is waiting on.")
     kw="NTG6 fullscreen status, HU6 CarPlay progress, Android Auto fullscreen open source status, roadmap, what is missing"
     jl=[{"@context":"https://schema.org","@type":"TechArticle","headline":title,"url":canonical,"datePublished":TODAY,"dateModified":TODAY}]
-    b=nav_glass('en','status','status')+f"""
-<main class="wrap">
-<p class="crumb"><a href="{href('en','index')}">Home</a> › Live status</p>
-<section class="glass pad reveal"><span class="eyebrow">📊 Live status</span>
-<h1>Where the research is now</h1>
-<p class="lede" id="headline">Loading current status…</p><p class="updated" id="updated"></p></section>
+    top = inner_top('en','status','status',None,"Live status",[icon("chart-simple")],"Live status","Where the research is now",
+        '<p class="lede" id="headline">Loading current status…</p><p class="updated" id="updated"></p>')
+    b=f"""{top}
 <section class="glass pad"><h2>Progress by track</h2><div class="bars" id="bars"></div></section>
 <div class="grid c2">
-<section class="glass pad"><h2 style="color:var(--good)">✓ What we have</h2><ul class="clean" id="have"></ul></section>
-<section class="glass pad"><h2 style="color:var(--warn)">◻ What's missing</h2><ul class="clean" id="missing"></ul></section>
+<section class="glass pad"><h2 class="good">✓ What we have</h2><ul class="clean" id="have"></ul></section>
+<section class="glass pad"><h2 class="warn">◻ What's missing</h2><ul class="clean" id="missing"></ul></section>
 </div>
 <section class="glass pad"><h2>The one thing that unblocks everything</h2>
 <p class="sub">A single facts-only measurement from a real NTG6 car — does a reversible config change widen the projection on your build? That answer turns an open question into an open solution.</p>
-<div class="btns"><a class="btn btn-primary" href="{FORM}">Submit a measurement</a><a class="btn btn-ghost" href="{href('en','how')}">How to test</a></div></section>
+<div class="btns"><a class="cta" href="{FORM}">Submit a measurement</a><a class="cta ghost" href="{href('en','how')}">How to test</a></div></section>
 </main>
-"""+footer('en')+STATUS_JS.replace("STATUSURL", ROOT+"status.json")
+"""+footer('en')+"\n"+page_end('en','status','status',extra=STATUS_JS.replace("STATUSURL", ROOT+"status.json"))
     return [head("en",title,desc,kw,canonical,"status",jsonld=jl), b]
 
 # ===========================================================================

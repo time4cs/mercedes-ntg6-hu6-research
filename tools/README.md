@@ -13,7 +13,9 @@ Regenerate:
 
     python3 tools/gen_i18n.py
 
-`OUT` at the top of `gen_i18n.py` points at the `docs/` folder. Shared visual
-theme lives in `docs/home.css` (cinematic homepage) and `docs/style.css`
-(interior pages); `docs/main.js` drives the animated background, count-up
-stats, mobile menu and language switcher.
+Output goes to the `docs/` folder of the same checkout. Every page loads
+`docs/home.css` (shared cinematic theme: backdrop, pill header, menus, buttons,
+focus styles); interior pages add `docs/style.css` for their content components.
+`docs/main.js` drives the animated background, count-up stats, mobile menu and
+language menu. Header, hero and closing markup come from the shared `header()`,
+`inner_top()` and `page_end()` helpers; screen-reader labels are in `A11Y`.

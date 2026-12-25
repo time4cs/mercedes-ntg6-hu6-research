@@ -34,36 +34,48 @@
 <link rel="alternate" hreflang="cs" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/cs/carplay-fullscreen.html">
 <link rel="alternate" hreflang="sv" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/sv/carplay-fullscreen.html">
 <link rel="alternate" hreflang="x-default" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/carplay-fullscreen.html">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://db.onlinewebfonts.com/c/8cb707a9b8a73f8a7403336b861c3074?family=BubbledotICG-FinePos" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="/mercedes-ntg6-hu6-research/home.css">
 <link rel="stylesheet" href="/mercedes-ntg6-hu6-research/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Apple CarPlay pe Tot Ecranul pe Mercedes (NTG6 / HU6) — Cercetare Open Source", "url": "https://time4cs.github.io/mercedes-ntg6-hu6-research/ro/carplay-fullscreen.html", "inLanguage": "ro", "datePublished": "2026-12-25"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Acasă", "item": "https://time4cs.github.io/mercedes-ntg6-hu6-research/ro/index.html"}, {"@type": "ListItem", "position": 2, "name": "Apple CarPlay pe Tot Ecranul pe Mercedes", "item": "https://time4cs.github.io/mercedes-ntg6-hu6-research/ro/carplay-fullscreen.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Se poate pune Apple CarPlay pe tot ecranul pe un Mercedes NTG6?", "acceptedAnswer": {"@type": "Answer", "text": "Se crede că mecanismul e similar cu Android Auto: o schimbare a configurației de proiecție CarPlay plus, pe unele build-uri, o schimbare de randare a UI. Datele publice despre CarPlay sunt mai puține. Aici nu e publicată nicio metodă verificată cu licență deschisă."}}, {"@type": "Question", "name": "Ce fișier conține setările de proiecție CarPlay?", "acceptedAnswer": {"@type": "Answer", "text": "Rapoartele indică un fișier de configurație CarPlay (carplay25.ini) pe unitate. Rezoluțiile exacte și dacă doar configurația ajunge rămân de confirmat per build."}}, {"@type": "Question", "name": "Există o cale fără exploit pentru CarPlay pe tot ecranul?", "acceptedAnswer": {"@type": "Answer", "text": "Da — rulezi software de proiecție open-source (de exemplu pe un Raspberry Pi cu un dongle CarPlay) pe un dispozitiv extern, la o rezoluție pe care o controlezi, fără să modifici unitatea din fabrică."}}]}</script>
 </head>
-<body>
-<nav class="nav"><div class="nav-inner">
-<a class="brand" href="/mercedes-ntg6-hu6-research/ro/index.html"><span class="dot"></span>NTG6&nbsp;·&nbsp;HU6</a>
-<div class="nav-links"><a class="" href="/mercedes-ntg6-hu6-research/ro/index.html">Acasă</a><a class="" href="/mercedes-ntg6-hu6-research/ro/android-auto-fullscreen.html">Android Auto</a><a class="active" href="/mercedes-ntg6-hu6-research/ro/carplay-fullscreen.html">CarPlay</a><a class="" href="/mercedes-ntg6-hu6-research/how-it-works.html">Cum funcționează</a><a class="" href="/mercedes-ntg6-hu6-research/status.html">Status</a><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research">GitHub ↗</a><span style="width:1px;height:18px;background:rgba(255,255,255,.2);margin:0 4px"></span><a class="" href="/mercedes-ntg6-hu6-research/carplay-fullscreen.html" hreflang="en" style="padding:7px 9px;text-transform:uppercase;font-size:12px">en</a><a class="" href="/mercedes-ntg6-hu6-research/de/carplay-fullscreen.html" hreflang="de" style="padding:7px 9px;text-transform:uppercase;font-size:12px">de</a><a class="" href="/mercedes-ntg6-hu6-research/fr/carplay-fullscreen.html" hreflang="fr" style="padding:7px 9px;text-transform:uppercase;font-size:12px">fr</a><a class="" href="/mercedes-ntg6-hu6-research/it/carplay-fullscreen.html" hreflang="it" style="padding:7px 9px;text-transform:uppercase;font-size:12px">it</a><a class="" href="/mercedes-ntg6-hu6-research/es/carplay-fullscreen.html" hreflang="es" style="padding:7px 9px;text-transform:uppercase;font-size:12px">es</a><a class="active" href="/mercedes-ntg6-hu6-research/ro/carplay-fullscreen.html" hreflang="ro" style="padding:7px 9px;text-transform:uppercase;font-size:12px">ro</a><a class="" href="/mercedes-ntg6-hu6-research/ru/carplay-fullscreen.html" hreflang="ru" style="padding:7px 9px;text-transform:uppercase;font-size:12px">ru</a><a class="" href="/mercedes-ntg6-hu6-research/nl/carplay-fullscreen.html" hreflang="nl" style="padding:7px 9px;text-transform:uppercase;font-size:12px">nl</a><a class="" href="/mercedes-ntg6-hu6-research/pl/carplay-fullscreen.html" hreflang="pl" style="padding:7px 9px;text-transform:uppercase;font-size:12px">pl</a><a class="" href="/mercedes-ntg6-hu6-research/pt/carplay-fullscreen.html" hreflang="pt" style="padding:7px 9px;text-transform:uppercase;font-size:12px">pt</a><a class="" href="/mercedes-ntg6-hu6-research/tr/carplay-fullscreen.html" hreflang="tr" style="padding:7px 9px;text-transform:uppercase;font-size:12px">tr</a><a class="" href="/mercedes-ntg6-hu6-research/zh/carplay-fullscreen.html" hreflang="zh" style="padding:7px 9px;text-transform:uppercase;font-size:12px">zh</a><a class="" href="/mercedes-ntg6-hu6-research/uk/carplay-fullscreen.html" hreflang="uk" style="padding:7px 9px;text-transform:uppercase;font-size:12px">uk</a><a class="" href="/mercedes-ntg6-hu6-research/cs/carplay-fullscreen.html" hreflang="cs" style="padding:7px 9px;text-transform:uppercase;font-size:12px">cs</a><a class="" href="/mercedes-ntg6-hu6-research/sv/carplay-fullscreen.html" hreflang="sv" style="padding:7px 9px;text-transform:uppercase;font-size:12px">sv</a></div>
-</div></nav>
-<main class="wrap">
-<p class="crumb"><a href="/mercedes-ntg6-hu6-research/ro/index.html">Acasă</a> › Apple CarPlay pe Tot Ecranul pe Mercedes</p>
-<section class="glass pad reveal">
-  <span class="eyebrow">Apple CarPlay · MBUX NTG6 / HU6</span>
-  <h1>Apple CarPlay pe Tot Ecranul pe Mercedes</h1>
-  <p class="lede">Ce se știe despre CarPlay fullscreen nativ pe NTG6 / HU6, unde sunt golurile și cum poți ajuta să le închidem.</p>
-  <div class="btns"><a class="btn btn-primary" href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml">Trimite o măsurătoare</a></div>
+<body class="inner">
+<a class="skip" href="#main">Sari la conținutul principal</a>
+<div class="bg" aria-hidden="true"><canvas id="bgfx"></canvas><div class="glow"></div><div class="grid"></div><div class="scrim"></div></div>
+<div class="topbar"><header class="hdr">
+  <a class="logo" href="/mercedes-ntg6-hu6-research/ro/index.html" aria-label="NTG6 / HU6 – Acasă"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ea2ff"/><stop offset="0.5" stop-color="#a98bff"/><stop offset="1" stop-color="#10b6c9"/></linearGradient></defs><rect x="6" y="12" width="36" height="24" rx="5" fill="none" stroke="url(#g)" stroke-width="3"/><rect x="12" y="17" width="24" height="14" rx="2" fill="url(#g)" opacity="0.9"/></svg></a>
+  <nav class="navpill" aria-label="Navigare principală"><a href="/mercedes-ntg6-hu6-research/ro/index.html">Acasă</a><a href="/mercedes-ntg6-hu6-research/ro/android-auto-fullscreen.html">Android Auto</a><a class="active" aria-current="page" href="/mercedes-ntg6-hu6-research/ro/carplay-fullscreen.html">CarPlay</a><a href="/mercedes-ntg6-hu6-research/how-it-works.html">Cum funcționează</a><a href="/mercedes-ntg6-hu6-research/status.html">Status</a></nav>
+  <div class="lang">
+    <button type="button" class="signin" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu" aria-label="Limbă: RO – Română">RO&nbsp;<span aria-hidden="true">▾</span></button>
+    <div class="lang-menu" id="langMenu" role="menu" aria-label="Limbă"><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/carplay-fullscreen.html" hreflang="en" lang="en">English</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/de/carplay-fullscreen.html" hreflang="de" lang="de">Deutsch</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/fr/carplay-fullscreen.html" hreflang="fr" lang="fr">Français</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/it/carplay-fullscreen.html" hreflang="it" lang="it">Italiano</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/es/carplay-fullscreen.html" hreflang="es" lang="es">Español</a><a class="active" aria-current="page" role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/ro/carplay-fullscreen.html" hreflang="ro" lang="ro">Română</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/ru/carplay-fullscreen.html" hreflang="ru" lang="ru">Русский</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/nl/carplay-fullscreen.html" hreflang="nl" lang="nl">Nederlands</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/pl/carplay-fullscreen.html" hreflang="pl" lang="pl">Polski</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/pt/carplay-fullscreen.html" hreflang="pt" lang="pt">Português</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/tr/carplay-fullscreen.html" hreflang="tr" lang="tr">Türkçe</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/zh/carplay-fullscreen.html" hreflang="zh" lang="zh">中文</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/uk/carplay-fullscreen.html" hreflang="uk" lang="uk">Українська</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/cs/carplay-fullscreen.html" hreflang="cs" lang="cs">Čeština</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/sv/carplay-fullscreen.html" hreflang="sv" lang="sv">Svenska</a></div>
+  </div>
+  <a class="signin desktop" href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml">Contribuie</a>
+  <button type="button" class="burger" aria-label="Meniu" aria-haspopup="dialog" aria-expanded="false" aria-controls="navSheet"><span></span><span></span></button>
+</header></div>
+<main class="wrap" id="main" tabindex="-1">
+<nav class="crumb" aria-label="Cale de navigare"><a href="/mercedes-ntg6-hu6-research/ro/index.html">Acasă</a> <span aria-hidden="true">›</span> <span aria-current="page">Apple CarPlay pe Tot Ecranul pe Mercedes</span></nav>
+<section class="phero">
+  <div class="trust anim" style="--d:0.05s"><span class="av"><i class="fa-brands fa-apple" aria-hidden="true"></i></span><span class="trust-pill">Apple CarPlay · MBUX NTG6 / HU6</span></div>
+  <h1 class="anim" style="--d:0.12s">Apple CarPlay pe Tot Ecranul pe Mercedes</h1>
+  <p class="lede anim" style="--d:0.28s">Ce se știe despre CarPlay fullscreen nativ pe NTG6 / HU6, unde sunt golurile și cum poți ajuta să le închidem.</p>
+  <div class="cta-row"><a class="cta" style="--d:0.4s" href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml">Trimite o măsurătoare</a></div>
 </section>
 <section class="glass pad">
   <h2>Ce se știe pentru CarPlay</h2>
-  <table>
-    <tr><th>Element</th><th>Raportat</th><th>Notă</th></tr>
+  <div class="table-wrap" role="region" tabindex="0" aria-label="Ce se știe pentru CarPlay"><table>
+    <tr><th scope="col">Element</th><th scope="col">Raportat</th><th scope="col">Notă</th></tr>
     <tr><td>Câmp</td><td><code>carplay25.ini</code></td><td>—</td></tr>
     <tr><td>stock</td><td>~1280×708</td><td>1920×720</td></tr>
     <tr><td>target</td><td class="num">1920</td><td>—</td></tr>
-  </table>
-  <p class="sub" style="margin-top:12px">Detaliile publice despre CarPlay sunt mai puține decât la Android Auto. Confirmarea câmpurilor de configurație CarPlay și dacă doar configurația lărgește imaginea e una dintre cele mai valoroase contribuții deschise.</p>
+  </table></div>
+  <p class="sub after">Detaliile publice despre CarPlay sunt mai puține decât la Android Auto. Confirmarea câmpurilor de configurație CarPlay și dacă doar configurația lărgește imaginea e una dintre cele mai valoroase contribuții deschise.</p>
 </section>
 <section class="note warn">Aici nu e publicată încă nicio metodă software verificată pentru fullscreen CarPlay, iar configurația CarPlay e mai puțin documentată decât Android Auto. Un raport de măsurătoare CarPlay ar mișca cel mai mult subiectul.</section>
-<section class="glass pad"><h2>Întrebări frecvente</h2><div class="card" style="margin-bottom:12px"><h3>Se poate pune Apple CarPlay pe tot ecranul pe un Mercedes NTG6?</h3><p>Se crede că mecanismul e similar cu Android Auto: o schimbare a configurației de proiecție CarPlay plus, pe unele build-uri, o schimbare de randare a UI. Datele publice despre CarPlay sunt mai puține. Aici nu e publicată nicio metodă verificată cu licență deschisă.</p></div><div class="card" style="margin-bottom:12px"><h3>Ce fișier conține setările de proiecție CarPlay?</h3><p>Rapoartele indică un fișier de configurație CarPlay (carplay25.ini) pe unitate. Rezoluțiile exacte și dacă doar configurația ajunge rămân de confirmat per build.</p></div><div class="card" style="margin-bottom:12px"><h3>Există o cale fără exploit pentru CarPlay pe tot ecranul?</h3><p>Da — rulezi software de proiecție open-source (de exemplu pe un Raspberry Pi cu un dongle CarPlay) pe un dispozitiv extern, la o rezoluție pe care o controlezi, fără să modifici unitatea din fabrică.</p></div></section>
+<section class="glass pad"><h2>Întrebări frecvente</h2><div class="card"><h3>Se poate pune Apple CarPlay pe tot ecranul pe un Mercedes NTG6?</h3><p>Se crede că mecanismul e similar cu Android Auto: o schimbare a configurației de proiecție CarPlay plus, pe unele build-uri, o schimbare de randare a UI. Datele publice despre CarPlay sunt mai puține. Aici nu e publicată nicio metodă verificată cu licență deschisă.</p></div><div class="card"><h3>Ce fișier conține setările de proiecție CarPlay?</h3><p>Rapoartele indică un fișier de configurație CarPlay (carplay25.ini) pe unitate. Rezoluțiile exacte și dacă doar configurația ajunge rămân de confirmat per build.</p></div><div class="card"><h3>Există o cale fără exploit pentru CarPlay pe tot ecranul?</h3><p>Da — rulezi software de proiecție open-source (de exemplu pe un Raspberry Pi cu un dongle CarPlay) pe un dispozitiv extern, la o rezoluție pe care o controlezi, fără să modifici unitatea din fabrică.</p></div></section>
 <section class="grid c2">
   <a class="card" href="/mercedes-ntg6-hu6-research/ro/android-auto-fullscreen.html"><h3>Android Auto pe tot ecranul →</h3></a>
   <a class="card" href="/mercedes-ntg6-hu6-research/how-it-works.html"><h3>Cum funcționează & unelte →</h3></a>
@@ -71,20 +83,28 @@
 </main>
 <footer><div class="wrap"><div class="glass">
 <div class="foot-grid">
-<div><div class="brand" style="margin-bottom:8px"><span class="dot"></span>NTG6 · HU6 Fullscreen</div>
-<p class="sub" style="max-width:40ch;margin:0">Cercetare independentă open-source despre fullscreen nativ pentru Apple CarPlay și Android Auto pe Mercedes-Benz MBUX NTG6 / HU6. Neafiliată cu Mercedes-Benz.</p></div>
+<div><div class="brand">NTG6 · HU6 Fullscreen</div>
+<p class="sub">Cercetare independentă open-source despre fullscreen nativ pentru Apple CarPlay și Android Auto pe Mercedes-Benz MBUX NTG6 / HU6. Neafiliată cu Mercedes-Benz.</p></div>
 <div>
-<p style="margin:0 0 6px"><a href="/mercedes-ntg6-hu6-research/ro/android-auto-fullscreen.html">Android Auto pe tot ecranul</a></p>
-<p style="margin:0 0 6px"><a href="/mercedes-ntg6-hu6-research/ro/carplay-fullscreen.html">Apple CarPlay pe tot ecranul</a></p>
-<p style="margin:0 0 6px"><a href="/mercedes-ntg6-hu6-research/how-it-works.html">Cum funcționează & unelte</a></p>
-<p style="margin:0"><a href="/mercedes-ntg6-hu6-research/status.html">Status live</a></p>
+<p><a href="/mercedes-ntg6-hu6-research/ro/android-auto-fullscreen.html">Android Auto pe tot ecranul</a></p>
+<p><a href="/mercedes-ntg6-hu6-research/ro/carplay-fullscreen.html">Apple CarPlay pe tot ecranul</a></p>
+<p><a href="/mercedes-ntg6-hu6-research/how-it-works.html">Cum funcționează & unelte</a></p>
+<p><a href="/mercedes-ntg6-hu6-research/status.html">Status live</a></p>
 </div>
 <div>
-<p style="margin:0 0 6px"><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research">GitHub</a></p>
-<p style="margin:0 0 6px"><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml">Trimite o măsurătoare</a></p>
-<p style="margin:0"><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/SECURITY.md">Responsible disclosure</a></p>
+<p><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research">GitHub</a></p>
+<p><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml">Trimite o măsurătoare</a></p>
+<p><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/SECURITY.md">Responsible disclosure</a></p>
 </div>
 </div>
 <hr class="sep"><p class="updated">Doar documentație la nivel de referință — fără cod de exploit, payload-uri sau firmware terț. Lucrează doar pe hardware pe care îl deții. Ultima actualizare 2026-12-25.</p>
 </div></div></footer>
+<div class="overlay"></div>
+<div class="sheet" id="navSheet" role="dialog" aria-modal="true" aria-label="Meniu" tabindex="-1">
+  <button type="button" class="sheet-close" aria-label="Închide meniul"><span aria-hidden="true">×</span></button>
+  <nav aria-label="Navigare principală"><a href="/mercedes-ntg6-hu6-research/ro/index.html">Acasă</a><a href="/mercedes-ntg6-hu6-research/ro/android-auto-fullscreen.html">Android Auto</a><a class="active" aria-current="page" href="/mercedes-ntg6-hu6-research/ro/carplay-fullscreen.html">CarPlay</a><a href="/mercedes-ntg6-hu6-research/how-it-works.html">Cum funcționează</a><a href="/mercedes-ntg6-hu6-research/status.html">Status</a></nav>
+  <a class="sheet-signin" href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml">Contribuie</a>
+  <div class="lang-row" role="group" aria-label="Limbă"><a href="/mercedes-ntg6-hu6-research/carplay-fullscreen.html" hreflang="en" lang="en">English</a><a href="/mercedes-ntg6-hu6-research/de/carplay-fullscreen.html" hreflang="de" lang="de">Deutsch</a><a href="/mercedes-ntg6-hu6-research/fr/carplay-fullscreen.html" hreflang="fr" lang="fr">Français</a><a href="/mercedes-ntg6-hu6-research/it/carplay-fullscreen.html" hreflang="it" lang="it">Italiano</a><a href="/mercedes-ntg6-hu6-research/es/carplay-fullscreen.html" hreflang="es" lang="es">Español</a><a class="active" aria-current="page" href="/mercedes-ntg6-hu6-research/ro/carplay-fullscreen.html" hreflang="ro" lang="ro">Română</a><a href="/mercedes-ntg6-hu6-research/ru/carplay-fullscreen.html" hreflang="ru" lang="ru">Русский</a><a href="/mercedes-ntg6-hu6-research/nl/carplay-fullscreen.html" hreflang="nl" lang="nl">Nederlands</a><a href="/mercedes-ntg6-hu6-research/pl/carplay-fullscreen.html" hreflang="pl" lang="pl">Polski</a><a href="/mercedes-ntg6-hu6-research/pt/carplay-fullscreen.html" hreflang="pt" lang="pt">Português</a><a href="/mercedes-ntg6-hu6-research/tr/carplay-fullscreen.html" hreflang="tr" lang="tr">Türkçe</a><a href="/mercedes-ntg6-hu6-research/zh/carplay-fullscreen.html" hreflang="zh" lang="zh">中文</a><a href="/mercedes-ntg6-hu6-research/uk/carplay-fullscreen.html" hreflang="uk" lang="uk">Українська</a><a href="/mercedes-ntg6-hu6-research/cs/carplay-fullscreen.html" hreflang="cs" lang="cs">Čeština</a><a href="/mercedes-ntg6-hu6-research/sv/carplay-fullscreen.html" hreflang="sv" lang="sv">Svenska</a></div>
+</div>
+<script src="/mercedes-ntg6-hu6-research/main.js"></script>
 </body></html>
