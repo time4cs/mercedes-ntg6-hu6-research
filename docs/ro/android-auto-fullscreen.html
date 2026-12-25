@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-site-verification" content="FOYBXOkR5Zesq8aJIXepiK1oEY_DHPZmYLyRQvc0puc">
 <title>Mercedes Android Auto pe Tot Ecranul (NTG6 / HU6) — Cercetare Open Source</title>
 <meta name="description" content="Cum pui Android Auto pe tot ecranul pe MBUX NTG6 / HU6: valorile de proiecție raportate (lățime 1280 la 1920, densitate, aspect), uneltele și cum testezi pe o mașină pe care o deții. Open source, fără activare plătită.">
-<meta name="keywords" content="Mercedes Android Auto fullscreen, Android Auto tot ecranul NTG6, MBUX Android Auto widescreen, aap.ini, displayWidth 1920, HU6, open source">
+<meta name="keywords" content="Mercedes Android Auto tot ecranul, Android Auto tot ecranul NTG6, MBUX Android Auto widescreen, aap.ini, displayWidth 1920, HU6, open source">
 <link rel="canonical" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/ro/android-auto-fullscreen.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#000000">
@@ -69,7 +70,7 @@
 </section>
 <section class="glass pad">
   <h2>Configurația raportată</h2>
-  <p class="sub">Proiecția din fabrică e mai îngustă decât ecranul. Rapoartele comunității descriu aceste schimbări ca Android Auto să umple lățimea. Tratează-le ca o ipoteză de confirmat per build.</p>
+  <p class="sub">Proiecția din fabrică e mai îngustă decât ecranul. Rapoartele comunității descriu aceste schimbări, făcute pentru ca Android Auto să umple lățimea. Tratează-le ca o ipoteză de confirmat per build.</p>
   <div class="table-wrap" role="region" tabindex="0" aria-label="Configurația raportată"><table>
 <tr><th scope="col">Câmp</th><th scope="col">Fabrică</th><th scope="col">Tot ecranul</th><th scope="col">Semnificație</th></tr>
 <tr><td><code>displayWidth</code></td><td>1280</td><td class="num">1920</td><td>Lățimea proiecției (px)</td></tr>
@@ -80,11 +81,11 @@
   <p class="sub after">Setările ar fi în <code>aap.ini</code> / <code>aap39.ini</code> și un șablon principal. Generează și verifică valorile pentru orice dimensiune de ecran cu unealta open-source. <a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/tools/fullscreen_config.py">fullscreen_config.py</a>.</p>
 </section>
 <section class="grid c3">
-  <div class="card"><span class="ico num-ico" aria-hidden="true">1</span><h3>Test doar-config</h3><p>Întâi încearcă schimbarea reversibilă. Dacă proiecția se lărgește cu densitatea corectă, acel build poate nu are nevoie de patch binar — cel mai curat rezultat deschis.</p></div>
+  <div class="card"><span class="ico num-ico" aria-hidden="true">1</span><h3>Test doar-config</h3><p>Întâi încearcă schimbarea reversibilă. Dacă proiecția se lărgește cu densitatea corectă, s-ar putea ca acel build să nu aibă nevoie de un patch binar — cel mai curat rezultat deschis.</p></div>
   <div class="card"><span class="ico num-ico" aria-hidden="true">2</span><h3>Verificare binară</h3><p>Dacă doar configurația nu ajunge, o schimbare specifică build-ului în componenta de randare a UI se localizează prin diff offline. <a href="/mercedes-ntg6-hu6-research/how-it-works.html">Cum funcționează & unelte →</a></p></div>
   <div class="card"><span class="ico num-ico" aria-hidden="true">3</span><h3>Raportează</h3><p>Publică un rezultat redactat, doar fapte, ca alții cu același build să beneficieze.</p></div>
 </section>
-<section class="note warn">Aici nu e publicată încă nicio metodă software verificată pentru fullscreen Android Auto. Lipsește un rezultat doar-config confirmat pe un build cunoscut — exact ce oferă un raport de măsurătoare.</section>
+<section class="note warn">Aici nu e publicată încă nicio metodă software verificată pentru Android Auto pe tot ecranul. Lipsește un rezultat doar-config confirmat pe un build cunoscut — exact ce oferă un raport de măsurătoare.</section>
 <section class="glass pad"><h2>Întrebări frecvente</h2><div class="card"><h3>Se poate pune Android Auto pe tot ecranul pe un Mercedes NTG6?</h3><p>Pe unele build-uri, schimbând configurația de proiecție Android Auto (lățime 1280 la 1920, densitate 360 la 240, actualDensity 300 la 200, aspect 1.5 la 1.0) și, pe unele build-uri, aplicând patch componentei de randare a UI. Aici nu e publicată nicio metodă verificată cu licență deschisă; testează per build pe o mașină pe care o deții.</p></div><div class="card"><h3>Ce fișiere conțin setările de proiecție Android Auto?</h3><p>Rapoartele indică fișierele de configurație Android Auto aap.ini și aap39.ini și un șablon principal pe unitate. Calea exactă și dacă doar configurația ajunge depind de build-ul software.</p></div><div class="card"><h3>Trebuie să fac root la mașină pentru Android Auto pe tot ecranul?</h3><p>Schimbarea configurației necesită acces de scriere la configurația de proiecție pe o unitate pe care o deții. O alternativă complet fără exploit e să rulezi software de proiecție open-source pe un dispozitiv extern, în loc să modifici unitatea din fabrică.</p></div></section>
 <section class="grid c2">
   <a class="card" href="/mercedes-ntg6-hu6-research/ro/carplay-fullscreen.html"><h3>Apple CarPlay pe tot ecranul →</h3></a>
@@ -94,7 +95,7 @@
 <footer><div class="wrap"><div class="glass">
 <div class="foot-grid">
 <div><div class="brand">NTG6 · HU6 Fullscreen</div>
-<p class="sub">Cercetare independentă open-source despre fullscreen nativ pentru Apple CarPlay și Android Auto pe Mercedes-Benz MBUX NTG6 / HU6. Neafiliată cu Mercedes-Benz.</p></div>
+<p class="sub">Cercetare independentă open-source despre afișarea nativă pe tot ecranul pentru Apple CarPlay și Android Auto pe Mercedes-Benz MBUX NTG6 / HU6. Neafiliată cu Mercedes-Benz.</p></div>
 <div>
 <p><a href="/mercedes-ntg6-hu6-research/ro/in-plain-terms.html">Pe înțelesul tuturor</a></p>
 <p><a href="/mercedes-ntg6-hu6-research/ro/android-auto-fullscreen.html">Android Auto pe tot ecranul</a></p>

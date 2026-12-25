@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-site-verification" content="FOYBXOkR5Zesq8aJIXepiK1oEY_DHPZmYLyRQvc0puc">
 <title>Mercedes Android Auto a Schermo Intero (NTG6 / HU6) — Ricerca Open Source</title>
 <meta name="description" content="Come portare Android Auto a schermo intero su MBUX NTG6 / HU6: i valori di proiezione segnalati (larghezza 1280 a 1920, densità, aspetto), gli strumenti e come testare su un&#x27;auto di tua proprietà. Open source, senza attivazione a pagamento.">
-<meta name="keywords" content="Mercedes Android Auto schermo intero, Android Auto fullscreen NTG6, MBUX Android Auto widescreen, aap.ini, displayWidth 1920, HU6, open source">
+<meta name="keywords" content="Mercedes Android Auto schermo intero, Android Auto schermo intero NTG6, MBUX Android Auto widescreen, aap.ini, displayWidth 1920, HU6, open source">
 <link rel="canonical" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/it/android-auto-fullscreen.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#000000">
@@ -80,11 +81,11 @@
   <p class="sub after">Le impostazioni risiederebbero in <code>aap.ini</code> / <code>aap39.ini</code> e in un template principale. Genera e verifica i valori per qualsiasi dimensione del display con lo strumento open-source. <a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/tools/fullscreen_config.py">fullscreen_config.py</a>.</p>
 </section>
 <section class="grid c3">
-  <div class="card"><span class="ico num-ico" aria-hidden="true">1</span><h3>Test solo-config</h3><p>Prova prima la modifica reversibile. Se la proiezione si allarga con la densità corretta, quel build potrebbe non servire una patch binaria — il risultato aperto più pulito.</p></div>
+  <div class="card"><span class="ico num-ico" aria-hidden="true">1</span><h3>Test solo-config</h3><p>Prova prima la modifica reversibile. Se la proiezione si allarga con la densità corretta, quel build potrebbe non richiedere una patch binaria — il risultato aperto più pulito.</p></div>
   <div class="card"><span class="ico num-ico" aria-hidden="true">2</span><h3>Verifica binaria</h3><p>Se la configurazione non basta, una modifica specifica del build al componente di rendering dell'UI si individua con un diff offline. <a href="/mercedes-ntg6-hu6-research/how-it-works.html">Come funziona & strumenti →</a></p></div>
   <div class="card"><span class="ico num-ico" aria-hidden="true">3</span><h3>Segnalalo</h3><p>Pubblica un risultato oscurato, solo fatti, così altri con lo stesso build ne beneficiano.</p></div>
 </section>
-<section class="note warn">Qui non è ancora pubblicato alcun metodo software verificato per il fullscreen di Android Auto. Manca un risultato solo-config confermato su un build noto — esattamente ciò che fornisce un report di misurazione.</section>
+<section class="note warn">Qui non è ancora pubblicato alcun metodo software verificato per lo schermo intero di Android Auto. Manca un risultato solo-config confermato su un build noto — esattamente ciò che fornisce un report di misurazione.</section>
 <section class="glass pad"><h2>Domande frequenti</h2><div class="card"><h3>Si può mettere Android Auto a schermo intero su una Mercedes NTG6?</h3><p>Su alcuni build, cambiando la configurazione di proiezione di Android Auto (larghezza 1280 a 1920, densità 360 a 240, actualDensity 300 a 200, aspetto 1.5 a 1.0) e, su alcuni build, applicando una patch al componente di rendering dell'UI. Qui non è pubblicato alcun metodo verificato con licenza aperta; testa per build su un'auto di tua proprietà.</p></div><div class="card"><h3>Quali file contengono le impostazioni di proiezione di Android Auto?</h3><p>Le segnalazioni indicano i file di configurazione di Android Auto aap.ini e aap39.ini e un template principale sull'unità. Il percorso esatto e se la sola configurazione basti dipendono dal build software.</p></div><div class="card"><h3>Devo fare il root dell&#x27;auto per Android Auto a schermo intero?</h3><p>La modifica della configurazione richiede accesso in scrittura alla configurazione di proiezione su un'unità di tua proprietà. Un'alternativa del tutto priva di exploit è far girare software di proiezione open-source su un dispositivo esterno invece di modificare l'unità di fabbrica.</p></div></section>
 <section class="grid c2">
   <a class="card" href="/mercedes-ntg6-hu6-research/it/carplay-fullscreen.html"><h3>Apple CarPlay schermo intero →</h3></a>
@@ -94,7 +95,7 @@
 <footer><div class="wrap"><div class="glass">
 <div class="foot-grid">
 <div><div class="brand">NTG6 · HU6 Fullscreen</div>
-<p class="sub">Ricerca open-source indipendente sul fullscreen nativo di Apple CarPlay e Android Auto su Mercedes-Benz MBUX NTG6 / HU6. Non affiliata a Mercedes-Benz.</p></div>
+<p class="sub">Ricerca open-source indipendente sullo schermo intero nativo di Apple CarPlay e Android Auto su Mercedes-Benz MBUX NTG6 / HU6. Non affiliata a Mercedes-Benz.</p></div>
 <div>
 <p><a href="/mercedes-ntg6-hu6-research/it/in-plain-terms.html">In parole semplici</a></p>
 <p><a href="/mercedes-ntg6-hu6-research/it/android-auto-fullscreen.html">Android Auto schermo intero</a></p>
