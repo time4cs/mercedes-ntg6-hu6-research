@@ -67,6 +67,6 @@ If accurate, this implies the binary change is tied to known builds, binary sign
 
 ## Suggested next step
 
-The most useful offline step would be a byte-level comparison of an original rendering binary and a legitimately modified one from the **same firmware build**, to establish whether the change targets a hardcoded width, a rendering viewport, a layout constraint, a touch-coordinate mapping or something else. Contributors with access to both should share only a redacted summary of the difference, never the binaries themselves. See [security reporting](../SECURITY.md).
+The most useful offline step would be a byte-level comparison of an original rendering binary and a legitimately modified one from the **same firmware build**, to establish whether the change targets a hardcoded width, a rendering viewport, a layout constraint, a touch-coordinate mapping or something else. The repository includes an offline helper for exactly this comparison, `tools/remoteui_diff.py`, which reports the differing byte regions (and, with `--disasm`, the AArch64 around them). Contributors with access to both files should share only a redacted summary of the difference, never the binaries themselves. See [security reporting](../SECURITY.md).
 
 See also the [display model](display-architecture.md), the [fullscreen state analysis](fullscreen-state.md) and the [USB architecture note](usb-architecture.md).

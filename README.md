@@ -130,6 +130,27 @@ python3 tools/uf2-parser.py sample.uf2
 
 The parser checks block framing and summarizes headers. It cannot certify completeness, authenticity or device compatibility.
 
+## Offline analysis tools
+
+These tools are analysis aids. They modify nothing, use no network, and work only on files you are authorized to possess.
+
+Plan candidate full-width Android Auto configuration values for any panel width, or check a provided set:
+
+```sh
+python3 tools/fullscreen_config.py --panel-width 1920
+python3 tools/fullscreen_config.py --check screenWidth=1920 displayWidth=1920 density=240
+```
+
+Values are a hypothesis from static analysis, not a tested coding procedure — see [RemoteUI and configuration](research/remoteui-and-config.md).
+
+Compare two binaries you already hold from your own authorized access — for example an original and a legitimately modified rendering component from the same build — to see exactly which bytes a patch changes:
+
+```sh
+python3 tools/remoteui_diff.py original.bin modified.bin --context 16 --disasm
+```
+
+Share only a redacted summary of a difference. Do not distribute third-party binaries.
+
 ## Join the research
 
 Engineers, researchers and owners can start with one [redacted observation](CONTRIBUTING.md). Partial-width results are useful too. See [security reporting](SECURITY.md) before sharing.
