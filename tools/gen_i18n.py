@@ -12,7 +12,7 @@ FORM = REPO + "/issues/new?template=measurement-report.yml"
 
 LANGS = ["en","de","fr","it","es","ro","ru"]
 LANG_NAME = {"en":"English","de":"Deutsch","fr":"Français","it":"Italiano","es":"Español","ro":"Română","ru":"Русский"}
-TRANSLATED = {"index","aa","cp","model","plain","models"}   # page kinds that exist per-language
+TRANSLATED = {"index","aa","cp","model","plain","models","how","status","sec"}   # page kinds that exist per-language
 
 # ---------------------------------------------------------------------------
 # Translations.  English strings are the source; others are human translations.
@@ -564,9 +564,9 @@ def href(lang, kind, slug=None):
     if kind=="aa":     return root_for(lang)+"android-auto-fullscreen.html"
     if kind=="cp":     return root_for(lang)+"carplay-fullscreen.html"
     if kind=="plain":  return root_for(lang)+"in-plain-terms.html"
-    if kind=="sec":    return ROOT+"security-research.html"
-    if kind=="how":    return ROOT+"how-it-works.html"
-    if kind=="status": return ROOT+"status.html"
+    if kind=="sec":    return root_for(lang)+"security-research.html"
+    if kind=="how":    return root_for(lang)+"how-it-works.html"
+    if kind=="status": return root_for(lang)+"status.html"
     if kind=="model":  return root_for(lang)+"models/"+slug+".html"
     if kind=="models": return root_for(lang)+"models.html"
 def absurl(lang, kind, slug=None):
@@ -792,6 +792,13 @@ exec(compile(open(_plain, encoding="utf-8").read(), _plain, "exec"), _ns)
 for _l in LANGS:
     S[_l].update(_ns["S_PLAIN"][_l])
 
+# How-it-works / security-research / status pages (all languages)
+_ns = {}
+_pages3 = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "pages3_pack.py")
+exec(compile(open(_pages3, encoding="utf-8").read(), _pages3, "exec"), _ns)
+for _l in LANGS:
+    S[_l].update(_ns["S_PAGES3"][_l])
+
 print("translations loaded for:", ", ".join(LANGS))
 
 # ===========================================================================
@@ -991,148 +998,111 @@ def page_models(lang):
 {page_end()}"""
     return [head(lang,title,desc,kw,canonical,"models",jsonld=jl), b]
 
-# ---- English-only informational pages (how-it-works, status) ----
-def page_how():
-    lang="en"; canonical=absurl("en","how")
-    title="How Fullscreen CarPlay & Android Auto Could Be Enabled on NTG6 — And The Tools It Needs"
-    desc=("How native fullscreen projection on Mercedes NTG6 / HU6 could work: the two layers (access and the "
-          "fullscreen change), the reversible config-only test, the offline binary diff, and the exact open-source tools required.")
-    kw="how to fullscreen CarPlay NTG6, Android Auto fullscreen tools, RemoteUI, binary diff, config-only test, MBUX HU6 method, open source"
-    steps=[("Confirm your head unit","Read the API level / software build and panel size. Fullscreen depends on the build."),
-           ("Config-only test (reversible)","On a unit you own, change the projection config (width 1280→1920, density, aspect) and look."),
-           ("If needed, locate the binary change","Diff the original vs modified UI rendering component from the same build offline to find exactly what changed."),
-           ("Report a redacted result","Publish the build id, the config values, and a redacted diff summary — never the binary, exploit or access method.")]
-    tools=[("A Mercedes with NTG6 / HU6 you own","The only hardware requirement.",None),
-           ("A way to read/edit the projection config on your own unit","So the reversible config-only test can be tried. This site does not provide access methods.",None),
-           ("fullscreen_config.py","Generates and checks the projection values for any panel size.",REPO+"/blob/main/tools/fullscreen_config.py"),
-           ("viewport.py","Computes projection coverage / letterboxing.",REPO+"/blob/main/tools"),
-           ("remoteui_diff.py","Offline diff to locate the change; emits a redacted summary.",REPO+"/blob/main/tools/remoteui_diff.py"),
-           ("Prior public research","Disclosed MBUX security research and CVEs, plus exploit-free projection projects.",REPO+"/blob/main/research/prior-research-and-references.md")]
+# ---- Informational pages (how-it-works, security-research, status), all languages ----
+def page_how(lang):
+    canonical=absurl(lang,"how")
+    title=t(lang,'how_title'); desc=t(lang,'how_desc'); kw=t(lang,'how_kw')
+    steps=[(t(lang,'how_step1_t'),t(lang,'how_step1_d')),
+           (t(lang,'how_step2_t'),t(lang,'how_step2_d')),
+           (t(lang,'how_step3_t'),t(lang,'how_step3_d')),
+           (t(lang,'how_step4_t'),t(lang,'how_step4_d'))]
+    tools=[(t(lang,'how_tool1_t'),t(lang,'how_tool1_d'),None),
+           (t(lang,'how_tool2_t'),t(lang,'how_tool2_d'),None),
+           ("fullscreen_config.py",t(lang,'how_tool3_d'),REPO+"/blob/main/tools/fullscreen_config.py"),
+           ("viewport.py",t(lang,'how_tool4_d'),REPO+"/blob/main/tools"),
+           ("remoteui_diff.py",t(lang,'how_tool5_d'),REPO+"/blob/main/tools/remoteui_diff.py"),
+           (t(lang,'how_tool6_t'),t(lang,'how_tool6_d'),REPO+"/blob/main/research/prior-research-and-references.md")]
     steps_html="".join(f'<div class="card">{step(i)}<h3>{html.escape(s[0])}</h3><p>{html.escape(s[1])}</p></div>' for i,s in enumerate(steps,1))
     tools_html=""
     for nm,d,url in tools:
-        link=f'<p class="more"><a href="{url}" aria-label="Open {html.escape(nm)}">Open ↗</a></p>' if url else ""
+        link=f'<p class="more"><a href="{url}" aria-label="{html.escape(t(lang,"open_link"))} {html.escape(nm)}">{html.escape(t(lang,"open_link"))} ↗</a></p>' if url else ""
         tools_html+=f'<div class="card"><h3>{html.escape(nm)}</h3><p>{html.escape(d)}</p>{link}</div>'
     jl=[{"@context":"https://schema.org","@type":"HowTo","name":"Find the native fullscreen change on Mercedes NTG6 / HU6","description":desc,
          "step":[{"@type":"HowToStep","position":i,"name":s[0],"text":s[1]} for i,s in enumerate(steps,1)]}]
-    top = inner_top('en','how','how',None,"How it works",[icon("screwdriver-wrench")],"Method · reference level",
-        "How it could be done — and what tools it needs",
-        '<p class="lede anim" style="--d:0.28s">Fullscreen on NTG6 / HU6 has two separate layers. Keeping them apart is what makes an open, legal, reproducible path possible.</p>',
-        f'<p class="lede anim" style="--d:0.4s">Prefer plain language? <a href="{href("en","plain")}">Read this instead</a>.</p>')
+    top = inner_top(lang,'how','how',None,t(lang,'nav_how'),[icon("screwdriver-wrench")],t(lang,'how_eyebrow'),
+        t(lang,'how_h1'),
+        f'<p class="lede anim" style="--d:0.28s">{t(lang,"how_lede")}</p>',
+        f'<p class="lede anim" style="--d:0.4s">{t(lang,"how_plain_q")} <a href="{href(lang,"plain")}">{t(lang,"how_plain_link")}</a>.</p>')
     b=f"""{top}
 <section class="grid c2">
-<div class="card">{ico('lock')}<h3>Layer A — Access</h3><p>Write access to the projection config on the head unit. Rests on already-published vulnerabilities and may be closed on newer builds. Documented at reference level only — no exploit, payload or access method.</p><p class="more"><a href="{href('en','sec')}">What researchers have published</a></p></div>
-<div class="card">{ico('display')}<h3>Layer B — The fullscreen change</h3><p>The actual change: projection config values and, on some builds, a small binary patch to the UI rendering component. This is the part worth documenting openly.</p></div>
+<div class="card">{ico('lock')}<h3>{t(lang,'how_layerA_h')}</h3><p>{t(lang,'how_layerA_d')}</p><p class="more"><a href="{href(lang,'sec')}">{t(lang,'how_layerA_link')}</a></p></div>
+<div class="card">{ico('display')}<h3>{t(lang,'how_layerB_h')}</h3><p>{t(lang,'how_layerB_d')}</p></div>
 </section>
-<section class="glass pad"><h2>The method, step by step</h2><div class="grid c2">{steps_html}</div></section>
-<section class="glass pad"><h2>Tools required</h2><p class="sub">Deliberately minimal. The open-source tools are offline and analytical — they describe a change, they do not perform access or flash anything.</p><div class="grid c2">{tools_html}</div></section>
-{research_list()}
-<section class="note warn"><strong>What this does not include.</strong> No exploit code, injection strings, ports, access methods, vendor or tool names, or third-party firmware. Potential new vulnerabilities go through <a href="{REPO}/blob/main/SECURITY.md">responsible disclosure</a>.</section>
+<section class="glass pad"><h2>{t(lang,'how_method_h')}</h2><div class="grid c2">{steps_html}</div></section>
+<section class="glass pad"><h2>{t(lang,'how_tools_h')}</h2><p class="sub">{t(lang,'how_tools_d')}</p><div class="grid c2">{tools_html}</div></section>
+{research_list(lang)}
+<section class="note warn"><strong>{t(lang,'how_exclude_label')}</strong> {t(lang,'how_exclude_d')} <a href="{REPO}/blob/main/SECURITY.md">{t(lang,'resp_disclosure')}</a>.</section>
 </main>
-{footer('en')}
+{footer(lang)}
 {page_end()}"""
-    return [head("en",title,desc,kw,canonical,"how",jsonld=jl), b]
+    return [head(lang,title,desc,kw,canonical,"how",jsonld=jl), b]
 
-# The research notes in the repository, linked from how-it-works
-RESEARCH = [
- ("HU6 compatibility matrix","firmware-compatibility","Reported builds and screens, and what was measured on each."),
- ("Two-phase architecture","root-and-fullscreen-architecture","Why access and the fullscreen change are two separate problems."),
- ("USB architecture","usb-architecture","What is known, and still open, about the USB connection."),
- ("Public projects compared","public-projects","Open BMW and projection projects, and where the comparison stops."),
- ("Research roadmap","research-roadmap","The order of work, from baseline measurements to replication."),
- ("RemoteUI and configuration","remoteui-and-config","Where the projection layout appears to be controlled."),
- ("Finding the fullscreen change","finding-the-fullscreen-change","The config-only test and the offline comparison method."),
- ("Measuring projection","fullscreen-coding","How to measure coverage, and the reported lack of a coding switch."),
- ("Display architecture","display-architecture","Phone image, reserved area and physical panel, kept apart."),
- ("Fullscreen state analysis","fullscreen-state","What a “fullscreen” status can and cannot tell us."),
- ("Persistence and recovery","persistence-and-recovery","What to record about restarts and restoring the factory state."),
- ("Comparing two static reviews","comparative-analysis","Where two independent offline reviews agree and differ."),
- ("Firmware image observations","firmware-analysis","What an offline header review showed."),
- ("Embedded resources","embedded-resources","Why two large resources cannot be tied to a fullscreen patch."),
-]
-def research_list():
-    items="".join(f'<li><a href="{REPO}/blob/main/research/{f}.md">{n}</a><br>{d}</li>' for n,f,d in RESEARCH)
-    return f"""<section class="glass pad" id="research"><h2>Read the research</h2>
-<p class="sub">Every note is public in the repository. Reports are labelled as reports until a second car confirms them.</p>
+# The research notes in the repository, linked from how-it-works (slugs are English-only; captions are translated)
+RESEARCH_SLUGS = ["firmware-compatibility","root-and-fullscreen-architecture","usb-architecture","public-projects",
+ "research-roadmap","remoteui-and-config","finding-the-fullscreen-change","fullscreen-coding","display-architecture",
+ "fullscreen-state","persistence-and-recovery","comparative-analysis","firmware-analysis","embedded-resources"]
+def research_list(lang):
+    items="".join(f'<li><a href="{REPO}/blob/main/research/{f}.md">{t(lang,f"r{i}_t")}</a><br>{t(lang,f"r{i}_d")}</li>'
+                  for i,f in enumerate(RESEARCH_SLUGS,1))
+    return f"""<section class="glass pad" id="research"><h2>{t(lang,'how_research_h')}</h2>
+<p class="sub">{t(lang,'how_research_d')}</p>
 <ul class="clean cols">{items}</ul></section>"""
 
 SEC_CVES = ["CVE-2023-34397","CVE-2023-34398","CVE-2023-34399","CVE-2023-34400","CVE-2023-34401","CVE-2023-34402","CVE-2023-34403",
             "CVE-2023-34404","CVE-2023-34406","CVE-2024-37600","CVE-2024-37601","CVE-2024-37602","CVE-2024-37603"]
-def page_security():
-    canonical=absurl("en","sec")
-    title="Published MBUX Security Research: Kaspersky, Keen Lab and the 13 CVEs"
-    desc=("What Kaspersky and Keen Security Lab publicly disclosed about the first-generation Mercedes-Benz MBUX head unit, "
-          "and how it relates to fullscreen CarPlay and Android Auto on NTG6 / HU6. Citations only, no exploit code.")
-    kw="MBUX security research, Kaspersky Mercedes head unit, Securelist, Keen Security Lab, CVE-2023-34404, CVE-2021-4034, NTG6, HU6"
-    jl=[{"@context":"https://schema.org","@type":"TechArticle","headline":title,"url":canonical,"description":desc,"inLanguage":"en","datePublished":TODAY,
+def page_security(lang):
+    canonical=absurl(lang,"sec")
+    title=t(lang,'sec_title'); desc=t(lang,'sec_desc'); kw=t(lang,'sec_kw')
+    jl=[{"@context":"https://schema.org","@type":"TechArticle","headline":title,"url":canonical,"description":desc,"inLanguage":lang,"datePublished":TODAY,
          "citation":["https://securelist.com/mercedes-benz-head-unit-security-research/115218/",
                      "https://keenlab.tencent.com/en/whitepapers/Mercedes_Benz_Security_Research_Report_Final.pdf"]},
         {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
-          {"@type":"ListItem","position":1,"name":"Home","item":absurl("en","index")},
-          {"@type":"ListItem","position":2,"name":"How it works","item":absurl("en","how")},
-          {"@type":"ListItem","position":3,"name":"Published security research","item":canonical}]}]
-    top=inner_top('en','how','sec',None,"Published security research",[icon("shield-halved")],"Citations only · no exploit code",
-        "What security researchers have published",
-        '<p class="lede anim" style="--d:0.28s">Two well-known research teams studied this generation of Mercedes screens and published their findings. This page explains what they said and why it matters here.</p>')
+          {"@type":"ListItem","position":1,"name":t(lang,'nav_home'),"item":absurl(lang,"index")},
+          {"@type":"ListItem","position":2,"name":t(lang,'nav_how'),"item":absurl(lang,"how")},
+          {"@type":"ListItem","position":3,"name":t(lang,'sec_crumb'),"item":canonical}]}]
+    top=inner_top(lang,'how','sec',None,t(lang,'sec_crumb'),[icon("shield-halved")],t(lang,'sec_eyebrow'),
+        t(lang,'sec_h1'),
+        f'<p class="lede anim" style="--d:0.28s">{t(lang,"sec_lede")}</p>')
     chips="".join(f'<li><a class="chip" href="https://nvd.nist.gov/vuln/detail/{c}">{c}</a></li>' for c in SEC_CVES)
     b=f"""{top}
-<section class="glass pad"><h2>In plain language</h2>
-<p class="sub">Kaspersky and Keen Security Lab looked for weak points in the first-generation MBUX system, the family NTG6 belongs to. They found some, told Mercedes-Benz, and then published reports. Kaspersky’s report thanks Mercedes-Benz for its prompt handling of everything it found.</p>
-<p class="sub">Those reports explain why the car’s screen settings can be reached at all. They do not explain how to make CarPlay or Android Auto full screen. That is a separate question, and it is the one this project works on.</p></section>
-<section class="glass pad"><h2>What was disclosed</h2><div class="grid c2">
-<div class="card"><h3>Kaspersky, 2025</h3><p>Describes the head unit’s boards, its Linux system, internal network, diagnostics, messaging between services and USB data import and export. The team tested on a real car and on its own test bench, and assigned 13 CVE IDs.</p><p class="more"><a href="https://securelist.com/mercedes-benz-head-unit-security-research/115218/">Read the report on Securelist ↗</a></p></div>
-<div class="card"><h3>Keen Security Lab (Tencent)</h3><p>Earlier research on the same platform. Kaspersky recommends it as the starting point for understanding the architecture of MBUX.</p><p class="more"><a href="https://keenlab.tencent.com/en/whitepapers/Mercedes_Benz_Security_Research_Report_Final.pdf">Read the whitepaper (PDF) ↗</a></p></div>
+<section class="glass pad"><h2>{t(lang,'sec_plain_h')}</h2>
+<p class="sub">{t(lang,'sec_plain_d1')}</p>
+<p class="sub">{t(lang,'sec_plain_d2')}</p></section>
+<section class="glass pad"><h2>{t(lang,'sec_disclosed_h')}</h2><div class="grid c2">
+<div class="card"><h3>{t(lang,'sec_kasp_h')}</h3><p>{t(lang,'sec_kasp_d')}</p><p class="more"><a href="https://securelist.com/mercedes-benz-head-unit-security-research/115218/">{t(lang,'sec_kasp_link')} ↗</a></p></div>
+<div class="card"><h3>{t(lang,'sec_keen_h')}</h3><p>{t(lang,'sec_keen_d')}</p><p class="more"><a href="https://keenlab.tencent.com/en/whitepapers/Mercedes_Benz_Security_Research_Report_Final.pdf">{t(lang,'sec_keen_link')} ↗</a></p></div>
 </div></section>
-<section class="glass pad"><h2>The two entries that matter here</h2><div class="grid c2">
-<div class="card"><h3>CVE-2023-34404</h3><p>A command-injection weakness in a monitoring service on the head unit. Contributor reports name it as the way in to the screen’s Linux system.</p><p class="more"><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-34404">Public CVE entry ↗</a></p></div>
-<div class="card"><h3>CVE-2021-4034</h3><p>A widely known flaw in Polkit, a standard Linux component. Kaspersky reports that the head unit used an outdated version, which could let an ordinary account gain administrator rights. It is older than, and separate from, the 13 IDs below.</p><p class="more"><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-4034">Public CVE entry ↗</a></p></div>
+<section class="glass pad"><h2>{t(lang,'sec_two_h')}</h2><div class="grid c2">
+<div class="card"><h3>CVE-2023-34404</h3><p>{t(lang,'sec_cve1_d')}</p><p class="more"><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-34404">{t(lang,'sec_cve_link')} ↗</a></p></div>
+<div class="card"><h3>CVE-2021-4034</h3><p>{t(lang,'sec_cve2_d')}</p><p class="more"><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-4034">{t(lang,'sec_cve_link')} ↗</a></p></div>
 </div></section>
-<section class="glass pad"><h2>The 13 CVE IDs in Kaspersky’s report</h2><ul class="chips">{chips}</ul></section>
-<section class="glass pad"><h2>Why this is only “Layer A”</h2>
-<p class="sub">Layer A is access: being able to reach the settings. Layer B is the fullscreen change itself: what has to be different for the picture to fill the screen. The published research covers Layer A only. Knowing it does not produce a wider picture.</p>
-<p class="sub">Access may also be closed on newer software. Reports should always name the exact build, and nobody should assume a weakness is still present.</p>
-<p class="sub"><a href="{REPO}/blob/main/research/root-and-fullscreen-architecture.md">Two-phase architecture</a> · <a href="{REPO}/blob/main/research/usb-architecture.md">USB architecture</a> · <a href="{REPO}/blob/main/research/prior-research-and-references.md">All references</a></p></section>
-<section class="note warn"><strong>What this project does with it.</strong> It cites public CVE IDs and the original reports. It does not publish exploit code or access steps, and it will not. If you find something new, use <a href="{REPO}/blob/main/SECURITY.md">responsible disclosure</a>.</section>
+<section class="glass pad"><h2>{t(lang,'sec_13_h')}</h2><ul class="chips">{chips}</ul></section>
+<section class="glass pad"><h2>{t(lang,'sec_layerA_h')}</h2>
+<p class="sub">{t(lang,'sec_layerA_d1')}</p>
+<p class="sub">{t(lang,'sec_layerA_d2')}</p>
+<p class="sub"><a href="{REPO}/blob/main/research/root-and-fullscreen-architecture.md">{t(lang,'r2_t')}</a> · <a href="{REPO}/blob/main/research/usb-architecture.md">{t(lang,'r3_t')}</a> · <a href="{REPO}/blob/main/research/prior-research-and-references.md">{t(lang,'sec_refs_all')}</a></p></section>
+<section class="note warn"><strong>{t(lang,'sec_closing_label')}</strong> {t(lang,'sec_closing_d1')} {t(lang,'sec_closing_d2')} {t(lang,'sec_closing_d3')} <a href="{REPO}/blob/main/SECURITY.md">{t(lang,'resp_disclosure')}</a>.</section>
 </main>
-{footer('en')}
+{footer(lang)}
 {page_end()}"""
-    return [head("en",title,desc,kw,canonical,"sec",jsonld=jl), b]
+    return [head(lang,title,desc,kw,canonical,"sec",jsonld=jl), b]
 
-STATUS_DATA = {
-  "updated": TODAY,
-  "headline": "Mechanism documented. Waiting on a verified config-only result from a real car.",
-  "phases":[
-    {"name":"Map the projection configuration fields","pct":90,"state":"prog"},
-    {"name":"Document the two-phase architecture (access vs change)","pct":100,"state":"done"},
-    {"name":"Publish offline analysis tools","pct":100,"state":"done"},
-    {"name":"Cite prior public security research & CVEs","pct":100,"state":"done"},
-    {"name":"Confirmed config-only fullscreen on a known build","pct":10,"state":"open"},
-    {"name":"Redacted binary diff of the fullscreen change","pct":5,"state":"open"},
-    {"name":"CarPlay projection fields confirmed","pct":20,"state":"open"},
-    {"name":"Openly licensed, reproducible method both platforms","pct":15,"state":"open"},
-  ],
-  "have":[
-    "First measured baseline: factory CarPlay window 1280×708 on a 1920×720 panel (build 081, 12.3″), one report",
-    "Reported Android Auto values (width 1280→1920, density 360→240, actualDensity 300→200, aspect 1.5→1.0)",
-    "Two-phase model: access (Layer A) vs the fullscreen change (Layer B)",
-    "Offline tools: fullscreen_config.py, viewport.py, remoteui_diff.py",
-    "Prior research cited: Kaspersky/Securelist, Keen Lab, 13 CVEs incl. CVE-2023-34404 + Polkit CVE-2021-4034",
-    "Exploit-free alternative route documented (external projection device)",
-    "Structured measurement report form for community data",
-  ],
-  "missing":[
-    "A confirmed config-only result on a named build (does config alone widen it?)",
-    "A redacted binary-diff summary showing exactly what the fullscreen patch changes",
-    "Confirmation of the CarPlay config fields and resolutions",
-    "Per-build compatibility data (which builds accept the change)",
-  ],
-}
-STATUS_JS = """
+PHASES_META = [("sd_phase1",90,"prog"),("sd_phase2",100,"done"),("sd_phase3",100,"done"),("sd_phase4",100,"done"),
+               ("sd_phase5",10,"open"),("sd_phase6",5,"open"),("sd_phase7",20,"open"),("sd_phase8",15,"open")]
+def status_data(lang):
+    return {
+      "updated": TODAY,
+      "headline": t(lang,'sd_headline'),
+      "phases":[{"name":t(lang,key),"pct":pct,"state":state} for key,pct,state in PHASES_META],
+      "have":[t(lang,f'sd_have{i}') for i in range(1,8)],
+      "missing":[t(lang,f'sd_missing{i}') for i in range(1,5)],
+    }
+STATUS_JS_TMPL = """
 <script>
 fetch('STATUSURL').then(function(r){return r.json();}).then(function(d){
   document.getElementById('headline').textContent=d.headline;
-  document.getElementById('updated').textContent='Last updated '+d.updated;
-  var st={done:['Done','s-done'],prog:['In progress','s-prog'],open:['Open','s-open']};
+  document.getElementById('updated').textContent=STLASTUPDATED+' '+d.updated;
+  var st={done:[STDONE,'s-done'],prog:[STPROG,'s-prog'],open:[STOPEN,'s-open']};
   document.getElementById('bars').innerHTML=d.phases.map(function(p){
     var s=st[p.state]||st.open;
     return '<div class="bar-row"><span class="bar-label">'+p.name+' <span class="pill-state '+s[1]+'">'+s[0]+'</span></span><span class="bar-pct">'+p.pct+'%</span><span class="bar"><span style="width:'+p.pct+'%"></span></span></div>';
@@ -1142,29 +1112,33 @@ fetch('STATUSURL').then(function(r){return r.json();}).then(function(d){
   document.getElementById('missing').innerHTML=li(d.missing);
 }).catch(function(){document.getElementById('headline').textContent='Status data unavailable — see the GitHub repository.';});
 </script>"""
-def page_status():
-    canonical=absurl("en","status")
-    title="Live Status — Open-Source Fullscreen CarPlay & Android Auto on NTG6 / HU6"
-    desc=("Live status of the open-source effort to enable native fullscreen Apple CarPlay and Android Auto on "
-          "Mercedes NTG6 / HU6: what is done, what is missing, and the single result the project is waiting on.")
-    kw="NTG6 fullscreen status, HU6 CarPlay progress, Android Auto fullscreen open source status, roadmap, what is missing"
+def status_js(lang, url):
+    return (STATUS_JS_TMPL.replace("STATUSURL", url)
+            .replace("STLASTUPDATED", json.dumps(t(lang,'status_lastupdated_prefix'), ensure_ascii=False))
+            .replace("STDONE", json.dumps(t(lang,'st_done'), ensure_ascii=False))
+            .replace("STPROG", json.dumps(t(lang,'st_prog'), ensure_ascii=False))
+            .replace("STOPEN", json.dumps(t(lang,'st_open'), ensure_ascii=False)))
+def page_status(lang):
+    canonical=absurl(lang,"status")
+    title=t(lang,'status_title'); desc=t(lang,'status_desc'); kw=t(lang,'status_kw')
     jl=[{"@context":"https://schema.org","@type":"TechArticle","headline":title,"url":canonical,"datePublished":TODAY,"dateModified":TODAY}]
-    top = inner_top('en','status','status',None,"Live status",[icon("chart-simple")],"Live status","Where the research is now",
-        '<p class="lede" id="headline">Loading current status…</p><p class="updated" id="updated"></p>')
+    top = inner_top(lang,'status','status',None,t(lang,'nav_status'),[icon("chart-simple")],t(lang,'nav_status'),t(lang,'status_h1'),
+        f'<p class="lede" id="headline">{t(lang,"status_loading")}</p><p class="updated" id="updated"></p>')
+    status_url = ROOT + ("status.json" if lang=="en" else f"status.{lang}.json")
     b=f"""{top}
-{measured('en')}
-<section class="glass pad"><h2>Progress by track</h2><div class="bars" id="bars"></div></section>
+{measured(lang)}
+<section class="glass pad"><h2>{t(lang,'status_progress_h')}</h2><div class="bars" id="bars"></div></section>
 <div class="grid c2">
-<section class="glass pad"><h2 class="good">✓ What we have</h2><ul class="clean" id="have"></ul></section>
-<section class="glass pad"><h2 class="warn">◻ What's missing</h2><ul class="clean" id="missing"></ul></section>
+<section class="glass pad"><h2 class="good">✓ {t(lang,'status_have_h')}</h2><ul class="clean" id="have"></ul></section>
+<section class="glass pad"><h2 class="warn">◻ {t(lang,'status_missing_h')}</h2><ul class="clean" id="missing"></ul></section>
 </div>
-<section class="glass pad"><h2>The one thing that unblocks everything</h2>
-<p class="sub">A single facts-only measurement from a real NTG6 car — does a reversible config change widen the projection on your build? That answer turns an open question into an open solution.</p>
-<div class="btns"><a class="cta" href="{FORM}">Submit a measurement</a><a class="cta ghost" href="{href('en','how')}">How to test</a><a class="cta ghost" href="{href('en','plain')}#tasks">Pick a task</a></div>
-<p class="sub after">Want the details? <a href="{href('en','how')}#research">Read the research notes</a>.</p></section>
+<section class="glass pad"><h2>{t(lang,'status_unblock_h')}</h2>
+<p class="sub">{t(lang,'status_unblock_d')}</p>
+<div class="btns"><a class="cta" href="{FORM}">{t(lang,'status_submit_cta')}</a><a class="cta ghost" href="{href(lang,'how')}">{t(lang,'status_test_cta')}</a><a class="cta ghost" href="{href(lang,'plain')}#tasks">{t(lang,'cta_tasks')}</a></div>
+<p class="sub after">{t(lang,'status_details_q')} <a href="{href(lang,'how')}#research">{t(lang,'status_research_link')}</a>.</p></section>
 </main>
-"""+footer('en')+"\n"+page_end(extra=STATUS_JS.replace("STATUSURL", ROOT+"status.json"))
-    return [head("en",title,desc,kw,canonical,"status",jsonld=jl), b]
+"""+footer(lang)+"\n"+page_end(extra=status_js(lang, status_url))
+    return [head(lang,title,desc,kw,canonical,"status",jsonld=jl), b]
 
 # ===========================================================================
 # WRITE EVERYTHING
@@ -1182,12 +1156,12 @@ for lang in LANGS:
     write(root_rel(lang,"models.html"), page_models(lang))
     for m in MODELS:
         write(model_rel(lang,m[0]), page_model(lang,m))
-
-write("how-it-works.html", page_how())
-write("status.html", page_status())
-write("security-research.html", page_security())
-with open(os.path.join(OUT,"status.json"),"w") as f:
-    json.dump(STATUS_DATA,f,ensure_ascii=False,indent=2)
+    write(root_rel(lang,"how-it-works.html"), page_how(lang))
+    write(root_rel(lang,"status.html"), page_status(lang))
+    write(root_rel(lang,"security-research.html"), page_security(lang))
+    status_fname = "status.json" if lang=="en" else f"status.{lang}.json"
+    with open(os.path.join(OUT,status_fname),"w") as f:
+        json.dump(status_data(lang),f,ensure_ascii=False,indent=2)
 
 # robots.txt
 with open(os.path.join(OUT,"robots.txt"),"w") as f:
@@ -1212,9 +1186,9 @@ for lang in LANGS:
     rows.append(sm_url(absurl(lang,"models"),"models",None,"0.8"))
     for m in MODELS:
         rows.append(sm_url(absurl(lang,"model",m[0]),"model",m[0],"0.7"))
-rows.append(sm_url(absurl("en","how"),"how",None,"0.8"))
-rows.append(sm_url(absurl("en","sec"),"sec",None,"0.7"))
-rows.append(sm_url(absurl("en","status"),"status",None,"0.7"))
+    rows.append(sm_url(absurl(lang,"how"),"how",None,"0.8"))
+    rows.append(sm_url(absurl(lang,"sec"),"sec",None,"0.7"))
+    rows.append(sm_url(absurl(lang,"status"),"status",None,"0.7"))
 sm=('<?xml version="1.0" encoding="UTF-8"?>\n'
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     +"\n".join(rows)+"\n</urlset>\n")
@@ -1265,5 +1239,5 @@ T-Class/Citan/EQT W420.
 with open(os.path.join(OUT,"llms.txt"),"w") as f:
     f.write(llms)
 
-n_pages = len(LANGS)*(5+len(MODELS))+3
+n_pages = len(LANGS)*(8+len(MODELS))
 print("WROTE %d languages, %d pages total, sitemap %d urls" % (len(LANGS), n_pages, len(rows)))

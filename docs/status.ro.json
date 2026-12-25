@@ -1,0 +1,61 @@
+{
+  "updated": "2026-12-25",
+  "headline": "Mecanism documentat. Se așteaptă un rezultat doar-config verificat de pe o mașină reală.",
+  "phases": [
+    {
+      "name": "Maparea câmpurilor de configurație a proiecției",
+      "pct": 90,
+      "state": "prog"
+    },
+    {
+      "name": "Documentarea arhitecturii în două faze (acces vs schimbare)",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Publicarea uneltelor de analiză offline",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Citarea cercetării de securitate anterioare publice & a CVE-urilor",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Ecran complet doar-config confirmat pe un build cunoscut",
+      "pct": 10,
+      "state": "open"
+    },
+    {
+      "name": "Diff binar redactat al schimbării de ecran complet",
+      "pct": 5,
+      "state": "open"
+    },
+    {
+      "name": "Câmpurile de configurație CarPlay confirmate",
+      "pct": 20,
+      "state": "open"
+    },
+    {
+      "name": "Metodă deschis licențiată și reproductibilă pentru ambele platforme",
+      "pct": 15,
+      "state": "open"
+    }
+  ],
+  "have": [
+    "Prima măsurătoare de bază: fereastră CarPlay din fabrică 1280×708 pe un panou 1920×720 (build 081, 12,3″), un raport",
+    "Valori Android Auto raportate (lățime 1280→1920, densitate 360→240, actualDensity 300→200, aspect 1.5→1.0)",
+    "Model în două faze: acces (Stratul A) vs schimbarea de ecran complet (Stratul B)",
+    "Unelte offline: fullscreen_config.py, viewport.py, remoteui_diff.py",
+    "Cercetare anterioară citată: Kaspersky/Securelist, Keen Lab, 13 CVE-uri incl. CVE-2023-34404 + Polkit CVE-2021-4034",
+    "Rută alternativă fără exploit documentată (dispozitiv extern de proiecție)",
+    "Formular structurat de raport de măsurătoare pentru date comunitare"
+  ],
+  "missing": [
+    "Un rezultat doar-config confirmat pe un build numit (doar configul singur îl lărgește?)",
+    "Un rezumat de diff binar redactat care arată exact ce schimbă patch-ul de ecran complet",
+    "Confirmarea câmpurilor de configurație CarPlay și a rezoluțiilor",
+    "Date de compatibilitate per build (care build-uri acceptă schimbarea)"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "updated": "2026-12-25",
+  "headline": "Mekanismen dokumenterad. Väntar på ett verifierat endast-konfig-resultat från en riktig bil.",
+  "phases": [
+    {
+      "name": "Kartläggning av projektionskonfigurationsfälten",
+      "pct": 90,
+      "state": "prog"
+    },
+    {
+      "name": "Dokumentera tvåfasarkitekturen (åtkomst vs ändring)",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Publicera offline-analysverktyg",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Citera tidigare offentlig säkerhetsforskning och CVE:er",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Bekräftad endast-konfig-helskärm på en känd build",
+      "pct": 10,
+      "state": "open"
+    },
+    {
+      "name": "Redigerad binär diff av helskärmsändringen",
+      "pct": 5,
+      "state": "open"
+    },
+    {
+      "name": "Bekräftade CarPlay-projektionsfält",
+      "pct": 20,
+      "state": "open"
+    },
+    {
+      "name": "Öppet licensierad, reproducerbar metod för båda plattformarna",
+      "pct": 15,
+      "state": "open"
+    }
+  ],
+  "have": [
+    "Första uppmätta baslinjen: fabrikens CarPlay-fönster 1280×708 på en 1920×720-panel (build 081, 12,3″), en rapport",
+    "Rapporterade Android Auto-värden (bredd 1280→1920, densitet 360→240, actualDensity 300→200, bildförhållande 1.5→1.0)",
+    "Tvåfasmodell: åtkomst (Lager A) vs helskärmsändringen (Lager B)",
+    "Offline-verktyg: fullscreen_config.py, viewport.py, remoteui_diff.py",
+    "Citerad tidigare forskning: Kaspersky/Securelist, Keen Lab, 13 CVE:er inkl. CVE-2023-34404 + Polkit CVE-2021-4034",
+    "Dokumenterad exploitfri alternativ väg (extern projektionsenhet)",
+    "Strukturerat mätrapportformulär för community-data"
+  ],
+  "missing": [
+    "Ett bekräftat endast-konfig-resultat på en namngiven build (utökar enbart konfigurationen det?)",
+    "En redigerad binär diff-sammanfattning som exakt visar vad helskärmspatchen ändrar",
+    "Bekräftelse av CarPlay-konfigurationsfält och upplösningar",
+    "Kompatibilitetsdata per build (vilka builds accepterar ändringen)"
+  ]
+}

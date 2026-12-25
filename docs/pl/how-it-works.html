@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-site-verification" content="FOYBXOkR5Zesq8aJIXepiK1oEY_DHPZmYLyRQvc0puc">
+<title>Jak można by włączyć pełny ekran CarPlay i Android Auto na NTG6 — i jakie narzędzia są do tego potrzebne</title>
+<meta name="description" content="Jak mogłaby działać natywna projekcja na pełnym ekranie na Mercedes NTG6 / HU6: dwie warstwy (dostęp i zmiana pełnoekranowa), odwracalny test tylko-konfig, offline’owy diff binarny i dokładne narzędzia open source, które są do tego potrzebne.">
+<meta name="keywords" content="jak zrobić CarPlay pełny ekran NTG6, narzędzia Android Auto pełny ekran, RemoteUI, diff binarny, test tylko-konfig, metoda MBUX HU6, open source">
+<link rel="canonical" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/pl/how-it-works.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jak można by włączyć pełny ekran CarPlay i Android Auto na NTG6 — i jakie narzędzia są do tego potrzebne">
+<meta property="og:description" content="Jak mogłaby działać natywna projekcja na pełnym ekranie na Mercedes NTG6 / HU6: dwie warstwy (dostęp i zmiana pełnoekranowa), odwracalny test tylko-konfig, offline’owy diff binarny i dokładne narzędzia open source, które są do tego potrzebne.">
+<meta property="og:url" content="https://time4cs.github.io/mercedes-ntg6-hu6-research/pl/how-it-works.html">
+<meta property="og:site_name" content="Mercedes NTG6 / HU6 Fullscreen Research">
+<meta property="og:locale" content="pl">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jak można by włączyć pełny ekran CarPlay i Android Auto na NTG6 — i jakie narzędzia są do tego potrzebne">
+<meta name="twitter:description" content="Jak mogłaby działać natywna projekcja na pełnym ekranie na Mercedes NTG6 / HU6: dwie warstwy (dostęp i zmiana pełnoekranowa), odwracalny test tylko-konfig, offline’owy diff binarny i dokładne narzędzia open source, które są do tego potrzebne.">
+<link rel="alternate" hreflang="en" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/how-it-works.html">
+<link rel="alternate" hreflang="de" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/de/how-it-works.html">
+<link rel="alternate" hreflang="fr" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/fr/how-it-works.html">
+<link rel="alternate" hreflang="it" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/it/how-it-works.html">
+<link rel="alternate" hreflang="es" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/es/how-it-works.html">
+<link rel="alternate" hreflang="ro" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/ro/how-it-works.html">
+<link rel="alternate" hreflang="ru" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/ru/how-it-works.html">
+<link rel="alternate" hreflang="nl" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/nl/how-it-works.html">
+<link rel="alternate" hreflang="pl" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/pl/how-it-works.html">
+<link rel="alternate" hreflang="pt" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/pt/how-it-works.html">
+<link rel="alternate" hreflang="tr" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/tr/how-it-works.html">
+<link rel="alternate" hreflang="zh" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/zh/how-it-works.html">
+<link rel="alternate" hreflang="uk" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/uk/how-it-works.html">
+<link rel="alternate" hreflang="cs" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/cs/how-it-works.html">
+<link rel="alternate" hreflang="sv" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/sv/how-it-works.html">
+<link rel="alternate" hreflang="x-default" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/how-it-works.html">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://db.onlinewebfonts.com/c/8cb707a9b8a73f8a7403336b861c3074?family=BubbledotICG-FinePos" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="/mercedes-ntg6-hu6-research/home.css">
+<link rel="stylesheet" href="/mercedes-ntg6-hu6-research/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Find the native fullscreen change on Mercedes NTG6 / HU6", "description": "Jak mogłaby działać natywna projekcja na pełnym ekranie na Mercedes NTG6 / HU6: dwie warstwy (dostęp i zmiana pełnoekranowa), odwracalny test tylko-konfig, offline’owy diff binarny i dokładne narzędzia open source, które są do tego potrzebne.", "step": [{"@type": "HowToStep", "position": 1, "name": "Potwierdź swoją jednostkę", "text": "Odczytaj poziom API / build oprogramowania i rozmiar ekranu. Pełny ekran zależy od builda."}, {"@type": "HowToStep", "position": 2, "name": "Test tylko-konfig (odwracalny)", "text": "Na jednostce, którą posiadasz, zmień konfigurację projekcji (szerokość 1280→1920, gęstość, proporcje) i obserwuj."}, {"@type": "HowToStep", "position": 3, "name": "Jeśli trzeba, zlokalizuj zmianę binarną", "text": "Porównaj offline oryginalny i zmodyfikowany komponent renderowania UI z tego samego builda, aby dokładnie znaleźć, co się zmieniło."}, {"@type": "HowToStep", "position": 4, "name": "Zgłoś zredagowany wynik", "text": "Opublikuj id builda, wartości konfiguracji i zredagowane podsumowanie diff — nigdy binarkę, exploit ani metodę dostępu."}]}</script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Przejdź do głównej treści</a>
+<div class="bg" aria-hidden="true"><canvas id="bgfx"></canvas><div class="glow"></div><div class="grid"></div><div class="scrim"></div></div>
+<div class="topbar"><header class="hdr">
+  <a class="logo" href="/mercedes-ntg6-hu6-research/pl/index.html" aria-label="NTG6 / HU6 – Start"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ea2ff"/><stop offset="0.5" stop-color="#a98bff"/><stop offset="1" stop-color="#10b6c9"/></linearGradient></defs><rect x="6" y="12" width="36" height="24" rx="5" fill="none" stroke="url(#g)" stroke-width="3"/><rect x="12" y="17" width="24" height="14" rx="2" fill="url(#g)" opacity="0.9"/></svg></a>
+  <nav class="navpill" aria-label="Główna nawigacja"><a href="/mercedes-ntg6-hu6-research/pl/index.html">Start</a><a href="/mercedes-ntg6-hu6-research/pl/in-plain-terms.html">Prostymi słowami</a><a href="/mercedes-ntg6-hu6-research/pl/android-auto-fullscreen.html">Android Auto</a><a href="/mercedes-ntg6-hu6-research/pl/carplay-fullscreen.html">CarPlay</a><a href="/mercedes-ntg6-hu6-research/pl/models.html">Modele</a><a class="active" aria-current="page" href="/mercedes-ntg6-hu6-research/pl/how-it-works.html">Jak to działa</a><a href="/mercedes-ntg6-hu6-research/pl/status.html">Status</a></nav>
+  <div class="lang">
+    <button type="button" class="signin" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu" aria-label="Język: PL – Polski">PL&nbsp;<span aria-hidden="true">▾</span></button>
+    <div class="lang-menu" id="langMenu" role="menu" aria-label="Język"><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/how-it-works.html" hreflang="en" lang="en">English</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/de/how-it-works.html" hreflang="de" lang="de">Deutsch</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/fr/how-it-works.html" hreflang="fr" lang="fr">Français</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/it/how-it-works.html" hreflang="it" lang="it">Italiano</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/es/how-it-works.html" hreflang="es" lang="es">Español</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/ro/how-it-works.html" hreflang="ro" lang="ro">Română</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/ru/how-it-works.html" hreflang="ru" lang="ru">Русский</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/nl/how-it-works.html" hreflang="nl" lang="nl">Nederlands</a><a class="active" aria-current="page" role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/pl/how-it-works.html" hreflang="pl" lang="pl">Polski</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/pt/how-it-works.html" hreflang="pt" lang="pt">Português</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/tr/how-it-works.html" hreflang="tr" lang="tr">Türkçe</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/zh/how-it-works.html" hreflang="zh" lang="zh">中文</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/uk/how-it-works.html" hreflang="uk" lang="uk">Українська</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/cs/how-it-works.html" hreflang="cs" lang="cs">Čeština</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/sv/how-it-works.html" hreflang="sv" lang="sv">Svenska</a></div>
+  </div>
+  <a class="signin desktop" href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml">Dołącz</a>
+  <div class="menu">
+    <button type="button" class="burger" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
+    <nav class="nav-menu" id="navMenu" aria-label="Główna nawigacja"><a href="/mercedes-ntg6-hu6-research/pl/index.html">Start</a><a href="/mercedes-ntg6-hu6-research/pl/in-plain-terms.html">Prostymi słowami</a><a href="/mercedes-ntg6-hu6-research/pl/android-auto-fullscreen.html">Android Auto</a><a href="/mercedes-ntg6-hu6-research/pl/carplay-fullscreen.html">CarPlay</a><a href="/mercedes-ntg6-hu6-research/pl/models.html">Modele</a><a class="active" aria-current="page" href="/mercedes-ntg6-hu6-research/pl/how-it-works.html">Jak to działa</a><a href="/mercedes-ntg6-hu6-research/pl/status.html">Status</a><a class="contribute" href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml">Dołącz</a></nav>
+  </div>
+</header></div>
+<main class="wrap" id="main" tabindex="-1">
+<nav class="crumb" aria-label="Ścieżka nawigacji"><a href="/mercedes-ntg6-hu6-research/pl/index.html">Start</a> <span aria-hidden="true">›</span> <span aria-current="page">Jak to działa</span></nav>
+<section class="phero">
+  <div class="trust anim" style="--d:0.05s"><span class="av"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></span><span class="trust-pill">Metoda · poziom referencyjny</span></div>
+  <h1 class="anim" style="--d:0.12s">Jak można by to zrobić — i jakie narzędzia są potrzebne</h1>
+  <p class="lede anim" style="--d:0.28s">Pełny ekran na NTG6 / HU6 ma dwie osobne warstwy. To właśnie ich rozdzielenie umożliwia otwartą, legalną i powtarzalną ścieżkę.</p>
+  <p class="lede anim" style="--d:0.4s">Wolisz prosty język? <a href="/mercedes-ntg6-hu6-research/pl/in-plain-terms.html">Przeczytaj to zamiast</a>.</p>
+</section>
+<section class="grid c2">
+<div class="card"><span class="ico"><i class="fa-solid fa-lock" aria-hidden="true"></i></span><h3>Warstwa A — Dostęp</h3><p>Dostęp do zapisu do konfiguracji projekcji na jednostce. Opiera się na już opublikowanych podatnościach i może być zamknięty na nowszych buildach. Udokumentowane wyłącznie na poziomie referencyjnym — bez exploitu, ładunku czy metody dostępu.</p><p class="more"><a href="/mercedes-ntg6-hu6-research/pl/security-research.html">Co opublikowali badacze</a></p></div>
+<div class="card"><span class="ico"><i class="fa-solid fa-display" aria-hidden="true"></i></span><h3>Warstwa B — Zmiana pełnoekranowa</h3><p>Sama zmiana: wartości konfiguracji projekcji oraz, na niektórych buildach, mała binarna łatka do komponentu renderowania UI. To ta część warta otwartego udokumentowania.</p></div>
+</section>
+<section class="glass pad"><h2>Metoda krok po kroku</h2><div class="grid c2"><div class="card"><span class="ico num-ico" aria-hidden="true">1</span><h3>Potwierdź swoją jednostkę</h3><p>Odczytaj poziom API / build oprogramowania i rozmiar ekranu. Pełny ekran zależy od builda.</p></div><div class="card"><span class="ico num-ico" aria-hidden="true">2</span><h3>Test tylko-konfig (odwracalny)</h3><p>Na jednostce, którą posiadasz, zmień konfigurację projekcji (szerokość 1280→1920, gęstość, proporcje) i obserwuj.</p></div><div class="card"><span class="ico num-ico" aria-hidden="true">3</span><h3>Jeśli trzeba, zlokalizuj zmianę binarną</h3><p>Porównaj offline oryginalny i zmodyfikowany komponent renderowania UI z tego samego builda, aby dokładnie znaleźć, co się zmieniło.</p></div><div class="card"><span class="ico num-ico" aria-hidden="true">4</span><h3>Zgłoś zredagowany wynik</h3><p>Opublikuj id builda, wartości konfiguracji i zredagowane podsumowanie diff — nigdy binarkę, exploit ani metodę dostępu.</p></div></div></section>
+<section class="glass pad"><h2>Potrzebne narzędzia</h2><p class="sub">Celowo minimalne. Narzędzia open source działają offline i są analityczne — opisują zmianę, nie wykonują dostępu ani niczego nie flashują.</p><div class="grid c2"><div class="card"><h3>Własny Mercedes z NTG6 / HU6</h3><p>Jedyny wymóg sprzętowy.</p></div><div class="card"><h3>Sposób na odczyt/edycję konfiguracji projekcji na własnej jednostce</h3><p>Aby można było wypróbować odwracalny test tylko-konfig. Ta strona nie dostarcza metod dostępu.</p></div><div class="card"><h3>fullscreen_config.py</h3><p>Generuje i sprawdza wartości projekcji dla dowolnego rozmiaru ekranu.</p><p class="more"><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/tools/fullscreen_config.py" aria-label="Otwórz fullscreen_config.py">Otwórz ↗</a></p></div><div class="card"><h3>viewport.py</h3><p>Oblicza pokrycie projekcji / letterboxing.</p><p class="more"><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/tools" aria-label="Otwórz viewport.py">Otwórz ↗</a></p></div><div class="card"><h3>remoteui_diff.py</h3><p>Offline’owy diff do zlokalizowania zmiany; tworzy zredagowane podsumowanie.</p><p class="more"><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/tools/remoteui_diff.py" aria-label="Otwórz remoteui_diff.py">Otwórz ↗</a></p></div><div class="card"><h3>Wcześniejsze badania publiczne</h3><p>Już ujawnione badania bezpieczeństwa MBUX i CVE, plus projekty projekcji bez exploitów.</p><p class="more"><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/prior-research-and-references.md" aria-label="Otwórz Wcześniejsze badania publiczne">Otwórz ↗</a></p></div></div></section>
+<section class="glass pad" id="research"><h2>Przeczytaj badania</h2>
+<p class="sub">Każda notatka jest publiczna w repozytorium. Zgłoszenia pozostają zgłoszeniami, dopóki nie potwierdzi ich drugi samochód.</p>
+<ul class="clean cols"><li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/firmware-compatibility.md">Macierz zgodności HU6</a><br>Zgłoszone buildy i ekrany oraz to, co zmierzono na każdym z nich.</li><li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/root-and-fullscreen-architecture.md">Architektura dwufazowa</a><br>Dlaczego dostęp i zmiana pełnoekranowa to dwa osobne problemy.</li><li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/usb-architecture.md">Architektura USB</a><br>Co wiadomo, a co wciąż jest otwarte, w sprawie połączenia USB.</li><li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/public-projects.md">Porównanie z publicznymi projektami</a><br>Otwarte projekty BMW i projekcyjne, i gdzie kończy się porównanie.</li><li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/research-roadmap.md">Mapa drogowa badań</a><br>Kolejność prac, od pomiarów bazowych po replikację.</li><li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/remoteui-and-config.md">RemoteUI i konfiguracja</a><br>Gdzie najwyraźniej jest sterowany układ projekcji.</li><li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/finding-the-fullscreen-change.md">Znalezienie zmiany pełnoekranowej</a><br>Test tylko-konfig i metoda porównania offline.</li><li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/fullscreen-coding.md">Pomiar projekcji</a><br>Jak zmierzyć pokrycie i zgłaszany brak przełącznika programowego.</li><li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/display-architecture.md">Architektura wyświetlacza</a><br>Obraz telefonu, zarezerwowany obszar i fizyczny panel, trzymane osobno.</li><li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/fullscreen-state.md">Analiza stanu pełnoekranowego</a><br>Co status „pełny ekran” może, a czego nie może nam powiedzieć.</li><li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/persistence-and-recovery.md">Trwałość i przywracanie</a><br>Co odnotować w sprawie restartów i przywracania stanu fabrycznego.</li><li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/comparative-analysis.md">Porównanie dwóch statycznych analiz</a><br>Gdzie dwie niezależne analizy offline się zgadzają, a gdzie różnią.</li><li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/firmware-analysis.md">Obserwacje obrazu firmware</a><br>Co pokazał offline’owy przegląd nagłówków.</li><li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/embedded-resources.md">Zasoby wbudowane</a><br>Dlaczego dwóch dużych zasobów nie można powiązać z łatką pełnoekranową.</li></ul></section>
+<section class="note warn"><strong>Czego tu nie ma.</strong> Żadnego kodu exploita, ciągów injection, portów, metod dostępu, nazw producentów ani narzędzi, ani firmware'u firm trzecich. Ewentualne nowe podatności trafiają przez <a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/SECURITY.md">odpowiedzialne ujawnienie</a>.</section>
+</main>
+<footer><div class="wrap"><div class="glass">
+<div class="foot-grid">
+<div><div class="brand">NTG6 · HU6 Fullscreen</div>
+<p class="sub">Niezależne badania open-source nad natywnym pełnym ekranem Apple CarPlay i Android Auto na Mercedes-Benz MBUX NTG6 / HU6. Niepowiązane z Mercedes-Benz.</p></div>
+<div>
+<p><a href="/mercedes-ntg6-hu6-research/pl/in-plain-terms.html">Prostymi słowami</a></p>
+<p><a href="/mercedes-ntg6-hu6-research/pl/android-auto-fullscreen.html">Android Auto pełny ekran</a></p>
+<p><a href="/mercedes-ntg6-hu6-research/pl/carplay-fullscreen.html">Apple CarPlay pełny ekran</a></p>
+<p><a href="/mercedes-ntg6-hu6-research/pl/how-it-works.html">Jak to działa i narzędzia</a></p>
+<p><a href="/mercedes-ntg6-hu6-research/pl/status.html">Status na żywo</a></p>
+</div>
+<div>
+<p><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research">GitHub</a></p>
+<p><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml">Zgłoś pomiar</a></p>
+<p><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/SECURITY.md">Responsible disclosure</a></p>
+</div>
+</div>
+<hr class="sep"><p class="updated">Tylko dokumentacja na poziomie referencyjnym — bez kodu exploitów, ładunków ani oprogramowania firm trzecich. Pracuj tylko na sprzęcie, który posiadasz. Ostatnia aktualizacja 2026-12-25.</p>
+<p class="updated">Podziękowania dla współtwórców z Reddita u/cnnn_ · u/radeonorama</p>
+<p class="updated" style="font-size:11px;opacity:.6">Display headline font via <a href="https://www.onlinewebfonts.com" rel="nofollow">Web Fonts</a>.</p>
+</div></div></footer>
+<script src="/mercedes-ntg6-hu6-research/main.js"></script>
+</body></html>

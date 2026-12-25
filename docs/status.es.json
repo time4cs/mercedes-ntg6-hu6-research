@@ -1,0 +1,61 @@
+{
+  "updated": "2026-12-25",
+  "headline": "Mecanismo documentado. Esperando un resultado solo-config verificado de un coche real.",
+  "phases": [
+    {
+      "name": "Mapear los campos de configuración de proyección",
+      "pct": 90,
+      "state": "prog"
+    },
+    {
+      "name": "Documentar la arquitectura de dos fases (acceso vs cambio)",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Publicar herramientas de análisis sin conexión",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Citar investigación de seguridad y CVE públicas previas",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Pantalla completa solo-config confirmada en un build conocido",
+      "pct": 10,
+      "state": "open"
+    },
+    {
+      "name": "Diff binario redactado del cambio a pantalla completa",
+      "pct": 5,
+      "state": "open"
+    },
+    {
+      "name": "Campos de configuración de CarPlay confirmados",
+      "pct": 20,
+      "state": "open"
+    },
+    {
+      "name": "Método reproducible y con licencia abierta para ambas plataformas",
+      "pct": 15,
+      "state": "open"
+    }
+  ],
+  "have": [
+    "Primera medición de referencia: ventana de CarPlay de fábrica 1280×708 en un panel de 1920×720 (build 081, 12,3″), un informe",
+    "Valores de Android Auto reportados (ancho 1280→1920, densidad 360→240, actualDensity 300→200, relación 1.5→1.0)",
+    "Modelo de dos fases: acceso (capa A) vs el cambio a pantalla completa (capa B)",
+    "Herramientas sin conexión: fullscreen_config.py, viewport.py, remoteui_diff.py",
+    "Investigación previa citada: Kaspersky/Securelist, Keen Lab, 13 CVE incl. CVE-2023-34404 + CVE-2021-4034 de Polkit",
+    "Ruta alternativa sin exploits documentada (dispositivo de proyección externo)",
+    "Formulario estructurado de informe de medición para datos de la comunidad"
+  ],
+  "missing": [
+    "Un resultado solo-config confirmado en un build nombrado (¿la config por sí sola lo ensancha?)",
+    "Un resumen de diff binario redactado que muestra exactamente qué cambia el parche de pantalla completa",
+    "Confirmación de los campos de configuración y resoluciones de CarPlay",
+    "Datos de compatibilidad por build (qué builds aceptan el cambio)"
+  ]
+}

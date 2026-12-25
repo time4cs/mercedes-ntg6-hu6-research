@@ -1,0 +1,61 @@
+{
+  "updated": "2026-12-25",
+  "headline": "Mekanizma belgelendi. Gerçek bir araçtan doğrulanmış bir yalnızca-yapılandırma sonucu bekleniyor.",
+  "phases": [
+    {
+      "name": "Projeksiyon yapılandırma alanlarını haritalamak",
+      "pct": 90,
+      "state": "prog"
+    },
+    {
+      "name": "İki aşamalı mimariyi belgelemek (erişim vs değişiklik)",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Çevrimdışı analiz araçları yayınlamak",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Önceki kamuya açık güvenlik araştırmalarını ve CVE'leri alıntılamak",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Bilinen bir derlemede doğrulanmış yalnızca-yapılandırma tam ekran",
+      "pct": 10,
+      "state": "open"
+    },
+    {
+      "name": "Tam ekran değişikliğinin düzenlenmiş ikili farkı",
+      "pct": 5,
+      "state": "open"
+    },
+    {
+      "name": "CarPlay projeksiyon alanları doğrulandı",
+      "pct": 20,
+      "state": "open"
+    },
+    {
+      "name": "Her iki platform için de açık lisanslı, tekrarlanabilir yöntem",
+      "pct": 15,
+      "state": "open"
+    }
+  ],
+  "have": [
+    "İlk ölçülen temel: fabrika çıkışı CarPlay penceresi, 1920×720 panelde 1280×708 (derleme 081, 12,3″), tek bir bildirim",
+    "Bildirilen Android Auto değerleri (genişlik 1280→1920, yoğunluk 360→240, actualDensity 300→200, en-boy 1.5→1.0)",
+    "İki aşamalı model: erişim (Katman A) ile tam ekran değişikliği (Katman B)",
+    "Çevrimdışı araçlar: fullscreen_config.py, viewport.py, remoteui_diff.py",
+    "Alıntılanan önceki araştırma: Kaspersky/Securelist, Keen Lab, CVE-2023-34404 + Polkit CVE-2021-4034 dahil 13 CVE",
+    "Belgelenmiş exploit içermeyen alternatif yol (harici projeksiyon cihazı)",
+    "Topluluk verileri için yapılandırılmış ölçüm raporu formu"
+  ],
+  "missing": [
+    "Adlandırılmış bir derlemede doğrulanmış yalnızca-yapılandırma sonucu (yalnızca yapılandırma onu genişletiyor mu?)",
+    "Tam ekran yamasının tam olarak neyi değiştirdiğini gösteren düzenlenmiş bir ikili fark özeti",
+    "CarPlay yapılandırma alanlarının ve çözünürlüklerin doğrulanması",
+    "Derleme başına uyumluluk verileri (hangi derlemeler değişikliği kabul ediyor)"
+  ]
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-site-verification" content="FOYBXOkR5Zesq8aJIXepiK1oEY_DHPZmYLyRQvc0puc">
+<title>Veröffentlichte MBUX-Sicherheitsforschung: Kaspersky, Keen Lab und die 13 CVEs</title>
+<meta name="description" content="Was Kaspersky und Keen Security Lab öffentlich über die erste Generation der Mercedes-Benz-MBUX-Head-Unit offengelegt haben, und wie das mit Vollbild-CarPlay und -Android-Auto auf NTG6 / HU6 zusammenhängt. Nur Zitate, kein Exploit-Code.">
+<meta name="keywords" content="MBUX Sicherheitsforschung, Kaspersky Mercedes Head-Unit, Securelist, Keen Security Lab, CVE-2023-34404, CVE-2021-4034, NTG6, HU6">
+<link rel="canonical" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/de/security-research.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Veröffentlichte MBUX-Sicherheitsforschung: Kaspersky, Keen Lab und die 13 CVEs">
+<meta property="og:description" content="Was Kaspersky und Keen Security Lab öffentlich über die erste Generation der Mercedes-Benz-MBUX-Head-Unit offengelegt haben, und wie das mit Vollbild-CarPlay und -Android-Auto auf NTG6 / HU6 zusammenhängt. Nur Zitate, kein Exploit-Code.">
+<meta property="og:url" content="https://time4cs.github.io/mercedes-ntg6-hu6-research/de/security-research.html">
+<meta property="og:site_name" content="Mercedes NTG6 / HU6 Fullscreen Research">
+<meta property="og:locale" content="de">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Veröffentlichte MBUX-Sicherheitsforschung: Kaspersky, Keen Lab und die 13 CVEs">
+<meta name="twitter:description" content="Was Kaspersky und Keen Security Lab öffentlich über die erste Generation der Mercedes-Benz-MBUX-Head-Unit offengelegt haben, und wie das mit Vollbild-CarPlay und -Android-Auto auf NTG6 / HU6 zusammenhängt. Nur Zitate, kein Exploit-Code.">
+<link rel="alternate" hreflang="en" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/security-research.html">
+<link rel="alternate" hreflang="de" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/de/security-research.html">
+<link rel="alternate" hreflang="fr" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/fr/security-research.html">
+<link rel="alternate" hreflang="it" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/it/security-research.html">
+<link rel="alternate" hreflang="es" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/es/security-research.html">
+<link rel="alternate" hreflang="ro" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/ro/security-research.html">
+<link rel="alternate" hreflang="ru" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/ru/security-research.html">
+<link rel="alternate" hreflang="nl" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/nl/security-research.html">
+<link rel="alternate" hreflang="pl" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/pl/security-research.html">
+<link rel="alternate" hreflang="pt" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/pt/security-research.html">
+<link rel="alternate" hreflang="tr" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/tr/security-research.html">
+<link rel="alternate" hreflang="zh" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/zh/security-research.html">
+<link rel="alternate" hreflang="uk" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/uk/security-research.html">
+<link rel="alternate" hreflang="cs" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/cs/security-research.html">
+<link rel="alternate" hreflang="sv" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/sv/security-research.html">
+<link rel="alternate" hreflang="x-default" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/security-research.html">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://db.onlinewebfonts.com/c/8cb707a9b8a73f8a7403336b861c3074?family=BubbledotICG-FinePos" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="/mercedes-ntg6-hu6-research/home.css">
+<link rel="stylesheet" href="/mercedes-ntg6-hu6-research/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Veröffentlichte MBUX-Sicherheitsforschung: Kaspersky, Keen Lab und die 13 CVEs", "url": "https://time4cs.github.io/mercedes-ntg6-hu6-research/de/security-research.html", "description": "Was Kaspersky und Keen Security Lab öffentlich über die erste Generation der Mercedes-Benz-MBUX-Head-Unit offengelegt haben, und wie das mit Vollbild-CarPlay und -Android-Auto auf NTG6 / HU6 zusammenhängt. Nur Zitate, kein Exploit-Code.", "inLanguage": "de", "datePublished": "2026-12-25", "citation": ["https://securelist.com/mercedes-benz-head-unit-security-research/115218/", "https://keenlab.tencent.com/en/whitepapers/Mercedes_Benz_Security_Research_Report_Final.pdf"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://time4cs.github.io/mercedes-ntg6-hu6-research/de/index.html"}, {"@type": "ListItem", "position": 2, "name": "So funktioniert's", "item": "https://time4cs.github.io/mercedes-ntg6-hu6-research/de/how-it-works.html"}, {"@type": "ListItem", "position": 3, "name": "Veröffentlichte Sicherheitsforschung", "item": "https://time4cs.github.io/mercedes-ntg6-hu6-research/de/security-research.html"}]}</script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Zum Hauptinhalt springen</a>
+<div class="bg" aria-hidden="true"><canvas id="bgfx"></canvas><div class="glow"></div><div class="grid"></div><div class="scrim"></div></div>
+<div class="topbar"><header class="hdr">
+  <a class="logo" href="/mercedes-ntg6-hu6-research/de/index.html" aria-label="NTG6 / HU6 – Start"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ea2ff"/><stop offset="0.5" stop-color="#a98bff"/><stop offset="1" stop-color="#10b6c9"/></linearGradient></defs><rect x="6" y="12" width="36" height="24" rx="5" fill="none" stroke="url(#g)" stroke-width="3"/><rect x="12" y="17" width="24" height="14" rx="2" fill="url(#g)" opacity="0.9"/></svg></a>
+  <nav class="navpill" aria-label="Hauptnavigation"><a href="/mercedes-ntg6-hu6-research/de/index.html">Start</a><a href="/mercedes-ntg6-hu6-research/de/in-plain-terms.html">Einfach erklärt</a><a href="/mercedes-ntg6-hu6-research/de/android-auto-fullscreen.html">Android Auto</a><a href="/mercedes-ntg6-hu6-research/de/carplay-fullscreen.html">CarPlay</a><a href="/mercedes-ntg6-hu6-research/de/models.html">Modelle</a><a class="active" aria-current="page" href="/mercedes-ntg6-hu6-research/de/how-it-works.html">So funktioniert's</a><a href="/mercedes-ntg6-hu6-research/de/status.html">Status</a></nav>
+  <div class="lang">
+    <button type="button" class="signin" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu" aria-label="Sprache: DE – Deutsch">DE&nbsp;<span aria-hidden="true">▾</span></button>
+    <div class="lang-menu" id="langMenu" role="menu" aria-label="Sprache"><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/security-research.html" hreflang="en" lang="en">English</a><a class="active" aria-current="page" role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/de/security-research.html" hreflang="de" lang="de">Deutsch</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/fr/security-research.html" hreflang="fr" lang="fr">Français</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/it/security-research.html" hreflang="it" lang="it">Italiano</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/es/security-research.html" hreflang="es" lang="es">Español</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/ro/security-research.html" hreflang="ro" lang="ro">Română</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/ru/security-research.html" hreflang="ru" lang="ru">Русский</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/nl/security-research.html" hreflang="nl" lang="nl">Nederlands</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/pl/security-research.html" hreflang="pl" lang="pl">Polski</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/pt/security-research.html" hreflang="pt" lang="pt">Português</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/tr/security-research.html" hreflang="tr" lang="tr">Türkçe</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/zh/security-research.html" hreflang="zh" lang="zh">中文</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/uk/security-research.html" hreflang="uk" lang="uk">Українська</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/cs/security-research.html" hreflang="cs" lang="cs">Čeština</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/sv/security-research.html" hreflang="sv" lang="sv">Svenska</a></div>
+  </div>
+  <a class="signin desktop" href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml">Mitmachen</a>
+  <div class="menu">
+    <button type="button" class="burger" id="menuBtn" aria-label="Menü" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
+    <nav class="nav-menu" id="navMenu" aria-label="Hauptnavigation"><a href="/mercedes-ntg6-hu6-research/de/index.html">Start</a><a href="/mercedes-ntg6-hu6-research/de/in-plain-terms.html">Einfach erklärt</a><a href="/mercedes-ntg6-hu6-research/de/android-auto-fullscreen.html">Android Auto</a><a href="/mercedes-ntg6-hu6-research/de/carplay-fullscreen.html">CarPlay</a><a href="/mercedes-ntg6-hu6-research/de/models.html">Modelle</a><a class="active" aria-current="page" href="/mercedes-ntg6-hu6-research/de/how-it-works.html">So funktioniert's</a><a href="/mercedes-ntg6-hu6-research/de/status.html">Status</a><a class="contribute" href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml">Mitmachen</a></nav>
+  </div>
+</header></div>
+<main class="wrap" id="main" tabindex="-1">
+<nav class="crumb" aria-label="Brotkrümelnavigation"><a href="/mercedes-ntg6-hu6-research/de/index.html">Start</a> <span aria-hidden="true">›</span> <span aria-current="page">Veröffentlichte Sicherheitsforschung</span></nav>
+<section class="phero">
+  <div class="trust anim" style="--d:0.05s"><span class="av"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span><span class="trust-pill">Nur Zitate · kein Exploit-Code</span></div>
+  <h1 class="anim" style="--d:0.12s">Was Sicherheitsforscher veröffentlicht haben</h1>
+  <p class="lede anim" style="--d:0.28s">Zwei bekannte Forschungsteams haben diese Generation von Mercedes-Displays untersucht und ihre Ergebnisse veröffentlicht. Diese Seite erklärt, was sie gesagt haben und warum es hier wichtig ist.</p>
+  
+</section>
+<section class="glass pad"><h2>In einfacher Sprache</h2>
+<p class="sub">Kaspersky und Keen Security Lab suchten nach Schwachstellen im MBUX-System der ersten Generation, zu der auch NTG6 gehört. Sie fanden einige, meldeten sie Mercedes-Benz und veröffentlichten danach Berichte. Kasperskys Bericht dankt Mercedes-Benz für den zügigen Umgang mit allem, was gefunden wurde.</p>
+<p class="sub">Diese Berichte erklären, warum die Bildschirmeinstellungen des Autos überhaupt erreichbar sind. Sie erklären nicht, wie man CarPlay oder Android Auto auf Vollbild bringt. Das ist eine separate Frage, und genau daran arbeitet dieses Projekt.</p></section>
+<section class="glass pad"><h2>Was offengelegt wurde</h2><div class="grid c2">
+<div class="card"><h3>Kaspersky, 2025</h3><p>Beschreibt die Platinen der Head-Unit, ihr Linux-System, das interne Netzwerk, Diagnosefunktionen, die Kommunikation zwischen Diensten sowie USB-Datenimport und -export. Das Team testete an einem echten Fahrzeug und am eigenen Testaufbau und vergab 13 CVE-IDs.</p><p class="more"><a href="https://securelist.com/mercedes-benz-head-unit-security-research/115218/">Bericht auf Securelist lesen ↗</a></p></div>
+<div class="card"><h3>Keen Security Lab (Tencent)</h3><p>Frühere Forschung zur selben Plattform. Kaspersky empfiehlt sie als Ausgangspunkt, um die Architektur von MBUX zu verstehen.</p><p class="more"><a href="https://keenlab.tencent.com/en/whitepapers/Mercedes_Benz_Security_Research_Report_Final.pdf">Whitepaper (PDF) lesen ↗</a></p></div>
+</div></section>
+<section class="glass pad"><h2>Die zwei hier relevanten Einträge</h2><div class="grid c2">
+<div class="card"><h3>CVE-2023-34404</h3><p>Eine Command-Injection-Schwachstelle in einem Überwachungsdienst der Head-Unit. Community-Berichte nennen sie als Weg in das Linux-System des Displays.</p><p class="more"><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-34404">Öffentlicher CVE-Eintrag ↗</a></p></div>
+<div class="card"><h3>CVE-2021-4034</h3><p>Eine weithin bekannte Schwachstelle in Polkit, einer Standard-Linux-Komponente. Kaspersky berichtet, dass die Head-Unit eine veraltete Version nutzte, wodurch ein gewöhnliches Konto Administratorrechte erlangen könnte. Sie ist älter als die 13 IDs unten und von ihnen getrennt.</p><p class="more"><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-4034">Öffentlicher CVE-Eintrag ↗</a></p></div>
+</div></section>
+<section class="glass pad"><h2>Die 13 CVE-IDs in Kasperskys Bericht</h2><ul class="chips"><li><a class="chip" href="https://nvd.nist.gov/vuln/detail/CVE-2023-34397">CVE-2023-34397</a></li><li><a class="chip" href="https://nvd.nist.gov/vuln/detail/CVE-2023-34398">CVE-2023-34398</a></li><li><a class="chip" href="https://nvd.nist.gov/vuln/detail/CVE-2023-34399">CVE-2023-34399</a></li><li><a class="chip" href="https://nvd.nist.gov/vuln/detail/CVE-2023-34400">CVE-2023-34400</a></li><li><a class="chip" href="https://nvd.nist.gov/vuln/detail/CVE-2023-34401">CVE-2023-34401</a></li><li><a class="chip" href="https://nvd.nist.gov/vuln/detail/CVE-2023-34402">CVE-2023-34402</a></li><li><a class="chip" href="https://nvd.nist.gov/vuln/detail/CVE-2023-34403">CVE-2023-34403</a></li><li><a class="chip" href="https://nvd.nist.gov/vuln/detail/CVE-2023-34404">CVE-2023-34404</a></li><li><a class="chip" href="https://nvd.nist.gov/vuln/detail/CVE-2023-34406">CVE-2023-34406</a></li><li><a class="chip" href="https://nvd.nist.gov/vuln/detail/CVE-2024-37600">CVE-2024-37600</a></li><li><a class="chip" href="https://nvd.nist.gov/vuln/detail/CVE-2024-37601">CVE-2024-37601</a></li><li><a class="chip" href="https://nvd.nist.gov/vuln/detail/CVE-2024-37602">CVE-2024-37602</a></li><li><a class="chip" href="https://nvd.nist.gov/vuln/detail/CVE-2024-37603">CVE-2024-37603</a></li></ul></section>
+<section class="glass pad"><h2>Warum das nur „Schicht A“ ist</h2>
+<p class="sub">Schicht A ist der Zugriff: die Einstellungen überhaupt erreichen zu können. Schicht B ist die Vollbild-Änderung selbst: was sich ändern muss, damit das Bild den Bildschirm füllt. Die veröffentlichte Forschung deckt nur Schicht A ab. Sie zu kennen ergibt noch kein breiteres Bild.</p>
+<p class="sub">Der Zugriff kann auch bei neuerer Software geschlossen sein. Berichte sollten immer den genauen Build nennen, und niemand sollte annehmen, dass eine Schwachstelle noch vorhanden ist.</p>
+<p class="sub"><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/root-and-fullscreen-architecture.md">Zweiphasige Architektur</a> · <a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/usb-architecture.md">USB-Architektur</a> · <a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/prior-research-and-references.md">Alle Referenzen</a></p></section>
+<section class="note warn"><strong>Was dieses Projekt damit macht.</strong> Es zitiert öffentliche CVE-IDs und die Originalberichte. Es veröffentlicht keinen Exploit-Code und keine Zugriffsschritte, und wird das auch nicht tun. Wenn Sie etwas Neues finden, nutzen Sie <a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/SECURITY.md">Responsible Disclosure</a>.</section>
+</main>
+<footer><div class="wrap"><div class="glass">
+<div class="foot-grid">
+<div><div class="brand">NTG6 · HU6 Fullscreen</div>
+<p class="sub">Unabhängige Open-Source-Forschung zu nativem Vollbild für Apple CarPlay und Android Auto auf Mercedes-Benz MBUX NTG6 / HU6. Nicht mit Mercedes-Benz verbunden.</p></div>
+<div>
+<p><a href="/mercedes-ntg6-hu6-research/de/in-plain-terms.html">Einfach erklärt</a></p>
+<p><a href="/mercedes-ntg6-hu6-research/de/android-auto-fullscreen.html">Android Auto Vollbild</a></p>
+<p><a href="/mercedes-ntg6-hu6-research/de/carplay-fullscreen.html">Apple CarPlay Vollbild</a></p>
+<p><a href="/mercedes-ntg6-hu6-research/de/how-it-works.html">So funktioniert's & Tools</a></p>
+<p><a href="/mercedes-ntg6-hu6-research/de/status.html">Live-Status</a></p>
+</div>
+<div>
+<p><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research">GitHub</a></p>
+<p><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml">Messung melden</a></p>
+<p><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/SECURITY.md">Responsible disclosure</a></p>
+</div>
+</div>
+<hr class="sep"><p class="updated">Nur Dokumentation auf Referenzebene — kein Exploit-Code, keine Payloads, keine Fremd-Firmware. Arbeiten Sie nur an eigener Hardware. Zuletzt aktualisiert 2026-12-25.</p>
+<p class="updated">Dank an die Reddit-Mitwirkenden u/cnnn_ · u/radeonorama</p>
+<p class="updated" style="font-size:11px;opacity:.6">Display headline font via <a href="https://www.onlinewebfonts.com" rel="nofollow">Web Fonts</a>.</p>
+</div></div></footer>
+<script src="/mercedes-ntg6-hu6-research/main.js"></script>
+</body></html>

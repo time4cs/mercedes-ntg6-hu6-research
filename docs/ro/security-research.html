@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-site-verification" content="FOYBXOkR5Zesq8aJIXepiK1oEY_DHPZmYLyRQvc0puc">
+<title>Cercetare de securitate MBUX publicată: Kaspersky, Keen Lab și cele 13 CVE-uri</title>
+<meta name="description" content="Ce au dezvăluit public Kaspersky și Keen Security Lab despre unitatea MBUX Mercedes-Benz de prima generație, și cum se leagă de ecranul complet pentru CarPlay și Android Auto pe NTG6 / HU6. Doar citări, fără cod de exploit.">
+<meta name="keywords" content="cercetare de securitate MBUX, unitate Mercedes Kaspersky, Securelist, Keen Security Lab, CVE-2023-34404, CVE-2021-4034, NTG6, HU6">
+<link rel="canonical" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/ro/security-research.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cercetare de securitate MBUX publicată: Kaspersky, Keen Lab și cele 13 CVE-uri">
+<meta property="og:description" content="Ce au dezvăluit public Kaspersky și Keen Security Lab despre unitatea MBUX Mercedes-Benz de prima generație, și cum se leagă de ecranul complet pentru CarPlay și Android Auto pe NTG6 / HU6. Doar citări, fără cod de exploit.">
+<meta property="og:url" content="https://time4cs.github.io/mercedes-ntg6-hu6-research/ro/security-research.html">
+<meta property="og:site_name" content="Mercedes NTG6 / HU6 Fullscreen Research">
+<meta property="og:locale" content="ro">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cercetare de securitate MBUX publicată: Kaspersky, Keen Lab și cele 13 CVE-uri">
+<meta name="twitter:description" content="Ce au dezvăluit public Kaspersky și Keen Security Lab despre unitatea MBUX Mercedes-Benz de prima generație, și cum se leagă de ecranul complet pentru CarPlay și Android Auto pe NTG6 / HU6. Doar citări, fără cod de exploit.">
+<link rel="alternate" hreflang="en" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/security-research.html">
+<link rel="alternate" hreflang="de" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/de/security-research.html">
+<link rel="alternate" hreflang="fr" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/fr/security-research.html">
+<link rel="alternate" hreflang="it" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/it/security-research.html">
+<link rel="alternate" hreflang="es" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/es/security-research.html">
+<link rel="alternate" hreflang="ro" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/ro/security-research.html">
+<link rel="alternate" hreflang="ru" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/ru/security-research.html">
+<link rel="alternate" hreflang="nl" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/nl/security-research.html">
+<link rel="alternate" hreflang="pl" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/pl/security-research.html">
+<link rel="alternate" hreflang="pt" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/pt/security-research.html">
+<link rel="alternate" hreflang="tr" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/tr/security-research.html">
+<link rel="alternate" hreflang="zh" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/zh/security-research.html">
+<link rel="alternate" hreflang="uk" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/uk/security-research.html">
+<link rel="alternate" hreflang="cs" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/cs/security-research.html">
+<link rel="alternate" hreflang="sv" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/sv/security-research.html">
+<link rel="alternate" hreflang="x-default" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/security-research.html">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://db.onlinewebfonts.com/c/8cb707a9b8a73f8a7403336b861c3074?family=BubbledotICG-FinePos" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="/mercedes-ntg6-hu6-research/home.css">
+<link rel="stylesheet" href="/mercedes-ntg6-hu6-research/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Cercetare de securitate MBUX publicată: Kaspersky, Keen Lab și cele 13 CVE-uri", "url": "https://time4cs.github.io/mercedes-ntg6-hu6-research/ro/security-research.html", "description": "Ce au dezvăluit public Kaspersky și Keen Security Lab despre unitatea MBUX Mercedes-Benz de prima generație, și cum se leagă de ecranul complet pentru CarPlay și Android Auto pe NTG6 / HU6. Doar citări, fără cod de exploit.", "inLanguage": "ro", "datePublished": "2026-12-25", "citation": ["https://securelist.com/mercedes-benz-head-unit-security-research/115218/", "https://keenlab.tencent.com/en/whitepapers/Mercedes_Benz_Security_Research_Report_Final.pdf"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Acasă", "item": "https://time4cs.github.io/mercedes-ntg6-hu6-research/ro/index.html"}, {"@type": "ListItem", "position": 2, "name": "Cum funcționează", "item": "https://time4cs.github.io/mercedes-ntg6-hu6-research/ro/how-it-works.html"}, {"@type": "ListItem", "position": 3, "name": "Cercetare de securitate publicată", "item": "https://time4cs.github.io/mercedes-ntg6-hu6-research/ro/security-research.html"}]}</script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Sari la conținutul principal</a>
+<div class="bg" aria-hidden="true"><canvas id="bgfx"></canvas><div class="glow"></div><div class="grid"></div><div class="scrim"></div></div>
+<div class="topbar"><header class="hdr">
+  <a class="logo" href="/mercedes-ntg6-hu6-research/ro/index.html" aria-label="NTG6 / HU6 – Acasă"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ea2ff"/><stop offset="0.5" stop-color="#a98bff"/><stop offset="1" stop-color="#10b6c9"/></linearGradient></defs><rect x="6" y="12" width="36" height="24" rx="5" fill="none" stroke="url(#g)" stroke-width="3"/><rect x="12" y="17" width="24" height="14" rx="2" fill="url(#g)" opacity="0.9"/></svg></a>
+  <nav class="navpill" aria-label="Navigare principală"><a href="/mercedes-ntg6-hu6-research/ro/index.html">Acasă</a><a href="/mercedes-ntg6-hu6-research/ro/in-plain-terms.html">Pe înțelesul tuturor</a><a href="/mercedes-ntg6-hu6-research/ro/android-auto-fullscreen.html">Android Auto</a><a href="/mercedes-ntg6-hu6-research/ro/carplay-fullscreen.html">CarPlay</a><a href="/mercedes-ntg6-hu6-research/ro/models.html">Modele</a><a class="active" aria-current="page" href="/mercedes-ntg6-hu6-research/ro/how-it-works.html">Cum funcționează</a><a href="/mercedes-ntg6-hu6-research/ro/status.html">Status</a></nav>
+  <div class="lang">
+    <button type="button" class="signin" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu" aria-label="Limbă: RO – Română">RO&nbsp;<span aria-hidden="true">▾</span></button>
+    <div class="lang-menu" id="langMenu" role="menu" aria-label="Limbă"><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/security-research.html" hreflang="en" lang="en">English</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/de/security-research.html" hreflang="de" lang="de">Deutsch</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/fr/security-research.html" hreflang="fr" lang="fr">Français</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/it/security-research.html" hreflang="it" lang="it">Italiano</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/es/security-research.html" hreflang="es" lang="es">Español</a><a class="active" aria-current="page" role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/ro/security-research.html" hreflang="ro" lang="ro">Română</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/ru/security-research.html" hreflang="ru" lang="ru">Русский</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/nl/security-research.html" hreflang="nl" lang="nl">Nederlands</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/pl/security-research.html" hreflang="pl" lang="pl">Polski</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/pt/security-research.html" hreflang="pt" lang="pt">Português</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/tr/security-research.html" hreflang="tr" lang="tr">Türkçe</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/zh/security-research.html" hreflang="zh" lang="zh">中文</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/uk/security-research.html" hreflang="uk" lang="uk">Українська</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/cs/security-research.html" hreflang="cs" lang="cs">Čeština</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/sv/security-research.html" hreflang="sv" lang="sv">Svenska</a></div>
+  </div>
+  <a class="signin desktop" href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml">Contribuie</a>
+  <div class="menu">
+    <button type="button" class="burger" id="menuBtn" aria-label="Meniu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
+    <nav class="nav-menu" id="navMenu" aria-label="Navigare principală"><a href="/mercedes-ntg6-hu6-research/ro/index.html">Acasă</a><a href="/mercedes-ntg6-hu6-research/ro/in-plain-terms.html">Pe înțelesul tuturor</a><a href="/mercedes-ntg6-hu6-research/ro/android-auto-fullscreen.html">Android Auto</a><a href="/mercedes-ntg6-hu6-research/ro/carplay-fullscreen.html">CarPlay</a><a href="/mercedes-ntg6-hu6-research/ro/models.html">Modele</a><a class="active" aria-current="page" href="/mercedes-ntg6-hu6-research/ro/how-it-works.html">Cum funcționează</a><a href="/mercedes-ntg6-hu6-research/ro/status.html">Status</a><a class="contribute" href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml">Contribuie</a></nav>
+  </div>
+</header></div>
+<main class="wrap" id="main" tabindex="-1">
+<nav class="crumb" aria-label="Cale de navigare"><a href="/mercedes-ntg6-hu6-research/ro/index.html">Acasă</a> <span aria-hidden="true">›</span> <span aria-current="page">Cercetare de securitate publicată</span></nav>
+<section class="phero">
+  <div class="trust anim" style="--d:0.05s"><span class="av"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span><span class="trust-pill">Doar citări · fără cod de exploit</span></div>
+  <h1 class="anim" style="--d:0.12s">Ce au publicat cercetătorii în securitate</h1>
+  <p class="lede anim" style="--d:0.28s">Două echipe de cercetare cunoscute au studiat această generație de ecrane Mercedes și și-au publicat concluziile. Pagina asta explică ce au spus și de ce contează aici.</p>
+  
+</section>
+<section class="glass pad"><h2>Pe înțelesul tuturor</h2>
+<p class="sub">Kaspersky și Keen Security Lab au căutat puncte slabe în sistemul MBUX de prima generație, din care face parte NTG6. Au găsit câteva, au anunțat Mercedes-Benz, apoi au publicat rapoarte. Raportul Kaspersky le mulțumește celor de la Mercedes-Benz pentru modul prompt în care au tratat tot ce s-a găsit.</p>
+<p class="sub">Acele rapoarte explică de ce setările ecranului mașinii pot fi atinse deloc. Nu explică cum se pune CarPlay sau Android Auto pe tot ecranul. E o întrebare separată, și exact la ea lucrează acest proiect.</p></section>
+<section class="glass pad"><h2>Ce s-a dezvăluit</h2><div class="grid c2">
+<div class="card"><h3>Kaspersky, 2025</h3><p>Descrie plăcile unității, sistemul său Linux, rețeaua internă, diagnosticarea, mesageria dintre servicii și importul/exportul de date prin USB. Echipa a testat pe o mașină reală și pe propriul banc de testare, și a atribuit 13 ID-uri CVE.</p><p class="more"><a href="https://securelist.com/mercedes-benz-head-unit-security-research/115218/">Citește raportul pe Securelist ↗</a></p></div>
+<div class="card"><h3>Keen Security Lab (Tencent)</h3><p>Cercetare anterioară pe aceeași platformă. Kaspersky o recomandă ca punct de plecare pentru înțelegerea arhitecturii MBUX.</p><p class="more"><a href="https://keenlab.tencent.com/en/whitepapers/Mercedes_Benz_Security_Research_Report_Final.pdf">Citește whitepaper-ul (PDF) ↗</a></p></div>
+</div></section>
+<section class="glass pad"><h2>Cele două intrări care contează aici</h2><div class="grid c2">
+<div class="card"><h3>CVE-2023-34404</h3><p>O vulnerabilitate de injectare de comenzi într-un serviciu de monitorizare de pe unitate. Rapoarte ale contribuitorilor o descriu ca pe calea de intrare în sistemul Linux al ecranului.</p><p class="more"><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-34404">Intrare CVE publică ↗</a></p></div>
+<div class="card"><h3>CVE-2021-4034</h3><p>O vulnerabilitate larg cunoscută în Polkit, o componentă Linux standard. Kaspersky raportează că unitatea folosea o versiune învechită, care ar fi putut permite unui cont obișnuit să obțină drepturi de administrator. E mai veche decât cele 13 ID-uri de mai jos, și separată de ele.</p><p class="more"><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-4034">Intrare CVE publică ↗</a></p></div>
+</div></section>
+<section class="glass pad"><h2>Cele 13 ID-uri CVE din raportul Kaspersky</h2><ul class="chips"><li><a class="chip" href="https://nvd.nist.gov/vuln/detail/CVE-2023-34397">CVE-2023-34397</a></li><li><a class="chip" href="https://nvd.nist.gov/vuln/detail/CVE-2023-34398">CVE-2023-34398</a></li><li><a class="chip" href="https://nvd.nist.gov/vuln/detail/CVE-2023-34399">CVE-2023-34399</a></li><li><a class="chip" href="https://nvd.nist.gov/vuln/detail/CVE-2023-34400">CVE-2023-34400</a></li><li><a class="chip" href="https://nvd.nist.gov/vuln/detail/CVE-2023-34401">CVE-2023-34401</a></li><li><a class="chip" href="https://nvd.nist.gov/vuln/detail/CVE-2023-34402">CVE-2023-34402</a></li><li><a class="chip" href="https://nvd.nist.gov/vuln/detail/CVE-2023-34403">CVE-2023-34403</a></li><li><a class="chip" href="https://nvd.nist.gov/vuln/detail/CVE-2023-34404">CVE-2023-34404</a></li><li><a class="chip" href="https://nvd.nist.gov/vuln/detail/CVE-2023-34406">CVE-2023-34406</a></li><li><a class="chip" href="https://nvd.nist.gov/vuln/detail/CVE-2024-37600">CVE-2024-37600</a></li><li><a class="chip" href="https://nvd.nist.gov/vuln/detail/CVE-2024-37601">CVE-2024-37601</a></li><li><a class="chip" href="https://nvd.nist.gov/vuln/detail/CVE-2024-37602">CVE-2024-37602</a></li><li><a class="chip" href="https://nvd.nist.gov/vuln/detail/CVE-2024-37603">CVE-2024-37603</a></li></ul></section>
+<section class="glass pad"><h2>De ce e doar „Stratul A”</h2>
+<p class="sub">Stratul A e accesul: a putea ajunge la setări. Stratul B e chiar schimbarea de ecran complet: ce trebuie să fie diferit ca imaginea să umple ecranul. Cercetarea publicată acoperă doar Stratul A. Cunoașterea lui nu produce o imagine mai largă.</p>
+<p class="sub">Accesul poate fi de asemenea închis pe software mai nou. Rapoartele ar trebui să precizeze mereu build-ul exact, și nimeni nu ar trebui să presupună că o vulnerabilitate e încă prezentă.</p>
+<p class="sub"><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/root-and-fullscreen-architecture.md">Arhitectura în două faze</a> · <a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/usb-architecture.md">Arhitectura USB</a> · <a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/prior-research-and-references.md">Toate referințele</a></p></section>
+<section class="note warn"><strong>Ce face acest proiect cu asta.</strong> Citează ID-uri CVE publice și rapoartele originale. Nu publică cod de exploit sau pași de acces, și nu o va face niciodată. Dacă găsești ceva nou, folosește <a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/SECURITY.md">dezvăluire responsabilă</a>.</section>
+</main>
+<footer><div class="wrap"><div class="glass">
+<div class="foot-grid">
+<div><div class="brand">NTG6 · HU6 Fullscreen</div>
+<p class="sub">Cercetare independentă open-source despre afișarea nativă pe tot ecranul pentru Apple CarPlay și Android Auto pe Mercedes-Benz MBUX NTG6 / HU6. Neafiliată cu Mercedes-Benz.</p></div>
+<div>
+<p><a href="/mercedes-ntg6-hu6-research/ro/in-plain-terms.html">Pe înțelesul tuturor</a></p>
+<p><a href="/mercedes-ntg6-hu6-research/ro/android-auto-fullscreen.html">Android Auto pe tot ecranul</a></p>
+<p><a href="/mercedes-ntg6-hu6-research/ro/carplay-fullscreen.html">Apple CarPlay pe tot ecranul</a></p>
+<p><a href="/mercedes-ntg6-hu6-research/ro/how-it-works.html">Cum funcționează & unelte</a></p>
+<p><a href="/mercedes-ntg6-hu6-research/ro/status.html">Status live</a></p>
+</div>
+<div>
+<p><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research">GitHub</a></p>
+<p><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml">Trimite o măsurătoare</a></p>
+<p><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/SECURITY.md">Responsible disclosure</a></p>
+</div>
+</div>
+<hr class="sep"><p class="updated">Doar documentație la nivel de referință — fără cod de exploit, payload-uri sau firmware terț. Lucrează doar pe hardware pe care îl deții. Ultima actualizare 2026-12-25.</p>
+<p class="updated">Mulțumiri contribuitorilor de pe Reddit u/cnnn_ · u/radeonorama</p>
+<p class="updated" style="font-size:11px;opacity:.6">Display headline font via <a href="https://www.onlinewebfonts.com" rel="nofollow">Web Fonts</a>.</p>
+</div></div></footer>
+<script src="/mercedes-ntg6-hu6-research/main.js"></script>
+</body></html>

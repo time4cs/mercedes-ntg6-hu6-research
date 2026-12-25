@@ -1,0 +1,61 @@
+{
+  "updated": "2026-12-25",
+  "headline": "Mechanizm udokumentowany. Czeka na zweryfikowany wynik tylko-konfig z prawdziwego samochodu.",
+  "phases": [
+    {
+      "name": "Mapowanie pól konfiguracji projekcji",
+      "pct": 90,
+      "state": "prog"
+    },
+    {
+      "name": "Dokumentowanie architektury dwufazowej (dostęp vs zmiana)",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Publikowanie narzędzi analizy offline",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Cytowanie wcześniejszych publicznych badań bezpieczeństwa i CVE",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Potwierdzony pełny ekran tylko-konfig na znanym buildzie",
+      "pct": 10,
+      "state": "open"
+    },
+    {
+      "name": "Zredagowany diff binarny zmiany pełnoekranowej",
+      "pct": 5,
+      "state": "open"
+    },
+    {
+      "name": "Potwierdzone pola konfiguracji CarPlay",
+      "pct": 20,
+      "state": "open"
+    },
+    {
+      "name": "Otwarcie licencjonowana, powtarzalna metoda dla obu platform",
+      "pct": 15,
+      "state": "open"
+    }
+  ],
+  "have": [
+    "Pierwszy zmierzony punkt odniesienia: fabryczne okno CarPlay 1280×708 na panelu 1920×720 (build 081, 12,3″), jedno zgłoszenie",
+    "Zgłoszone wartości Android Auto (szerokość 1280→1920, gęstość 360→240, actualDensity 300→200, proporcje 1.5→1.0)",
+    "Model dwufazowy: dostęp (Warstwa A) vs zmiana pełnoekranowa (Warstwa B)",
+    "Narzędzia offline: fullscreen_config.py, viewport.py, remoteui_diff.py",
+    "Zacytowane wcześniejsze badania: Kaspersky/Securelist, Keen Lab, 13 CVE, w tym CVE-2023-34404 + Polkit CVE-2021-4034",
+    "Udokumentowana alternatywna droga bez exploitów (zewnętrzne urządzenie projekcyjne)",
+    "Ustrukturyzowany formularz raportu pomiarowego dla danych społeczności"
+  ],
+  "missing": [
+    "Potwierdzony wynik tylko-konfig na nazwanym buildzie (czy sama konfiguracja go poszerza?)",
+    "Zredagowane podsumowanie diff binarnego pokazujące dokładnie, co zmienia łatka pełnoekranowa",
+    "Potwierdzenie pól konfiguracji i rozdzielczości CarPlay",
+    "Dane o zgodności wg builda (które buildy akceptują zmianę)"
+  ]
+}

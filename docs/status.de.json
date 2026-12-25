@@ -1,0 +1,61 @@
+{
+  "updated": "2026-12-25",
+  "headline": "Mechanismus dokumentiert. Wartet auf ein verifiziertes Nur-Konfig-Ergebnis von einem echten Fahrzeug.",
+  "phases": [
+    {
+      "name": "Die Projektionskonfigurationsfelder abbilden",
+      "pct": 90,
+      "state": "prog"
+    },
+    {
+      "name": "Die zweiphasige Architektur dokumentieren (Zugriff vs. Änderung)",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Offline-Analysetools veröffentlichen",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Frühere öffentliche Sicherheitsforschung & CVEs zitieren",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Bestätigtes Nur-Konfig-Vollbild auf einem bekannten Build",
+      "pct": 10,
+      "state": "open"
+    },
+    {
+      "name": "Redigierter Binärvergleich der Vollbild-Änderung",
+      "pct": 5,
+      "state": "open"
+    },
+    {
+      "name": "CarPlay-Projektionsfelder bestätigt",
+      "pct": 20,
+      "state": "open"
+    },
+    {
+      "name": "Offen lizenzierte, reproduzierbare Methode für beide Plattformen",
+      "pct": 15,
+      "state": "open"
+    }
+  ],
+  "have": [
+    "Erste gemessene Baseline: werkseitiges CarPlay-Fenster 1280×708 auf einem 1920×720-Display (Build 081, 12,3″), ein Bericht",
+    "Gemeldete Android-Auto-Werte (Breite 1280→1920, Dichte 360→240, actualDensity 300→200, Seitenverhältnis 1.5→1.0)",
+    "Zweiphasenmodell: Zugriff (Schicht A) vs. die Vollbild-Änderung (Schicht B)",
+    "Offline-Tools: fullscreen_config.py, viewport.py, remoteui_diff.py",
+    "Frühere Forschung zitiert: Kaspersky/Securelist, Keen Lab, 13 CVEs inkl. CVE-2023-34404 + Polkit-CVE-2021-4034",
+    "Exploit-freie Alternativroute dokumentiert (externes Projektionsgerät)",
+    "Strukturiertes Messbericht-Formular für Community-Daten"
+  ],
+  "missing": [
+    "Ein bestätigtes Nur-Konfig-Ergebnis auf einem benannten Build (verbreitert Konfig allein es?)",
+    "Eine redigierte Binärvergleich-Zusammenfassung, die genau zeigt, was der Vollbild-Patch ändert",
+    "Bestätigung der CarPlay-Konfigurationsfelder und -Auflösungen",
+    "Daten zur Kompatibilität pro Build (welche Builds die Änderung akzeptieren)"
+  ]
+}

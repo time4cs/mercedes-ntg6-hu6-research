@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-site-verification" content="FOYBXOkR5Zesq8aJIXepiK1oEY_DHPZmYLyRQvc0puc">
+<title>如何在 NTG6 上实现全屏 CarPlay 与 Android Auto——以及需要哪些工具</title>
+<meta name="description" content="Mercedes NTG6 / HU6 上原生全屏投屏可能如何实现:两个层面(访问权限与全屏改动)、可逆的仅配置测试、离线二进制比对,以及所需的确切开源工具。">
+<meta name="keywords" content="NTG6 CarPlay 全屏方法, Android Auto 全屏工具, RemoteUI, 二进制 diff, 仅配置测试, MBUX HU6 方法, 开源">
+<link rel="canonical" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/zh/how-it-works.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="如何在 NTG6 上实现全屏 CarPlay 与 Android Auto——以及需要哪些工具">
+<meta property="og:description" content="Mercedes NTG6 / HU6 上原生全屏投屏可能如何实现:两个层面(访问权限与全屏改动)、可逆的仅配置测试、离线二进制比对,以及所需的确切开源工具。">
+<meta property="og:url" content="https://time4cs.github.io/mercedes-ntg6-hu6-research/zh/how-it-works.html">
+<meta property="og:site_name" content="Mercedes NTG6 / HU6 Fullscreen Research">
+<meta property="og:locale" content="zh">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="如何在 NTG6 上实现全屏 CarPlay 与 Android Auto——以及需要哪些工具">
+<meta name="twitter:description" content="Mercedes NTG6 / HU6 上原生全屏投屏可能如何实现:两个层面(访问权限与全屏改动)、可逆的仅配置测试、离线二进制比对,以及所需的确切开源工具。">
+<link rel="alternate" hreflang="en" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/how-it-works.html">
+<link rel="alternate" hreflang="de" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/de/how-it-works.html">
+<link rel="alternate" hreflang="fr" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/fr/how-it-works.html">
+<link rel="alternate" hreflang="it" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/it/how-it-works.html">
+<link rel="alternate" hreflang="es" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/es/how-it-works.html">
+<link rel="alternate" hreflang="ro" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/ro/how-it-works.html">
+<link rel="alternate" hreflang="ru" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/ru/how-it-works.html">
+<link rel="alternate" hreflang="nl" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/nl/how-it-works.html">
+<link rel="alternate" hreflang="pl" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/pl/how-it-works.html">
+<link rel="alternate" hreflang="pt" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/pt/how-it-works.html">
+<link rel="alternate" hreflang="tr" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/tr/how-it-works.html">
+<link rel="alternate" hreflang="zh" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/zh/how-it-works.html">
+<link rel="alternate" hreflang="uk" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/uk/how-it-works.html">
+<link rel="alternate" hreflang="cs" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/cs/how-it-works.html">
+<link rel="alternate" hreflang="sv" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/sv/how-it-works.html">
+<link rel="alternate" hreflang="x-default" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/how-it-works.html">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://db.onlinewebfonts.com/c/8cb707a9b8a73f8a7403336b861c3074?family=BubbledotICG-FinePos" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="/mercedes-ntg6-hu6-research/home.css">
+<link rel="stylesheet" href="/mercedes-ntg6-hu6-research/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Find the native fullscreen change on Mercedes NTG6 / HU6", "description": "Mercedes NTG6 / HU6 上原生全屏投屏可能如何实现:两个层面(访问权限与全屏改动)、可逆的仅配置测试、离线二进制比对,以及所需的确切开源工具。", "step": [{"@type": "HowToStep", "position": 1, "name": "确认你的主机", "text": "读取 API 级别/软件版本号与屏幕尺寸。全屏与否取决于版本。"}, {"@type": "HowToStep", "position": 2, "name": "仅配置测试(可逆)", "text": "在你自己拥有的主机上更改投屏配置(宽度 1280→1920、密度、宽高比),观察结果。"}, {"@type": "HowToStep", "position": 3, "name": "如有需要,定位二进制改动", "text": "离线比对同一版本的原始与修改后的 UI 渲染组件,精确找出改动之处。"}, {"@type": "HowToStep", "position": 4, "name": "提交经过脱敏的结果", "text": "公开版本号、配置值以及经过脱敏处理的 diff 摘要——绝不公开二进制文件、漏洞利用代码或访问方法。"}]}</script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">跳到主要内容</a>
+<div class="bg" aria-hidden="true"><canvas id="bgfx"></canvas><div class="glow"></div><div class="grid"></div><div class="scrim"></div></div>
+<div class="topbar"><header class="hdr">
+  <a class="logo" href="/mercedes-ntg6-hu6-research/zh/index.html" aria-label="NTG6 / HU6 – 首页"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ea2ff"/><stop offset="0.5" stop-color="#a98bff"/><stop offset="1" stop-color="#10b6c9"/></linearGradient></defs><rect x="6" y="12" width="36" height="24" rx="5" fill="none" stroke="url(#g)" stroke-width="3"/><rect x="12" y="17" width="24" height="14" rx="2" fill="url(#g)" opacity="0.9"/></svg></a>
+  <nav class="navpill" aria-label="主导航"><a href="/mercedes-ntg6-hu6-research/zh/index.html">首页</a><a href="/mercedes-ntg6-hu6-research/zh/in-plain-terms.html">通俗解读</a><a href="/mercedes-ntg6-hu6-research/zh/android-auto-fullscreen.html">Android Auto</a><a href="/mercedes-ntg6-hu6-research/zh/carplay-fullscreen.html">CarPlay</a><a href="/mercedes-ntg6-hu6-research/zh/models.html">车型</a><a class="active" aria-current="page" href="/mercedes-ntg6-hu6-research/zh/how-it-works.html">工作原理</a><a href="/mercedes-ntg6-hu6-research/zh/status.html">状态</a></nav>
+  <div class="lang">
+    <button type="button" class="signin" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu" aria-label="语言: ZH – 中文">ZH&nbsp;<span aria-hidden="true">▾</span></button>
+    <div class="lang-menu" id="langMenu" role="menu" aria-label="语言"><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/how-it-works.html" hreflang="en" lang="en">English</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/de/how-it-works.html" hreflang="de" lang="de">Deutsch</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/fr/how-it-works.html" hreflang="fr" lang="fr">Français</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/it/how-it-works.html" hreflang="it" lang="it">Italiano</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/es/how-it-works.html" hreflang="es" lang="es">Español</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/ro/how-it-works.html" hreflang="ro" lang="ro">Română</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/ru/how-it-works.html" hreflang="ru" lang="ru">Русский</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/nl/how-it-works.html" hreflang="nl" lang="nl">Nederlands</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/pl/how-it-works.html" hreflang="pl" lang="pl">Polski</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/pt/how-it-works.html" hreflang="pt" lang="pt">Português</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/tr/how-it-works.html" hreflang="tr" lang="tr">Türkçe</a><a class="active" aria-current="page" role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/zh/how-it-works.html" hreflang="zh" lang="zh">中文</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/uk/how-it-works.html" hreflang="uk" lang="uk">Українська</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/cs/how-it-works.html" hreflang="cs" lang="cs">Čeština</a><a role="menuitem" tabindex="-1" href="/mercedes-ntg6-hu6-research/sv/how-it-works.html" hreflang="sv" lang="sv">Svenska</a></div>
+  </div>
+  <a class="signin desktop" href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml">参与贡献</a>
+  <div class="menu">
+    <button type="button" class="burger" id="menuBtn" aria-label="菜单" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
+    <nav class="nav-menu" id="navMenu" aria-label="主导航"><a href="/mercedes-ntg6-hu6-research/zh/index.html">首页</a><a href="/mercedes-ntg6-hu6-research/zh/in-plain-terms.html">通俗解读</a><a href="/mercedes-ntg6-hu6-research/zh/android-auto-fullscreen.html">Android Auto</a><a href="/mercedes-ntg6-hu6-research/zh/carplay-fullscreen.html">CarPlay</a><a href="/mercedes-ntg6-hu6-research/zh/models.html">车型</a><a class="active" aria-current="page" href="/mercedes-ntg6-hu6-research/zh/how-it-works.html">工作原理</a><a href="/mercedes-ntg6-hu6-research/zh/status.html">状态</a><a class="contribute" href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml">参与贡献</a></nav>
+  </div>
+</header></div>
+<main class="wrap" id="main" tabindex="-1">
+<nav class="crumb" aria-label="面包屑导航"><a href="/mercedes-ntg6-hu6-research/zh/index.html">首页</a> <span aria-hidden="true">›</span> <span aria-current="page">工作原理</span></nav>
+<section class="phero">
+  <div class="trust anim" style="--d:0.05s"><span class="av"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></span><span class="trust-pill">方法 · 参考级别</span></div>
+  <h1 class="anim" style="--d:0.12s">可能如何实现——以及需要哪些工具</h1>
+  <p class="lede anim" style="--d:0.28s">NTG6 / HU6 上的全屏涉及两个独立的层面。正是将两者分开,才使得一条开放、合法、可复现的路径成为可能。</p>
+  <p class="lede anim" style="--d:0.4s">更喜欢通俗说法? <a href="/mercedes-ntg6-hu6-research/zh/in-plain-terms.html">改读这篇</a>.</p>
+</section>
+<section class="grid c2">
+<div class="card"><span class="ico"><i class="fa-solid fa-lock" aria-hidden="true"></i></span><h3>层面 A——访问权限</h3><p>对主机投屏配置的写入访问权限。依赖已公开的漏洞,在较新的固件版本上可能已被关闭。仅在参考级别记录——不含漏洞利用代码、载荷或访问方法。</p><p class="more"><a href="/mercedes-ntg6-hu6-research/zh/security-research.html">研究者已公开的内容</a></p></div>
+<div class="card"><span class="ico"><i class="fa-solid fa-display" aria-hidden="true"></i></span><h3>层面 B——全屏改动</h3><p>真正的改动:投屏配置值,以及在某些版本上,对 UI 渲染组件的一个小型二进制补丁。这是值得公开记录的部分。</p></div>
+</section>
+<section class="glass pad"><h2>方法,一步步来</h2><div class="grid c2"><div class="card"><span class="ico num-ico" aria-hidden="true">1</span><h3>确认你的主机</h3><p>读取 API 级别/软件版本号与屏幕尺寸。全屏与否取决于版本。</p></div><div class="card"><span class="ico num-ico" aria-hidden="true">2</span><h3>仅配置测试(可逆)</h3><p>在你自己拥有的主机上更改投屏配置(宽度 1280→1920、密度、宽高比),观察结果。</p></div><div class="card"><span class="ico num-ico" aria-hidden="true">3</span><h3>如有需要,定位二进制改动</h3><p>离线比对同一版本的原始与修改后的 UI 渲染组件,精确找出改动之处。</p></div><div class="card"><span class="ico num-ico" aria-hidden="true">4</span><h3>提交经过脱敏的结果</h3><p>公开版本号、配置值以及经过脱敏处理的 diff 摘要——绝不公开二进制文件、漏洞利用代码或访问方法。</p></div></div></section>
+<section class="glass pad"><h2>所需工具</h2><p class="sub">刻意保持最少。这些开源工具都是离线且分析性质的——它们描述一项改动,不执行访问,也不刷写任何东西。</p><div class="grid c2"><div class="card"><h3>一台你自己拥有的 NTG6 / HU6 版 Mercedes</h3><p>唯一的硬件要求。</p></div><div class="card"><h3>一种能读取/编辑自己主机投屏配置的方法</h3><p>以便尝试可逆的仅配置测试。本站不提供任何访问方法。</p></div><div class="card"><h3>fullscreen_config.py</h3><p>为任意屏幕尺寸生成并校验投屏数值。</p><p class="more"><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/tools/fullscreen_config.py" aria-label="打开 fullscreen_config.py">打开 ↗</a></p></div><div class="card"><h3>viewport.py</h3><p>计算投屏覆盖率/黑边情况。</p><p class="more"><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/tools" aria-label="打开 viewport.py">打开 ↗</a></p></div><div class="card"><h3>remoteui_diff.py</h3><p>离线 diff 以定位改动;输出经脱敏的摘要。</p><p class="more"><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/tools/remoteui_diff.py" aria-label="打开 remoteui_diff.py">打开 ↗</a></p></div><div class="card"><h3>此前的公开研究</h3><p>已公开披露的 MBUX 安全研究与 CVE,以及不含漏洞利用代码的投屏项目。</p><p class="more"><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/prior-research-and-references.md" aria-label="打开 此前的公开研究">打开 ↗</a></p></div></div></section>
+<section class="glass pad" id="research"><h2>阅读研究资料</h2>
+<p class="sub">每份笔记都在仓库中公开。在第二辆车确认之前,报告始终只是报告。</p>
+<ul class="clean cols"><li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/firmware-compatibility.md">HU6 兼容性矩阵</a><br>已报告的版本与屏幕,以及各自测得的数据。</li><li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/root-and-fullscreen-architecture.md">两阶段架构</a><br>为什么访问权限与全屏改动是两个独立的问题。</li><li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/usb-architecture.md">USB 架构</a><br>关于 USB 连接,已知的和仍然未解的内容。</li><li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/public-projects.md">与公开项目的对比</a><br>开源的 BMW 及投屏项目,以及对比到此为止的边界。</li><li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/research-roadmap.md">研究路线图</a><br>工作的先后顺序,从基线测量到可复现验证。</li><li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/remoteui-and-config.md">RemoteUI 与配置</a><br>投屏布局似乎由此处控制。</li><li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/finding-the-fullscreen-change.md">寻找全屏改动</a><br>仅配置测试与离线比对方法。</li><li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/fullscreen-coding.md">测量投屏</a><br>如何测量覆盖率,以及已报告的软件开关缺失问题。</li><li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/display-architecture.md">屏幕架构</a><br>手机画面、预留区域与物理面板,三者分开看待。</li><li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/fullscreen-state.md">全屏状态分析</a><br>"全屏"状态能告诉我们什么,又不能告诉我们什么。</li><li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/persistence-and-recovery.md">持久性与恢复</a><br>关于重启与恢复出厂状态,需要记录哪些内容。</li><li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/comparative-analysis.md">两份静态分析的对比</a><br>两份独立的离线分析在哪些地方一致,又在哪些地方不同。</li><li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/firmware-analysis.md">固件镜像观察</a><br>一次离线文件头检查显示了什么。</li><li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/embedded-resources.md">内嵌资源</a><br>为什么两个大型资源无法与全屏补丁关联起来。</li></ul></section>
+<section class="note warn"><strong>这里不包含的内容。</strong> 没有漏洞利用代码、注入字符串、端口、访问方法、厂商或工具名称,也没有第三方固件。若发现新的潜在漏洞,请通过 <a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/SECURITY.md">负责任的披露渠道</a>.</section>
+</main>
+<footer><div class="wrap"><div class="glass">
+<div class="foot-grid">
+<div><div class="brand">NTG6 · HU6 Fullscreen</div>
+<p class="sub">关于在 Mercedes-Benz MBUX NTG6 / HU6 上实现原生全屏 Apple CarPlay 和 Android Auto 的独立开源研究。与 Mercedes-Benz 无关联。</p></div>
+<div>
+<p><a href="/mercedes-ntg6-hu6-research/zh/in-plain-terms.html">通俗解读</a></p>
+<p><a href="/mercedes-ntg6-hu6-research/zh/android-auto-fullscreen.html">Android Auto 全屏</a></p>
+<p><a href="/mercedes-ntg6-hu6-research/zh/carplay-fullscreen.html">Apple CarPlay 全屏</a></p>
+<p><a href="/mercedes-ntg6-hu6-research/zh/how-it-works.html">工作原理与工具</a></p>
+<p><a href="/mercedes-ntg6-hu6-research/zh/status.html">实时状态</a></p>
+</div>
+<div>
+<p><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research">GitHub</a></p>
+<p><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml">提交测量</a></p>
+<p><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/SECURITY.md">Responsible disclosure</a></p>
+</div>
+</div>
+<hr class="sep"><p class="updated">仅限参考级文档——不含漏洞利用代码、载荷或第三方固件。只在你拥有的硬件上操作。 最后更新 2026-12-25.</p>
+<p class="updated">感谢 Reddit 贡献者 u/cnnn_ · u/radeonorama</p>
+<p class="updated" style="font-size:11px;opacity:.6">Display headline font via <a href="https://www.onlinewebfonts.com" rel="nofollow">Web Fonts</a>.</p>
+</div></div></footer>
+<script src="/mercedes-ntg6-hu6-research/main.js"></script>
+</body></html>

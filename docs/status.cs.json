@@ -1,0 +1,61 @@
+{
+  "updated": "2026-12-25",
+  "headline": "Mechanismus zdokumentován. Čeká se na ověřený výsledek jen-konfigurace ze skutečného auta.",
+  "phases": [
+    {
+      "name": "Mapování polí konfigurace projekce",
+      "pct": 90,
+      "state": "prog"
+    },
+    {
+      "name": "Dokumentace dvoufázové architektury (přístup vs změna)",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Zveřejnění offline analytických nástrojů",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Citace dřívějšího veřejného výzkumu zabezpečení a CVE",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Potvrzená celá obrazovka jen-konfigurace na známém sestavení",
+      "pct": 10,
+      "state": "open"
+    },
+    {
+      "name": "Upravený binární diff změny pro celou obrazovku",
+      "pct": 5,
+      "state": "open"
+    },
+    {
+      "name": "Potvrzená pole konfigurace CarPlay",
+      "pct": 20,
+      "state": "open"
+    },
+    {
+      "name": "Otevřeně licencovaná, opakovatelná metoda pro obě platformy",
+      "pct": 15,
+      "state": "open"
+    }
+  ],
+  "have": [
+    "První naměřený základ: tovární okno CarPlay 1280×708 na panelu 1920×720 (sestavení 081, 12,3″), jedno hlášení",
+    "Nahlášené hodnoty Android Auto (šířka 1280→1920, hustota 360→240, actualDensity 300→200, poměr stran 1.5→1.0)",
+    "Dvoufázový model: přístup (Vrstva A) vs změna pro celou obrazovku (Vrstva B)",
+    "Offline nástroje: fullscreen_config.py, viewport.py, remoteui_diff.py",
+    "Citován dřívější výzkum: Kaspersky/Securelist, Keen Lab, 13 CVE včetně CVE-2023-34404 + Polkit CVE-2021-4034",
+    "Zdokumentována alternativní cesta bez exploitů (externí projekční zařízení)",
+    "Strukturovaný formulář hlášení měření pro data komunity"
+  ],
+  "missing": [
+    "Potvrzený výsledek jen-konfigurace na pojmenovaném sestavení (rozšiřuje to samotná konfigurace?)",
+    "Upravené shrnutí binárního diffu, které přesně ukazuje, co záplata pro celou obrazovku mění",
+    "Potvrzení konfiguračních polí a rozlišení CarPlay",
+    "Data o kompatibilitě podle sestavení (která sestavení změnu přijímají)"
+  ]
+}

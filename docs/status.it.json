@@ -1,0 +1,61 @@
+{
+  "updated": "2026-12-25",
+  "headline": "Meccanismo documentato. In attesa di un risultato solo-config verificato da un'auto reale.",
+  "phases": [
+    {
+      "name": "Mappare i campi di configurazione della proiezione",
+      "pct": 90,
+      "state": "prog"
+    },
+    {
+      "name": "Documentare l'architettura a due fasi (accesso vs modifica)",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Pubblicare strumenti di analisi offline",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Citare ricerche di sicurezza e CVE pubbliche precedenti",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Schermo intero solo-config confermato su un build noto",
+      "pct": 10,
+      "state": "open"
+    },
+    {
+      "name": "Diff binario oscurato della modifica a schermo intero",
+      "pct": 5,
+      "state": "open"
+    },
+    {
+      "name": "Campi di configurazione CarPlay confermati",
+      "pct": 20,
+      "state": "open"
+    },
+    {
+      "name": "Metodo riproducibile e con licenza aperta per entrambe le piattaforme",
+      "pct": 15,
+      "state": "open"
+    }
+  ],
+  "have": [
+    "Prima misura di riferimento: finestra CarPlay di fabbrica 1280×708 su un pannello 1920×720 (build 081, 12,3″), una segnalazione",
+    "Valori Android Auto segnalati (larghezza 1280→1920, densità 360→240, actualDensity 300→200, aspetto 1.5→1.0)",
+    "Modello a due fasi: accesso (Livello A) vs la modifica a schermo intero (Livello B)",
+    "Strumenti offline: fullscreen_config.py, viewport.py, remoteui_diff.py",
+    "Ricerche precedenti citate: Kaspersky/Securelist, Keen Lab, 13 CVE incl. CVE-2023-34404 + Polkit CVE-2021-4034",
+    "Via alternativa senza exploit documentata (dispositivo di proiezione esterno)",
+    "Modulo strutturato per report di misurazione per i dati della community"
+  ],
+  "missing": [
+    "Un risultato solo-config confermato su un build indicato (la sola config lo allarga?)",
+    "Un riassunto di diff binario oscurato che mostra esattamente cosa cambia la patch per lo schermo intero",
+    "Conferma dei campi di configurazione e delle risoluzioni CarPlay",
+    "Dati di compatibilità per build (quali build accettano la modifica)"
+  ]
+}

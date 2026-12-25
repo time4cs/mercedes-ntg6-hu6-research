@@ -1,0 +1,61 @@
+{
+  "updated": "2026-12-25",
+  "headline": "Mecanismo documentado. À espera de um resultado só-config verificado de um carro real.",
+  "phases": [
+    {
+      "name": "Mapear os campos de configuração de projeção",
+      "pct": 90,
+      "state": "prog"
+    },
+    {
+      "name": "Documentar a arquitetura em duas fases (acesso vs alteração)",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Publicar ferramentas de análise offline",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Citar investigação de segurança e CVEs públicas anteriores",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Ecrã inteiro só-config confirmado num build conhecido",
+      "pct": 10,
+      "state": "open"
+    },
+    {
+      "name": "Diff binário editado da alteração para ecrã inteiro",
+      "pct": 5,
+      "state": "open"
+    },
+    {
+      "name": "Campos de configuração do CarPlay confirmados",
+      "pct": 20,
+      "state": "open"
+    },
+    {
+      "name": "Método reprodutível e com licença aberta para ambas as plataformas",
+      "pct": 15,
+      "state": "open"
+    }
+  ],
+  "have": [
+    "Primeira medição de base: janela de CarPlay de fábrica 1280×708 num painel 1920×720 (build 081, 12,3″), um relato",
+    "Valores de Android Auto reportados (largura 1280→1920, densidade 360→240, actualDensity 300→200, proporção 1.5→1.0)",
+    "Modelo em duas fases: acesso (Camada A) vs a alteração para ecrã inteiro (Camada B)",
+    "Ferramentas offline: fullscreen_config.py, viewport.py, remoteui_diff.py",
+    "Investigação anterior citada: Kaspersky/Securelist, Keen Lab, 13 CVE incl. CVE-2023-34404 + Polkit CVE-2021-4034",
+    "Via alternativa sem exploits documentada (dispositivo de projeção externo)",
+    "Formulário estruturado de relatório de medição para dados da comunidade"
+  ],
+  "missing": [
+    "Um resultado só-config confirmado num build nomeado (a config por si só alarga-o?)",
+    "Um resumo de diff binário editado que mostra exatamente o que o patch de ecrã inteiro altera",
+    "Confirmação dos campos de configuração e resoluções do CarPlay",
+    "Dados de compatibilidade por build (que builds aceitam a alteração)"
+  ]
+}

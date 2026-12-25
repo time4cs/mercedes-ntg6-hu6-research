@@ -1,0 +1,61 @@
+{
+  "updated": "2026-12-25",
+  "headline": "Mechanisme gedocumenteerd. Wacht op een geverifieerd alleen-config-resultaat van een echte auto.",
+  "phases": [
+    {
+      "name": "De projectieconfiguratievelden in kaart brengen",
+      "pct": 90,
+      "state": "prog"
+    },
+    {
+      "name": "De architectuur in twee fasen documenteren (toegang vs wijziging)",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Offline analysetools publiceren",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Eerder publiek veiligheidsonderzoek & CVE's citeren",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Bevestigd alleen-config volledig scherm op een bekende build",
+      "pct": 10,
+      "state": "open"
+    },
+    {
+      "name": "Geredigeerde binaire diff van de volledig-scherm-wijziging",
+      "pct": 5,
+      "state": "open"
+    },
+    {
+      "name": "Bevestigde CarPlay-projectievelden",
+      "pct": 20,
+      "state": "open"
+    },
+    {
+      "name": "Openlijk gelicentieerde, reproduceerbare methode voor beide platforms",
+      "pct": 15,
+      "state": "open"
+    }
+  ],
+  "have": [
+    "Eerste gemeten baseline: fabrieks-CarPlay-venster 1280×708 op een 1920×720-paneel (build 081, 12,3″), één melding",
+    "Gemelde Android Auto-waarden (breedte 1280→1920, dichtheid 360→240, actualDensity 300→200, aspect 1.5→1.0)",
+    "Model in twee fasen: toegang (Laag A) vs de volledig-scherm-wijziging (Laag B)",
+    "Offline tools: fullscreen_config.py, viewport.py, remoteui_diff.py",
+    "Eerder onderzoek geciteerd: Kaspersky/Securelist, Keen Lab, 13 CVE's incl. CVE-2023-34404 + Polkit CVE-2021-4034",
+    "Exploitvrije alternatieve route gedocumenteerd (extern projectieapparaat)",
+    "Gestructureerd meetrapportformulier voor community-data"
+  ],
+  "missing": [
+    "Een bevestigd alleen-config-resultaat op een genoemde build (verbreedt config alleen het al?)",
+    "Een geredigeerde binaire-diff-samenvatting die precies toont wat de volledig-scherm-patch verandert",
+    "Bevestiging van de CarPlay-configuratievelden en -resoluties",
+    "Compatibiliteitsgegevens per build (welke builds de wijziging accepteren)"
+  ]
+}

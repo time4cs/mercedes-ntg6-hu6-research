@@ -1,0 +1,61 @@
+{
+  "updated": "2026-12-25",
+  "headline": "Mécanisme documenté. En attente d'un résultat config seule vérifié sur une vraie voiture.",
+  "phases": [
+    {
+      "name": "Cartographier les champs de configuration de projection",
+      "pct": 90,
+      "state": "prog"
+    },
+    {
+      "name": "Documenter l'architecture en deux phases (accès vs changement)",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Publier des outils d'analyse hors ligne",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Citer les recherches de sécurité et CVE antérieures publiques",
+      "pct": 100,
+      "state": "done"
+    },
+    {
+      "name": "Plein écran config seule confirmé sur un build connu",
+      "pct": 10,
+      "state": "open"
+    },
+    {
+      "name": "Diff binaire caviardé du changement plein écran",
+      "pct": 5,
+      "state": "open"
+    },
+    {
+      "name": "Champs de configuration CarPlay confirmés",
+      "pct": 20,
+      "state": "open"
+    },
+    {
+      "name": "Méthode reproductible et librement licenciée pour les deux plateformes",
+      "pct": 15,
+      "state": "open"
+    }
+  ],
+  "have": [
+    "Première mesure de référence : fenêtre CarPlay d'usine 1280×708 sur un écran 1920×720 (build 081, 12,3″), un signalement",
+    "Valeurs Android Auto signalées (largeur 1280→1920, densité 360→240, actualDensity 300→200, ratio 1.5→1.0)",
+    "Modèle en deux phases : accès (couche A) vs le changement plein écran (couche B)",
+    "Outils hors ligne : fullscreen_config.py, viewport.py, remoteui_diff.py",
+    "Recherches antérieures citées : Kaspersky/Securelist, Keen Lab, 13 CVE dont CVE-2023-34404 + Polkit CVE-2021-4034",
+    "Voie alternative sans exploit documentée (appareil de projection externe)",
+    "Formulaire structuré de rapport de mesure pour les données communautaires"
+  ],
+  "missing": [
+    "Un résultat config seule confirmé sur un build nommé (la config seule l'élargit-elle ?)",
+    "Un résumé de diff binaire caviardé montrant exactement ce que change le correctif plein écran",
+    "Confirmation des champs de configuration et des résolutions CarPlay",
+    "Données de compatibilité par build (quels builds acceptent le changement)"
+  ]
+}
