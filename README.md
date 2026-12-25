@@ -115,6 +115,7 @@ The contributor reports USB Ethernet, saved hotspot settings, automatic Wi-Fi re
 - [Compare HU6 releases](research/firmware-compatibility.md) including 080, 081, FreshUp 3.7 and FreshUp 4.
 - [Measure the projection area](research/fullscreen-coding.md) and evaluate documented DTS Monaco variant parameters.
 - [Map RemoteUI and the projection configuration](research/remoteui-and-config.md) reported by contributors.
+- [Understand the two-phase architecture](research/root-and-fullscreen-architecture.md): privileged access versus the fullscreen change.
 - [Study USB architecture](research/usb-architecture.md) and check the CDC-ECM hypothesis.
 - [Review UF2 evidence](research/firmware-analysis.md) for RP2350 and the proposed Raspberry Pi Pico 2 W platform.
 
