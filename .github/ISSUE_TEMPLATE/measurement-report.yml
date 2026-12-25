@@ -1,0 +1,113 @@
+name: Fullscreen measurement report
+description: Report what you measured on your own Mercedes-Benz NTG6 / HU6 head unit. Facts only — no paid activation, no exploit code, no third-party firmware.
+title: "[measurement] <model> <API level> — <result>"
+labels: ["measurement", "community-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for contributing a measurement. This project documents the **fullscreen change** as reproducible facts, on hardware you own.
+
+        **Please do not post:** exploit code, injection strings, ports, access methods, vendor/tool names, download links, or any third-party firmware or binary. Reports containing those will be edited or closed. See [SECURITY.md](../blob/main/SECURITY.md) and [finding the fullscreen change](../blob/main/research/finding-the-fullscreen-change.md).
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Android Auto
+        - Apple CarPlay
+        - Both
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Vehicle model and series code
+      placeholder: "e.g. E-Class W213, GLA H247, Sprinter W907"
+    validations:
+      required: true
+  - type: input
+    id: year
+    attributes:
+      label: Model year / build date
+      placeholder: "e.g. 2021, build 03/2021"
+  - type: input
+    id: display
+    attributes:
+      label: Display size
+      placeholder: "e.g. 10.25\" or 12.3\""
+  - type: input
+    id: api
+    attributes:
+      label: Head-unit API level / software build
+      description: How to read it is in the compatibility matrix. Give exactly what the unit reports.
+      placeholder: "e.g. apilevel/ntg6/081, FreshUp 3.7"
+    validations:
+      required: true
+  - type: input
+    id: stock_size
+    attributes:
+      label: Stock projection size (before any change)
+      description: The width x height the projection actually uses out of the box.
+      placeholder: "e.g. 1280x720 inside a 1920x720 panel"
+    validations:
+      required: true
+  - type: dropdown
+    id: config_only
+    attributes:
+      label: Did a config-only change widen the projection?
+      description: A reversible edit to the projection config only — no binary patch.
+      options:
+        - "Not tested"
+        - "Yes — config-only made it fullscreen"
+        - "Partly — wider but letterboxed / wrong density"
+        - "No — config change had no visible effect"
+        - "No — config change was rejected / reverted"
+    validations:
+      required: true
+  - type: textarea
+    id: config_values
+    attributes:
+      label: Config values you changed (names and numbers only)
+      description: Field names and values, e.g. width, density, aspect. Numbers are facts; do not paste whole vendor files.
+      placeholder: |
+        displayWidth: 1280 -> 1920
+        density: 360 -> 240
+        actualDensity: 300 -> 200
+        pixelAspectRatio: 1.5 -> 1.0
+      render: text
+  - type: dropdown
+    id: binary_needed
+    attributes:
+      label: Was a binary patch also required for fullscreen?
+      options:
+        - "Unknown / not investigated"
+        - "No — config alone was enough"
+        - "Yes — a binary patch was also needed"
+    validations:
+      required: true
+  - type: textarea
+    id: binary_diff
+    attributes:
+      label: Redacted binary-diff summary (optional)
+      description: If a binary patch was needed, paste ONLY the redacted summary from tools/remoteui_diff.py — offsets and the nature of the change. Do NOT attach or paste the binary itself.
+      render: text
+  - type: input
+    id: result_photo
+    attributes:
+      label: Result photo (optional)
+      description: A link to a photo of the screen showing the before/after width. Blur anything identifying.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything else reproducible and useful. Keep it to facts.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: This report contains no exploit code, access method, vendor/tool name, or third-party firmware.
+          required: true
+        - label: I measured this on hardware I own.
+          required: true

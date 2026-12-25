@@ -120,6 +120,7 @@ The contributor reports USB Ethernet, saved hotspot settings, automatic Wi-Fi re
 - [Understand the two-phase architecture](research/root-and-fullscreen-architecture.md): privileged access versus the fullscreen change.
 - [Find the fullscreen change](research/finding-the-fullscreen-change.md) with the config-only test and an offline binary diff.
 - [Read the prior public research](research/prior-research-and-references.md): disclosed security work, CVEs, and open-source projection projects.
+- [Report a measurement](research/measurement-report-template.md) from your own car, or use the [measurement report form](https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml).
 - [Study USB architecture](research/usb-architecture.md) and check the CDC-ECM hypothesis.
 - [Review UF2 evidence](research/firmware-analysis.md) for RP2350 and the proposed Raspberry Pi Pico 2 W platform.
 

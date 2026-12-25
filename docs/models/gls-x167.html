@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fullscreen CarPlay &amp; Android Auto on the Mercedes-Benz GLS (NTG6 / HU6)</title>
+<meta name="description" content="Is native fullscreen Apple CarPlay and Android Auto possible on the Mercedes-Benz GLS (X167) with MBUX NTG6 / HU6? Open-source research, how to check your head unit, and reproducible measurement methods — no paid activation, no exploit code.">
+<meta name="keywords" content="Mercedes GLS, X167, NTG6, HU6, MBUX, fullscreen CarPlay, fullscreen Android Auto, GLS400d GLS450 GLS580 GLS63 AMG Maybach, open source, projection, 1920">
+<link rel="canonical" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/models/gls-x167.html">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="../style.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fullscreen CarPlay &amp; Android Auto — Mercedes-Benz GLS (NTG6 / HU6)">
+<meta property="og:description" content="Open-source research into native fullscreen projection on the Mercedes-Benz GLS with MBUX NTG6 / HU6.">
+<meta property="og:url" content="https://time4cs.github.io/mercedes-ntg6-hu6-research/models/gls-x167.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"Fullscreen CarPlay & Android Auto on the Mercedes-Benz GLS (NTG6 / HU6)","about":["Mercedes-Benz GLS","MBUX NTG6","HU6 head unit","Apple CarPlay","Android Auto"],"isPartOf":{"@type":"WebSite","url":"https://time4cs.github.io/mercedes-ntg6-hu6-research/"},"url":"https://time4cs.github.io/mercedes-ntg6-hu6-research/models/gls-x167.html"}
+</script>
+</head>
+<body>
+<div class="wrap">
+<p><a href="../">&larr; NTG6 / HU6 fullscreen research</a></p>
+<h1>Fullscreen Apple CarPlay &amp; Android Auto on the Mercedes-Benz GLS</h1>
+<p class="lede">Does the GLS (full-size SUV, series X167, roughly 2019–2025) support native fullscreen projection on its MBUX NTG6 / HU6 head unit — using the full width of the factory display, without aftermarket hardware?</p>
+
+<p class="note"><strong>Status — open question.</strong> No verified coding-only method or compatible HU6 build is published here for any model, the GLS included. Fullscreen support depends on the installed head unit and its software build, not on the model name. This page exists so GLS owners can check their own unit and contribute measurements to the open-source effort.</p>
+
+<h2>Does your GLS have NTG6 / HU6?</h2>
+<p>Not every GLS in the 2019–2025 range ships the same head unit. Equipment varies by market, build date and options, so the series code alone cannot confirm it. The <a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/firmware-compatibility.md">compatibility matrix</a> lists how to read your API level and build, and what has actually been measured.</p>
+
+<h2>What the research covers</h2>
+<ul>
+  <li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/remoteui-and-config.md">The projection configuration</a> — the Android Auto and CarPlay settings and the reported width change from 1280 to 1920.</li>
+  <li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/finding-the-fullscreen-change.md">How to find the fullscreen change</a> — a reversible config-only test, then an offline binary diff.</li>
+  <li><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/prior-research-and-references.md">Prior public research</a> — the disclosed MBUX security work and exploit-free open-source projection projects.</li>
+</ul>
+
+<h2>Contribute a GLS measurement</h2>
+<p>If you own a GLS with NTG6 / HU6, the most useful thing you can add is a measurement from your own car: your head-unit build, the current projection size, and whether a config-only change widens it. Use the <a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml">measurement report form</a>. No paid activation, no exploit code, and no third-party firmware is published.</p>
+
+<p class="note"><strong>Disclaimer.</strong> Independent project, not affiliated with Mercedes-Benz. Work only on hardware you own. Reference-level documentation only — no exploit code, payloads or third-party firmware.</p>
+
+<footer><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research">github.com/time4cs/mercedes-ntg6-hu6-research</a> · open-source research</footer>
+</div>
+</body>
+</html>
