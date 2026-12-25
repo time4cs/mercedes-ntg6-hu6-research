@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mercedes Android Auto 全屏（NTG6 / HU6）— 开源研究</title>
+<meta name="description" content="如何在 MBUX NTG6 / HU6 上让 Android Auto 全屏：所报告的投影数值（宽度 1280 改为 1920、密度、宽高比）、工具，以及如何在你自己的车上测试。开源，无需付费激活。">
+<meta name="keywords" content="Mercedes Android Auto 全屏, Android Auto 全屏 NTG6, MBUX Android Auto 宽屏, aap.ini, displayWidth 1920, HU6, 开源">
+<link rel="canonical" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/zh/android-auto-fullscreen.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mercedes Android Auto 全屏（NTG6 / HU6）— 开源研究">
+<meta property="og:description" content="如何在 MBUX NTG6 / HU6 上让 Android Auto 全屏：所报告的投影数值（宽度 1280 改为 1920、密度、宽高比）、工具，以及如何在你自己的车上测试。开源，无需付费激活。">
+<meta property="og:url" content="https://time4cs.github.io/mercedes-ntg6-hu6-research/zh/android-auto-fullscreen.html">
+<meta property="og:site_name" content="Mercedes NTG6 / HU6 Fullscreen Research">
+<meta property="og:locale" content="zh">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mercedes Android Auto 全屏（NTG6 / HU6）— 开源研究">
+<meta name="twitter:description" content="如何在 MBUX NTG6 / HU6 上让 Android Auto 全屏：所报告的投影数值（宽度 1280 改为 1920、密度、宽高比）、工具，以及如何在你自己的车上测试。开源，无需付费激活。">
+<link rel="alternate" hreflang="en" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="de" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/de/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="fr" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/fr/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="it" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/it/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="es" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/es/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="ro" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/ro/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="ru" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/ru/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="nl" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/nl/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="pl" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/pl/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="pt" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/pt/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="tr" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/tr/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="zh" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/zh/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="uk" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/uk/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="cs" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/cs/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="sv" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/sv/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="x-default" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/android-auto-fullscreen.html">
+<link rel="stylesheet" href="/mercedes-ntg6-hu6-research/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Mercedes Android Auto 全屏（NTG6 / HU6）— 开源研究", "url": "https://time4cs.github.io/mercedes-ntg6-hu6-research/zh/android-auto-fullscreen.html", "inLanguage": "zh", "datePublished": "2026-12-25"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://time4cs.github.io/mercedes-ntg6-hu6-research/zh/index.html"}, {"@type": "ListItem", "position": 2, "name": "Mercedes Android Auto 全屏", "item": "https://time4cs.github.io/mercedes-ntg6-hu6-research/zh/android-auto-fullscreen.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "能在 Mercedes NTG6 上让 Android Auto 全屏吗？", "acceptedAnswer": {"@type": "Answer", "text": "在部分固件版本上可以，方法是更改 Android Auto 投影配置（宽度 1280 改为 1920、密度 360 改为 240、actualDensity 300 改为 200、宽高比 1.5 改为 1.0），并在部分固件版本上给 UI 渲染组件打补丁。此处尚未发布经过验证的开放许可方法；请在你自己的车上按每个固件版本测试。"}}, {"@type": "Question", "name": "哪些文件保存 Android Auto 投影设置？", "acceptedAnswer": {"@type": "Answer", "text": "报告指向主机上的 Android Auto 配置文件 aap.ini 和 aap39.ini 以及一个主模板。确切路径以及仅凭配置是否足够取决于软件固件版本。"}}, {"@type": "Question", "name": "要实现 Android Auto 全屏，必须给车刷 root 吗？", "acceptedAnswer": {"@type": "Answer", "text": "更改配置需要对你拥有的主机上的投影配置具有写入权限。完全不依赖漏洞利用的替代方案是在外部设备上运行开源投影软件，而不修改原厂主机。"}}]}</script>
+</head>
+<body>
+<nav class="nav"><div class="nav-inner">
+<a class="brand" href="/mercedes-ntg6-hu6-research/zh/index.html"><span class="dot"></span>NTG6&nbsp;·&nbsp;HU6</a>
+<div class="nav-links"><a class="" href="/mercedes-ntg6-hu6-research/zh/index.html">首页</a><a class="active" href="/mercedes-ntg6-hu6-research/zh/android-auto-fullscreen.html">Android Auto</a><a class="" href="/mercedes-ntg6-hu6-research/zh/carplay-fullscreen.html">CarPlay</a><a class="" href="/mercedes-ntg6-hu6-research/how-it-works.html">工作原理</a><a class="" href="/mercedes-ntg6-hu6-research/status.html">状态</a><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research">GitHub ↗</a><span style="width:1px;height:18px;background:rgba(255,255,255,.2);margin:0 4px"></span><a class="" href="/mercedes-ntg6-hu6-research/android-auto-fullscreen.html" hreflang="en" style="padding:7px 9px;text-transform:uppercase;font-size:12px">en</a><a class="" href="/mercedes-ntg6-hu6-research/de/android-auto-fullscreen.html" hreflang="de" style="padding:7px 9px;text-transform:uppercase;font-size:12px">de</a><a class="" href="/mercedes-ntg6-hu6-research/fr/android-auto-fullscreen.html" hreflang="fr" style="padding:7px 9px;text-transform:uppercase;font-size:12px">fr</a><a class="" href="/mercedes-ntg6-hu6-research/it/android-auto-fullscreen.html" hreflang="it" style="padding:7px 9px;text-transform:uppercase;font-size:12px">it</a><a class="" href="/mercedes-ntg6-hu6-research/es/android-auto-fullscreen.html" hreflang="es" style="padding:7px 9px;text-transform:uppercase;font-size:12px">es</a><a class="" href="/mercedes-ntg6-hu6-research/ro/android-auto-fullscreen.html" hreflang="ro" style="padding:7px 9px;text-transform:uppercase;font-size:12px">ro</a><a class="" href="/mercedes-ntg6-hu6-research/ru/android-auto-fullscreen.html" hreflang="ru" style="padding:7px 9px;text-transform:uppercase;font-size:12px">ru</a><a class="" href="/mercedes-ntg6-hu6-research/nl/android-auto-fullscreen.html" hreflang="nl" style="padding:7px 9px;text-transform:uppercase;font-size:12px">nl</a><a class="" href="/mercedes-ntg6-hu6-research/pl/android-auto-fullscreen.html" hreflang="pl" style="padding:7px 9px;text-transform:uppercase;font-size:12px">pl</a><a class="" href="/mercedes-ntg6-hu6-research/pt/android-auto-fullscreen.html" hreflang="pt" style="padding:7px 9px;text-transform:uppercase;font-size:12px">pt</a><a class="" href="/mercedes-ntg6-hu6-research/tr/android-auto-fullscreen.html" hreflang="tr" style="padding:7px 9px;text-transform:uppercase;font-size:12px">tr</a><a class="active" href="/mercedes-ntg6-hu6-research/zh/android-auto-fullscreen.html" hreflang="zh" style="padding:7px 9px;text-transform:uppercase;font-size:12px">zh</a><a class="" href="/mercedes-ntg6-hu6-research/uk/android-auto-fullscreen.html" hreflang="uk" style="padding:7px 9px;text-transform:uppercase;font-size:12px">uk</a><a class="" href="/mercedes-ntg6-hu6-research/cs/android-auto-fullscreen.html" hreflang="cs" style="padding:7px 9px;text-transform:uppercase;font-size:12px">cs</a><a class="" href="/mercedes-ntg6-hu6-research/sv/android-auto-fullscreen.html" hreflang="sv" style="padding:7px 9px;text-transform:uppercase;font-size:12px">sv</a></div>
+</div></nav>
+<main class="wrap">
+<p class="crumb"><a href="/mercedes-ntg6-hu6-research/zh/index.html">首页</a> › Mercedes Android Auto 全屏</p>
+<section class="glass pad reveal">
+  <span class="eyebrow">Android Auto · MBUX NTG6 / HU6</span>
+  <h1>Mercedes Android Auto 全屏</h1>
+  <p class="lede">在 NTG6 / HU6 上为 Android Auto 使用原厂屏幕的完整宽度——所报告的数值、工具，以及如何自行验证。</p>
+  <div class="btns"><a class="btn btn-primary" href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml">提交测量</a></div>
+</section>
+<section class="glass pad">
+  <h2>所报告的配置</h2>
+  <p class="sub">原厂投影比屏幕窄。社区报告描述了这些更改以让 Android Auto 填满宽度。请将其视为需按每个固件版本确认的假设。</p>
+  <table>
+<tr><th>字段</th><th>原厂</th><th>全屏</th><th>含义</th></tr>
+<tr><td><code>displayWidth</code></td><td>1280</td><td class="num">1920</td><td>投影宽度（像素）</td></tr>
+<tr><td><code>density</code></td><td>360</td><td class="num">240</td><td>逻辑像素密度</td></tr>
+<tr><td><code>actualDensity</code></td><td>300</td><td class="num">200</td><td>物理缩放密度</td></tr>
+<tr><td><code>pixelAspectRatio</code></td><td>1.5</td><td class="num">1.0</td><td>1.0 = 方形像素，无拉伸</td></tr>
+</table>
+  <p class="sub" style="margin-top:12px">据报告，设置位于 <code>aap.ini</code> / <code>aap39.ini</code> 和一个主模板中。用开源工具为任意屏幕尺寸生成并核对数值。 <a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/tools/fullscreen_config.py">fullscreen_config.py</a>.</p>
+</section>
+<section class="grid c3">
+  <div class="card"><span class="ico">1️⃣</span><h3>仅配置测试</h3><p>先尝试可逆更改。如果投影以正确密度变宽，该固件版本或许无需二进制补丁——最干净的开放结果。</p></div>
+  <div class="card"><span class="ico">2️⃣</span><h3>二进制检查</h3><p>若仅改配置不够，可通过离线比对定位 UI 渲染组件中针对该固件版本的更改。 <a href="/mercedes-ntg6-hu6-research/how-it-works.html">工作原理与工具 →</a></p></div>
+  <div class="card"><span class="ico">3️⃣</span><h3>上报</h3><p>发布经过脱敏、仅含事实的结果，让相同固件版本的其他人受益。</p></div>
+</section>
+<section class="note warn">此处尚未发布经过验证的 Android Auto 全屏软件方法。缺少的是在已知固件版本上确认的「仅配置」结果——这正是测量报告所提供的。</section>
+<section class="glass pad"><h2>常见问题</h2><div class="card" style="margin-bottom:12px"><h3>能在 Mercedes NTG6 上让 Android Auto 全屏吗？</h3><p>在部分固件版本上可以，方法是更改 Android Auto 投影配置（宽度 1280 改为 1920、密度 360 改为 240、actualDensity 300 改为 200、宽高比 1.5 改为 1.0），并在部分固件版本上给 UI 渲染组件打补丁。此处尚未发布经过验证的开放许可方法；请在你自己的车上按每个固件版本测试。</p></div><div class="card" style="margin-bottom:12px"><h3>哪些文件保存 Android Auto 投影设置？</h3><p>报告指向主机上的 Android Auto 配置文件 aap.ini 和 aap39.ini 以及一个主模板。确切路径以及仅凭配置是否足够取决于软件固件版本。</p></div><div class="card" style="margin-bottom:12px"><h3>要实现 Android Auto 全屏，必须给车刷 root 吗？</h3><p>更改配置需要对你拥有的主机上的投影配置具有写入权限。完全不依赖漏洞利用的替代方案是在外部设备上运行开源投影软件，而不修改原厂主机。</p></div></section>
+<section class="grid c2">
+  <a class="card" href="/mercedes-ntg6-hu6-research/zh/carplay-fullscreen.html"><h3>Apple CarPlay 全屏 →</h3></a>
+  <a class="card" href="/mercedes-ntg6-hu6-research/status.html"><h3>实时状态 →</h3></a>
+</section>
+</main>
+<footer><div class="wrap"><div class="glass">
+<div class="foot-grid">
+<div><div class="brand" style="margin-bottom:8px"><span class="dot"></span>NTG6 · HU6 Fullscreen</div>
+<p class="sub" style="max-width:40ch;margin:0">关于在 Mercedes-Benz MBUX NTG6 / HU6 上实现原生全屏 Apple CarPlay 和 Android Auto 的独立开源研究。与 Mercedes-Benz 无关联。</p></div>
+<div>
+<p style="margin:0 0 6px"><a href="/mercedes-ntg6-hu6-research/zh/android-auto-fullscreen.html">Android Auto 全屏</a></p>
+<p style="margin:0 0 6px"><a href="/mercedes-ntg6-hu6-research/zh/carplay-fullscreen.html">Apple CarPlay 全屏</a></p>
+<p style="margin:0 0 6px"><a href="/mercedes-ntg6-hu6-research/how-it-works.html">工作原理与工具</a></p>
+<p style="margin:0"><a href="/mercedes-ntg6-hu6-research/status.html">实时状态</a></p>
+</div>
+<div>
+<p style="margin:0 0 6px"><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research">GitHub</a></p>
+<p style="margin:0 0 6px"><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml">提交测量</a></p>
+<p style="margin:0"><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/SECURITY.md">Responsible disclosure</a></p>
+</div>
+</div>
+<hr class="sep"><p class="updated">仅限参考级文档——不含漏洞利用代码、载荷或第三方固件。只在你拥有的硬件上操作。 最后更新 2026-12-25.</p>
+</div></div></footer>
+</body></html>

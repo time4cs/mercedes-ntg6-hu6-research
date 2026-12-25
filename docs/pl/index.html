@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mercedes NTG6 / HU6 — Pełny ekran Apple CarPlay i Android Auto (Open Source)</title>
+<meta name="description" content="Badania open-source nad natywnym pełnym ekranem Apple CarPlay i Android Auto na Mercedes-Benz MBUX NTG6 / HU6. Co jest możliwe, jakie narzędzia są potrzebne, status na żywo i indeks modeli — bez płatnej aktywacji, bez kodu exploitów.">
+<meta name="keywords" content="Mercedes fullscreen CarPlay, Mercedes Android Auto full screen, NTG6, HU6, MBUX, native fullscreen, open source, W213 W177 W247 H247 X247, 1920, projection">
+<link rel="canonical" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/pl/index.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mercedes NTG6 / HU6 — Pełny ekran Apple CarPlay i Android Auto (Open Source)">
+<meta property="og:description" content="Badania open-source nad natywnym pełnym ekranem Apple CarPlay i Android Auto na Mercedes-Benz MBUX NTG6 / HU6. Co jest możliwe, jakie narzędzia są potrzebne, status na żywo i indeks modeli — bez płatnej aktywacji, bez kodu exploitów.">
+<meta property="og:url" content="https://time4cs.github.io/mercedes-ntg6-hu6-research/pl/index.html">
+<meta property="og:site_name" content="Mercedes NTG6 / HU6 Fullscreen Research">
+<meta property="og:locale" content="pl">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mercedes NTG6 / HU6 — Pełny ekran Apple CarPlay i Android Auto (Open Source)">
+<meta name="twitter:description" content="Badania open-source nad natywnym pełnym ekranem Apple CarPlay i Android Auto na Mercedes-Benz MBUX NTG6 / HU6. Co jest możliwe, jakie narzędzia są potrzebne, status na żywo i indeks modeli — bez płatnej aktywacji, bez kodu exploitów.">
+<link rel="alternate" hreflang="en" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/index.html">
+<link rel="alternate" hreflang="de" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/de/index.html">
+<link rel="alternate" hreflang="fr" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/fr/index.html">
+<link rel="alternate" hreflang="it" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/it/index.html">
+<link rel="alternate" hreflang="es" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/es/index.html">
+<link rel="alternate" hreflang="ro" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/ro/index.html">
+<link rel="alternate" hreflang="ru" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/ru/index.html">
+<link rel="alternate" hreflang="nl" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/nl/index.html">
+<link rel="alternate" hreflang="pl" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/pl/index.html">
+<link rel="alternate" hreflang="pt" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/pt/index.html">
+<link rel="alternate" hreflang="tr" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/tr/index.html">
+<link rel="alternate" hreflang="zh" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/zh/index.html">
+<link rel="alternate" hreflang="uk" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/uk/index.html">
+<link rel="alternate" hreflang="cs" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/cs/index.html">
+<link rel="alternate" hreflang="sv" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/sv/index.html">
+<link rel="alternate" hreflang="x-default" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/index.html">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://db.onlinewebfonts.com/c/8cb707a9b8a73f8a7403336b861c3074?family=BubbledotICG-FinePos" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="/mercedes-ntg6-hu6-research/home.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Mercedes NTG6 / HU6 Fullscreen Research", "url": "https://time4cs.github.io/mercedes-ntg6-hu6-research/pl/index.html", "description": "Badania open-source nad natywnym pełnym ekranem Apple CarPlay i Android Auto na Mercedes-Benz MBUX NTG6 / HU6. Co jest możliwe, jakie narzędzia są potrzebne, status na żywo i indeks modeli — bez płatnej aktywacji, bez kodu exploitów.", "inLanguage": "pl"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Czy można ustawić Android Auto na pełny ekran w Mercedesie NTG6?", "acceptedAnswer": {"@type": "Answer", "text": "Na niektórych buildach, zmieniając konfigurację projekcji Android Auto (szerokość 1280 na 1920, gęstość 360 na 240, actualDensity 300 na 200, proporcje 1.5 na 1.0) i na niektórych buildach łatając komponent renderowania UI. Nie opublikowano tu zweryfikowanej metody na otwartej licencji; testuj dla każdego builda na własnym aucie."}}, {"@type": "Question", "name": "Czy można ustawić Apple CarPlay na pełny ekran w Mercedesie NTG6?", "acceptedAnswer": {"@type": "Answer", "text": "Mechanizm prawdopodobnie przebiega jak w Android Auto: zmiana konfiguracji projekcji CarPlay plus, na niektórych buildach, zmiana renderowania UI. Publicznych danych o CarPlay jest mniej. Nie opublikowano tu zweryfikowanej metody na otwartej licencji."}}, {"@type": "Question", "name": "Czy muszę zrootować auto, by uzyskać Android Auto na pełnym ekranie?", "acceptedAnswer": {"@type": "Answer", "text": "Zmiana konfiguracji wymaga dostępu do zapisu konfiguracji projekcji w jednostce, którą posiadasz. W pełni wolną od exploitów alternatywą jest uruchomienie open-source'owego oprogramowania projekcji na urządzeniu zewnętrznym zamiast modyfikowania fabrycznej jednostki."}}]}</script>
+</head>
+<body class="home">
+<div class="bg"><canvas id="bgfx"></canvas><div class="glow"></div><div class="grid"></div><div class="scrim"></div></div>
+<div class="page">
+<header class="hdr">
+  <a class="logo" href="/mercedes-ntg6-hu6-research/pl/index.html" aria-label="Home"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ea2ff"/><stop offset="0.5" stop-color="#a98bff"/><stop offset="1" stop-color="#10b6c9"/></linearGradient></defs><rect x="6" y="12" width="36" height="24" rx="5" fill="none" stroke="url(#g)" stroke-width="3"/><rect x="12" y="17" width="24" height="14" rx="2" fill="url(#g)" opacity="0.9"/></svg></a>
+  <nav class="navpill"><a class="active" href="/mercedes-ntg6-hu6-research/pl/index.html">Start</a><a class="" href="/mercedes-ntg6-hu6-research/pl/android-auto-fullscreen.html">Android Auto</a><a class="" href="/mercedes-ntg6-hu6-research/pl/carplay-fullscreen.html">CarPlay</a><a class="" href="/mercedes-ntg6-hu6-research/status.html">Status</a></nav>
+  <div class="lang">
+    <button class="signin" id="langBtn" aria-haspopup="true" aria-expanded="false">PL ▾</button>
+    <div class="lang-menu" id="langMenu"><a class="" href="/mercedes-ntg6-hu6-research/index.html" hreflang="en">English</a><a class="" href="/mercedes-ntg6-hu6-research/de/index.html" hreflang="de">Deutsch</a><a class="" href="/mercedes-ntg6-hu6-research/fr/index.html" hreflang="fr">Français</a><a class="" href="/mercedes-ntg6-hu6-research/it/index.html" hreflang="it">Italiano</a><a class="" href="/mercedes-ntg6-hu6-research/es/index.html" hreflang="es">Español</a><a class="" href="/mercedes-ntg6-hu6-research/ro/index.html" hreflang="ro">Română</a><a class="" href="/mercedes-ntg6-hu6-research/ru/index.html" hreflang="ru">Русский</a><a class="" href="/mercedes-ntg6-hu6-research/nl/index.html" hreflang="nl">Nederlands</a><a class="active" href="/mercedes-ntg6-hu6-research/pl/index.html" hreflang="pl">Polski</a><a class="" href="/mercedes-ntg6-hu6-research/pt/index.html" hreflang="pt">Português</a><a class="" href="/mercedes-ntg6-hu6-research/tr/index.html" hreflang="tr">Türkçe</a><a class="" href="/mercedes-ntg6-hu6-research/zh/index.html" hreflang="zh">中文</a><a class="" href="/mercedes-ntg6-hu6-research/uk/index.html" hreflang="uk">Українська</a><a class="" href="/mercedes-ntg6-hu6-research/cs/index.html" hreflang="cs">Čeština</a><a class="" href="/mercedes-ntg6-hu6-research/sv/index.html" hreflang="sv">Svenska</a></div>
+  </div>
+  <a class="signin desktop" href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml">Dołącz</a>
+  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<section class="hero">
+  <div class="trust anim" style="--d:0.05s">
+    <span class="av"><i class="fa-brands fa-apple" aria-hidden="true"></i></span>
+    <span class="av"><i class="fa-brands fa-android" aria-hidden="true"></i></span>
+    <span class="trust-pill">Open source · bez płatnej aktywacji</span>
+  </div>
+  <h1 class="headline"><span>FULL SCREEN</span><span>CARPLAY · ANDROID AUTO</span></h1>
+  <p class="sub anim" style="--d:0.28s">Spraw, by Apple CarPlay i Android Auto używały pełnej szerokości fabrycznego ekranu MBUX — otwarcie, powtarzalnie i bez płacenia 150–350 € za aktywację.</p>
+  <div class="cta-row">
+    <a class="cta" style="--d:0.4s" href="/mercedes-ntg6-hu6-research/how-it-works.html">Jak to działa</a>
+    <a class="cta ghost" style="--d:0.48s" href="/mercedes-ntg6-hu6-research/status.html">Status na żywo</a>
+    <a class="cta ghost" style="--d:0.56s" href="https://github.com/time4cs/mercedes-ntg6-hu6-research">GitHub</a>
+  </div>
+</section>
+
+<div class="stats"><div class="stat anim" style="--d:0.50s"><span class="sym">#</span><span class="val" data-count="17" data-suffix="" data-decimals="0" data-i="0">0</span><span class="lbl">Udokumentowane modele</span></div><div class="stat anim" style="--d:0.58s"><span class="sym">></span><span class="val" data-count="1920" data-suffix="" data-decimals="0" data-i="1">0</span><span class="lbl">Szerokość docelowa (px)</span></div><div class="stat anim" style="--d:0.66s"><span class="sym">*</span><span class="val" data-count="2" data-suffix="" data-decimals="0" data-i="2">0</span><span class="lbl">Objęte platformy</span></div><div class="stat anim" style="--d:0.74s"><span class="sym">%</span><span class="val" data-count="100" data-suffix="%" data-decimals="0" data-i="3">0%</span><span class="lbl">Open source</span></div></div>
+</div>
+
+<div class="overlay"></div>
+<div class="sheet" role="dialog" aria-modal="true">
+  <a class="active" href="/mercedes-ntg6-hu6-research/pl/index.html">Start</a><a class="" href="/mercedes-ntg6-hu6-research/pl/android-auto-fullscreen.html">Android Auto</a><a class="" href="/mercedes-ntg6-hu6-research/pl/carplay-fullscreen.html">CarPlay</a><a class="" href="/mercedes-ntg6-hu6-research/how-it-works.html">Jak to działa</a><a class="" href="/mercedes-ntg6-hu6-research/status.html">Status</a>
+  <a class="sheet-signin" href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml">Dołącz</a>
+  <div class="lang-row"><a class="" href="/mercedes-ntg6-hu6-research/index.html" hreflang="en">English</a><a class="" href="/mercedes-ntg6-hu6-research/de/index.html" hreflang="de">Deutsch</a><a class="" href="/mercedes-ntg6-hu6-research/fr/index.html" hreflang="fr">Français</a><a class="" href="/mercedes-ntg6-hu6-research/it/index.html" hreflang="it">Italiano</a><a class="" href="/mercedes-ntg6-hu6-research/es/index.html" hreflang="es">Español</a><a class="" href="/mercedes-ntg6-hu6-research/ro/index.html" hreflang="ro">Română</a><a class="" href="/mercedes-ntg6-hu6-research/ru/index.html" hreflang="ru">Русский</a><a class="" href="/mercedes-ntg6-hu6-research/nl/index.html" hreflang="nl">Nederlands</a><a class="active" href="/mercedes-ntg6-hu6-research/pl/index.html" hreflang="pl">Polski</a><a class="" href="/mercedes-ntg6-hu6-research/pt/index.html" hreflang="pt">Português</a><a class="" href="/mercedes-ntg6-hu6-research/tr/index.html" hreflang="tr">Türkçe</a><a class="" href="/mercedes-ntg6-hu6-research/zh/index.html" hreflang="zh">中文</a><a class="" href="/mercedes-ntg6-hu6-research/uk/index.html" hreflang="uk">Українська</a><a class="" href="/mercedes-ntg6-hu6-research/cs/index.html" hreflang="cs">Čeština</a><a class="" href="/mercedes-ntg6-hu6-research/sv/index.html" hreflang="sv">Svenska</a></div>
+</div>
+<script src="/mercedes-ntg6-hu6-research/main.js"></script>

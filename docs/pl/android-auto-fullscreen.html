@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mercedes Android Auto Pełny Ekran (NTG6 / HU6) — Badania Open Source</title>
+<meta name="description" content="Jak uzyskać Android Auto na pełnym ekranie na MBUX NTG6 / HU6: zgłaszane wartości projekcji (szerokość 1280 na 1920, gęstość, proporcje), narzędzia i jak przetestować na własnym aucie. Open source, bez płatnej aktywacji.">
+<meta name="keywords" content="Mercedes Android Auto pełny ekran, Android Auto fullscreen NTG6, MBUX Android Auto panoramiczny, aap.ini, displayWidth 1920, HU6, open source">
+<link rel="canonical" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/pl/android-auto-fullscreen.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mercedes Android Auto Pełny Ekran (NTG6 / HU6) — Badania Open Source">
+<meta property="og:description" content="Jak uzyskać Android Auto na pełnym ekranie na MBUX NTG6 / HU6: zgłaszane wartości projekcji (szerokość 1280 na 1920, gęstość, proporcje), narzędzia i jak przetestować na własnym aucie. Open source, bez płatnej aktywacji.">
+<meta property="og:url" content="https://time4cs.github.io/mercedes-ntg6-hu6-research/pl/android-auto-fullscreen.html">
+<meta property="og:site_name" content="Mercedes NTG6 / HU6 Fullscreen Research">
+<meta property="og:locale" content="pl">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mercedes Android Auto Pełny Ekran (NTG6 / HU6) — Badania Open Source">
+<meta name="twitter:description" content="Jak uzyskać Android Auto na pełnym ekranie na MBUX NTG6 / HU6: zgłaszane wartości projekcji (szerokość 1280 na 1920, gęstość, proporcje), narzędzia i jak przetestować na własnym aucie. Open source, bez płatnej aktywacji.">
+<link rel="alternate" hreflang="en" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="de" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/de/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="fr" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/fr/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="it" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/it/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="es" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/es/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="ro" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/ro/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="ru" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/ru/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="nl" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/nl/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="pl" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/pl/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="pt" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/pt/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="tr" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/tr/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="zh" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/zh/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="uk" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/uk/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="cs" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/cs/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="sv" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/sv/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="x-default" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/android-auto-fullscreen.html">
+<link rel="stylesheet" href="/mercedes-ntg6-hu6-research/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Mercedes Android Auto Pełny Ekran (NTG6 / HU6) — Badania Open Source", "url": "https://time4cs.github.io/mercedes-ntg6-hu6-research/pl/android-auto-fullscreen.html", "inLanguage": "pl", "datePublished": "2026-12-25"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://time4cs.github.io/mercedes-ntg6-hu6-research/pl/index.html"}, {"@type": "ListItem", "position": 2, "name": "Mercedes Android Auto Pełny Ekran", "item": "https://time4cs.github.io/mercedes-ntg6-hu6-research/pl/android-auto-fullscreen.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Czy można ustawić Android Auto na pełny ekran w Mercedesie NTG6?", "acceptedAnswer": {"@type": "Answer", "text": "Na niektórych buildach, zmieniając konfigurację projekcji Android Auto (szerokość 1280 na 1920, gęstość 360 na 240, actualDensity 300 na 200, proporcje 1.5 na 1.0) i na niektórych buildach łatając komponent renderowania UI. Nie opublikowano tu zweryfikowanej metody na otwartej licencji; testuj dla każdego builda na własnym aucie."}}, {"@type": "Question", "name": "Które pliki zawierają ustawienia projekcji Android Auto?", "acceptedAnswer": {"@type": "Answer", "text": "Zgłoszenia wskazują pliki konfiguracyjne Android Auto aap.ini i aap39.ini oraz szablon główny w jednostce. Dokładna ścieżka i czy sama konfiguracja wystarczy, zależą od builda oprogramowania."}}, {"@type": "Question", "name": "Czy muszę zrootować auto, by uzyskać Android Auto na pełnym ekranie?", "acceptedAnswer": {"@type": "Answer", "text": "Zmiana konfiguracji wymaga dostępu do zapisu konfiguracji projekcji w jednostce, którą posiadasz. W pełni wolną od exploitów alternatywą jest uruchomienie open-source'owego oprogramowania projekcji na urządzeniu zewnętrznym zamiast modyfikowania fabrycznej jednostki."}}]}</script>
+</head>
+<body>
+<nav class="nav"><div class="nav-inner">
+<a class="brand" href="/mercedes-ntg6-hu6-research/pl/index.html"><span class="dot"></span>NTG6&nbsp;·&nbsp;HU6</a>
+<div class="nav-links"><a class="" href="/mercedes-ntg6-hu6-research/pl/index.html">Start</a><a class="active" href="/mercedes-ntg6-hu6-research/pl/android-auto-fullscreen.html">Android Auto</a><a class="" href="/mercedes-ntg6-hu6-research/pl/carplay-fullscreen.html">CarPlay</a><a class="" href="/mercedes-ntg6-hu6-research/how-it-works.html">Jak to działa</a><a class="" href="/mercedes-ntg6-hu6-research/status.html">Status</a><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research">GitHub ↗</a><span style="width:1px;height:18px;background:rgba(255,255,255,.2);margin:0 4px"></span><a class="" href="/mercedes-ntg6-hu6-research/android-auto-fullscreen.html" hreflang="en" style="padding:7px 9px;text-transform:uppercase;font-size:12px">en</a><a class="" href="/mercedes-ntg6-hu6-research/de/android-auto-fullscreen.html" hreflang="de" style="padding:7px 9px;text-transform:uppercase;font-size:12px">de</a><a class="" href="/mercedes-ntg6-hu6-research/fr/android-auto-fullscreen.html" hreflang="fr" style="padding:7px 9px;text-transform:uppercase;font-size:12px">fr</a><a class="" href="/mercedes-ntg6-hu6-research/it/android-auto-fullscreen.html" hreflang="it" style="padding:7px 9px;text-transform:uppercase;font-size:12px">it</a><a class="" href="/mercedes-ntg6-hu6-research/es/android-auto-fullscreen.html" hreflang="es" style="padding:7px 9px;text-transform:uppercase;font-size:12px">es</a><a class="" href="/mercedes-ntg6-hu6-research/ro/android-auto-fullscreen.html" hreflang="ro" style="padding:7px 9px;text-transform:uppercase;font-size:12px">ro</a><a class="" href="/mercedes-ntg6-hu6-research/ru/android-auto-fullscreen.html" hreflang="ru" style="padding:7px 9px;text-transform:uppercase;font-size:12px">ru</a><a class="" href="/mercedes-ntg6-hu6-research/nl/android-auto-fullscreen.html" hreflang="nl" style="padding:7px 9px;text-transform:uppercase;font-size:12px">nl</a><a class="active" href="/mercedes-ntg6-hu6-research/pl/android-auto-fullscreen.html" hreflang="pl" style="padding:7px 9px;text-transform:uppercase;font-size:12px">pl</a><a class="" href="/mercedes-ntg6-hu6-research/pt/android-auto-fullscreen.html" hreflang="pt" style="padding:7px 9px;text-transform:uppercase;font-size:12px">pt</a><a class="" href="/mercedes-ntg6-hu6-research/tr/android-auto-fullscreen.html" hreflang="tr" style="padding:7px 9px;text-transform:uppercase;font-size:12px">tr</a><a class="" href="/mercedes-ntg6-hu6-research/zh/android-auto-fullscreen.html" hreflang="zh" style="padding:7px 9px;text-transform:uppercase;font-size:12px">zh</a><a class="" href="/mercedes-ntg6-hu6-research/uk/android-auto-fullscreen.html" hreflang="uk" style="padding:7px 9px;text-transform:uppercase;font-size:12px">uk</a><a class="" href="/mercedes-ntg6-hu6-research/cs/android-auto-fullscreen.html" hreflang="cs" style="padding:7px 9px;text-transform:uppercase;font-size:12px">cs</a><a class="" href="/mercedes-ntg6-hu6-research/sv/android-auto-fullscreen.html" hreflang="sv" style="padding:7px 9px;text-transform:uppercase;font-size:12px">sv</a></div>
+</div></nav>
+<main class="wrap">
+<p class="crumb"><a href="/mercedes-ntg6-hu6-research/pl/index.html">Start</a> › Mercedes Android Auto Pełny Ekran</p>
+<section class="glass pad reveal">
+  <span class="eyebrow">Android Auto · MBUX NTG6 / HU6</span>
+  <h1>Mercedes Android Auto Pełny Ekran</h1>
+  <p class="lede">Wykorzystanie pełnej szerokości fabrycznego ekranu dla Android Auto na NTG6 / HU6 — zgłaszane wartości, narzędzia i jak sprawdzić samemu.</p>
+  <div class="btns"><a class="btn btn-primary" href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml">Zgłoś pomiar</a></div>
+</section>
+<section class="glass pad">
+  <h2>Zgłaszana konfiguracja</h2>
+  <p class="sub">Fabryczna projekcja jest węższa niż ekran. Zgłoszenia społeczności opisują te zmiany, aby Android Auto wypełnił szerokość. Traktuj je jako hipotezę do potwierdzenia dla każdego builda.</p>
+  <table>
+<tr><th>Pole</th><th>Fabryka</th><th>Pełny ekran</th><th>Znaczenie</th></tr>
+<tr><td><code>displayWidth</code></td><td>1280</td><td class="num">1920</td><td>Szerokość projekcji (px)</td></tr>
+<tr><td><code>density</code></td><td>360</td><td class="num">240</td><td>Logiczna gęstość pikseli</td></tr>
+<tr><td><code>actualDensity</code></td><td>300</td><td class="num">200</td><td>Fizyczna gęstość skalowania</td></tr>
+<tr><td><code>pixelAspectRatio</code></td><td>1.5</td><td class="num">1.0</td><td>1.0 = kwadratowe piksele, bez rozciągania</td></tr>
+</table>
+  <p class="sub" style="margin-top:12px">Ustawienia miałyby znajdować się w <code>aap.ini</code> / <code>aap39.ini</code> oraz w szablonie głównym. Generuj i sprawdzaj wartości dla dowolnego rozmiaru ekranu narzędziem open-source. <a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/tools/fullscreen_config.py">fullscreen_config.py</a>.</p>
+</section>
+<section class="grid c3">
+  <div class="card"><span class="ico">1️⃣</span><h3>Test tylko-konfig</h3><p>Najpierw wypróbuj odwracalną zmianę. Jeśli projekcja się poszerza z poprawną gęstością, ten build może nie wymagać łatki binarnej — najczystszy otwarty wynik.</p></div>
+  <div class="card"><span class="ico">2️⃣</span><h3>Sprawdzenie binariów</h3><p>Jeśli sama konfiguracja nie wystarczy, zmianę specyficzną dla builda w komponencie renderowania UI lokalizuje się przez diff offline. <a href="/mercedes-ntg6-hu6-research/how-it-works.html">Jak to działa i narzędzia →</a></p></div>
+  <div class="card"><span class="ico">3️⃣</span><h3>Zgłoś to</h3><p>Opublikuj zredagowany, wyłącznie faktyczny wynik, aby skorzystali inni z tym samym buildem.</p></div>
+</section>
+<section class="note warn">Nie opublikowano tu jeszcze zweryfikowanej metody programowej pełnego ekranu Android Auto. Brakuje potwierdzonego wyniku tylko-konfig na znanym buildzie — dokładnie tego dostarcza raport pomiarowy.</section>
+<section class="glass pad"><h2>Najczęstsze pytania</h2><div class="card" style="margin-bottom:12px"><h3>Czy można ustawić Android Auto na pełny ekran w Mercedesie NTG6?</h3><p>Na niektórych buildach, zmieniając konfigurację projekcji Android Auto (szerokość 1280 na 1920, gęstość 360 na 240, actualDensity 300 na 200, proporcje 1.5 na 1.0) i na niektórych buildach łatając komponent renderowania UI. Nie opublikowano tu zweryfikowanej metody na otwartej licencji; testuj dla każdego builda na własnym aucie.</p></div><div class="card" style="margin-bottom:12px"><h3>Które pliki zawierają ustawienia projekcji Android Auto?</h3><p>Zgłoszenia wskazują pliki konfiguracyjne Android Auto aap.ini i aap39.ini oraz szablon główny w jednostce. Dokładna ścieżka i czy sama konfiguracja wystarczy, zależą od builda oprogramowania.</p></div><div class="card" style="margin-bottom:12px"><h3>Czy muszę zrootować auto, by uzyskać Android Auto na pełnym ekranie?</h3><p>Zmiana konfiguracji wymaga dostępu do zapisu konfiguracji projekcji w jednostce, którą posiadasz. W pełni wolną od exploitów alternatywą jest uruchomienie open-source'owego oprogramowania projekcji na urządzeniu zewnętrznym zamiast modyfikowania fabrycznej jednostki.</p></div></section>
+<section class="grid c2">
+  <a class="card" href="/mercedes-ntg6-hu6-research/pl/carplay-fullscreen.html"><h3>Apple CarPlay pełny ekran →</h3></a>
+  <a class="card" href="/mercedes-ntg6-hu6-research/status.html"><h3>Status na żywo →</h3></a>
+</section>
+</main>
+<footer><div class="wrap"><div class="glass">
+<div class="foot-grid">
+<div><div class="brand" style="margin-bottom:8px"><span class="dot"></span>NTG6 · HU6 Fullscreen</div>
+<p class="sub" style="max-width:40ch;margin:0">Niezależne badania open-source nad natywnym pełnym ekranem Apple CarPlay i Android Auto na Mercedes-Benz MBUX NTG6 / HU6. Niepowiązane z Mercedes-Benz.</p></div>
+<div>
+<p style="margin:0 0 6px"><a href="/mercedes-ntg6-hu6-research/pl/android-auto-fullscreen.html">Android Auto pełny ekran</a></p>
+<p style="margin:0 0 6px"><a href="/mercedes-ntg6-hu6-research/pl/carplay-fullscreen.html">Apple CarPlay pełny ekran</a></p>
+<p style="margin:0 0 6px"><a href="/mercedes-ntg6-hu6-research/how-it-works.html">Jak to działa i narzędzia</a></p>
+<p style="margin:0"><a href="/mercedes-ntg6-hu6-research/status.html">Status na żywo</a></p>
+</div>
+<div>
+<p style="margin:0 0 6px"><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research">GitHub</a></p>
+<p style="margin:0 0 6px"><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml">Zgłoś pomiar</a></p>
+<p style="margin:0"><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/SECURITY.md">Responsible disclosure</a></p>
+</div>
+</div>
+<hr class="sep"><p class="updated">Tylko dokumentacja na poziomie referencyjnym — bez kodu exploitów, ładunków ani oprogramowania firm trzecich. Pracuj tylko na sprzęcie, który posiadasz. Ostatnia aktualizacja 2026-12-25.</p>
+</div></div></footer>
+</body></html>

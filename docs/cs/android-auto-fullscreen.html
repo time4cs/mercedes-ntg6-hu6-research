@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mercedes Android Auto na Celou Obrazovku (NTG6 / HU6) — Open-Source Výzkum</title>
+<meta name="description" content="Jak dostat Android Auto na celou obrazovku na MBUX NTG6 / HU6: hlášené hodnoty projekce (šířka 1280 na 1920, hustota, poměr), nástroje a jak otestovat na vlastním autě. Open source, bez placené aktivace.">
+<meta name="keywords" content="Mercedes Android Auto celá obrazovka, Android Auto fullscreen NTG6, MBUX Android Auto širokoúhlý, aap.ini, displayWidth 1920, HU6, open source">
+<link rel="canonical" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/cs/android-auto-fullscreen.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mercedes Android Auto na Celou Obrazovku (NTG6 / HU6) — Open-Source Výzkum">
+<meta property="og:description" content="Jak dostat Android Auto na celou obrazovku na MBUX NTG6 / HU6: hlášené hodnoty projekce (šířka 1280 na 1920, hustota, poměr), nástroje a jak otestovat na vlastním autě. Open source, bez placené aktivace.">
+<meta property="og:url" content="https://time4cs.github.io/mercedes-ntg6-hu6-research/cs/android-auto-fullscreen.html">
+<meta property="og:site_name" content="Mercedes NTG6 / HU6 Fullscreen Research">
+<meta property="og:locale" content="cs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mercedes Android Auto na Celou Obrazovku (NTG6 / HU6) — Open-Source Výzkum">
+<meta name="twitter:description" content="Jak dostat Android Auto na celou obrazovku na MBUX NTG6 / HU6: hlášené hodnoty projekce (šířka 1280 na 1920, hustota, poměr), nástroje a jak otestovat na vlastním autě. Open source, bez placené aktivace.">
+<link rel="alternate" hreflang="en" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="de" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/de/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="fr" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/fr/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="it" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/it/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="es" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/es/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="ro" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/ro/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="ru" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/ru/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="nl" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/nl/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="pl" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/pl/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="pt" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/pt/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="tr" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/tr/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="zh" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/zh/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="uk" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/uk/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="cs" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/cs/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="sv" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/sv/android-auto-fullscreen.html">
+<link rel="alternate" hreflang="x-default" href="https://time4cs.github.io/mercedes-ntg6-hu6-research/android-auto-fullscreen.html">
+<link rel="stylesheet" href="/mercedes-ntg6-hu6-research/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Mercedes Android Auto na Celou Obrazovku (NTG6 / HU6) — Open-Source Výzkum", "url": "https://time4cs.github.io/mercedes-ntg6-hu6-research/cs/android-auto-fullscreen.html", "inLanguage": "cs", "datePublished": "2026-12-25"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Domů", "item": "https://time4cs.github.io/mercedes-ntg6-hu6-research/cs/index.html"}, {"@type": "ListItem", "position": 2, "name": "Mercedes Android Auto na Celou Obrazovku", "item": "https://time4cs.github.io/mercedes-ntg6-hu6-research/cs/android-auto-fullscreen.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Lze na Mercedesu NTG6 dostat Android Auto na celou obrazovku?", "acceptedAnswer": {"@type": "Answer", "text": "Na některých buildech ano, změnou konfigurace projekce Android Auto (šířka 1280 na 1920, hustota 360 na 240, actualDensity 300 na 200, poměr 1.5 na 1.0) a na některých buildech patchem komponenty vykreslování UI. Zde není zveřejněna ověřená metoda s otevřenou licencí; testujte pro každý build na vlastním autě."}}, {"@type": "Question", "name": "Které soubory obsahují nastavení projekce Android Auto?", "acceptedAnswer": {"@type": "Answer", "text": "Hlášení ukazují na konfigurační soubory Android Auto aap.ini a aap39.ini a hlavní šablonu v jednotce. Přesná cesta a zda stačí samotná konfigurace závisí na softwarovém buildu."}}, {"@type": "Question", "name": "Musím auto rootnout kvůli celoobrazovkovému Android Auto?", "acceptedAnswer": {"@type": "Answer", "text": "Změna konfigurace vyžaduje přístup pro zápis ke konfiguraci projekce v jednotce, kterou vlastníte. Zcela bezexploitová alternativa je provozovat open-source projekční software na externím zařízení místo úpravy tovární jednotky."}}]}</script>
+</head>
+<body>
+<nav class="nav"><div class="nav-inner">
+<a class="brand" href="/mercedes-ntg6-hu6-research/cs/index.html"><span class="dot"></span>NTG6&nbsp;·&nbsp;HU6</a>
+<div class="nav-links"><a class="" href="/mercedes-ntg6-hu6-research/cs/index.html">Domů</a><a class="active" href="/mercedes-ntg6-hu6-research/cs/android-auto-fullscreen.html">Android Auto</a><a class="" href="/mercedes-ntg6-hu6-research/cs/carplay-fullscreen.html">CarPlay</a><a class="" href="/mercedes-ntg6-hu6-research/how-it-works.html">Jak to funguje</a><a class="" href="/mercedes-ntg6-hu6-research/status.html">Stav</a><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research">GitHub ↗</a><span style="width:1px;height:18px;background:rgba(255,255,255,.2);margin:0 4px"></span><a class="" href="/mercedes-ntg6-hu6-research/android-auto-fullscreen.html" hreflang="en" style="padding:7px 9px;text-transform:uppercase;font-size:12px">en</a><a class="" href="/mercedes-ntg6-hu6-research/de/android-auto-fullscreen.html" hreflang="de" style="padding:7px 9px;text-transform:uppercase;font-size:12px">de</a><a class="" href="/mercedes-ntg6-hu6-research/fr/android-auto-fullscreen.html" hreflang="fr" style="padding:7px 9px;text-transform:uppercase;font-size:12px">fr</a><a class="" href="/mercedes-ntg6-hu6-research/it/android-auto-fullscreen.html" hreflang="it" style="padding:7px 9px;text-transform:uppercase;font-size:12px">it</a><a class="" href="/mercedes-ntg6-hu6-research/es/android-auto-fullscreen.html" hreflang="es" style="padding:7px 9px;text-transform:uppercase;font-size:12px">es</a><a class="" href="/mercedes-ntg6-hu6-research/ro/android-auto-fullscreen.html" hreflang="ro" style="padding:7px 9px;text-transform:uppercase;font-size:12px">ro</a><a class="" href="/mercedes-ntg6-hu6-research/ru/android-auto-fullscreen.html" hreflang="ru" style="padding:7px 9px;text-transform:uppercase;font-size:12px">ru</a><a class="" href="/mercedes-ntg6-hu6-research/nl/android-auto-fullscreen.html" hreflang="nl" style="padding:7px 9px;text-transform:uppercase;font-size:12px">nl</a><a class="" href="/mercedes-ntg6-hu6-research/pl/android-auto-fullscreen.html" hreflang="pl" style="padding:7px 9px;text-transform:uppercase;font-size:12px">pl</a><a class="" href="/mercedes-ntg6-hu6-research/pt/android-auto-fullscreen.html" hreflang="pt" style="padding:7px 9px;text-transform:uppercase;font-size:12px">pt</a><a class="" href="/mercedes-ntg6-hu6-research/tr/android-auto-fullscreen.html" hreflang="tr" style="padding:7px 9px;text-transform:uppercase;font-size:12px">tr</a><a class="" href="/mercedes-ntg6-hu6-research/zh/android-auto-fullscreen.html" hreflang="zh" style="padding:7px 9px;text-transform:uppercase;font-size:12px">zh</a><a class="" href="/mercedes-ntg6-hu6-research/uk/android-auto-fullscreen.html" hreflang="uk" style="padding:7px 9px;text-transform:uppercase;font-size:12px">uk</a><a class="active" href="/mercedes-ntg6-hu6-research/cs/android-auto-fullscreen.html" hreflang="cs" style="padding:7px 9px;text-transform:uppercase;font-size:12px">cs</a><a class="" href="/mercedes-ntg6-hu6-research/sv/android-auto-fullscreen.html" hreflang="sv" style="padding:7px 9px;text-transform:uppercase;font-size:12px">sv</a></div>
+</div></nav>
+<main class="wrap">
+<p class="crumb"><a href="/mercedes-ntg6-hu6-research/cs/index.html">Domů</a> › Mercedes Android Auto na Celou Obrazovku</p>
+<section class="glass pad reveal">
+  <span class="eyebrow">Android Auto · MBUX NTG6 / HU6</span>
+  <h1>Mercedes Android Auto na Celou Obrazovku</h1>
+  <p class="lede">Využití plné šířky továrního displeje pro Android Auto na NTG6 / HU6 — hlášené hodnoty, nástroje a jak si to ověřit sami.</p>
+  <div class="btns"><a class="btn btn-primary" href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml">Nahlásit měření</a></div>
+</section>
+<section class="glass pad">
+  <h2>Hlášená konfigurace</h2>
+  <p class="sub">Tovární projekce je užší než displej. Hlášení komunity popisují tyto změny, aby Android Auto vyplnil šířku. Berte je jako hypotézu k potvrzení pro každý build.</p>
+  <table>
+<tr><th>Pole</th><th>Tovární</th><th>Celá obrazovka</th><th>Význam</th></tr>
+<tr><td><code>displayWidth</code></td><td>1280</td><td class="num">1920</td><td>Šířka projekce (px)</td></tr>
+<tr><td><code>density</code></td><td>360</td><td class="num">240</td><td>Logická hustota pixelů</td></tr>
+<tr><td><code>actualDensity</code></td><td>300</td><td class="num">200</td><td>Fyzická hustota škálování</td></tr>
+<tr><td><code>pixelAspectRatio</code></td><td>1.5</td><td class="num">1.0</td><td>1.0 = čtvercové pixely, bez roztažení</td></tr>
+</table>
+  <p class="sub" style="margin-top:12px">Nastavení se mají nacházet v <code>aap.ini</code> / <code>aap39.ini</code> a hlavní šabloně. Generujte a ověřujte hodnoty pro libovolnou velikost displeje open-source nástrojem. <a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/tools/fullscreen_config.py">fullscreen_config.py</a>.</p>
+</section>
+<section class="grid c3">
+  <div class="card"><span class="ico">1️⃣</span><h3>Test jen-konfig</h3><p>Nejprve vyzkoušejte vratnou změnu. Pokud se projekce rozšíří se správnou hustotou, tento build možná nepotřebuje binární patch — nejčistší otevřený výsledek.</p></div>
+  <div class="card"><span class="ico">2️⃣</span><h3>Binární kontrola</h3><p>Pokud samotná konfigurace nestačí, změnu specifickou pro build v komponentě vykreslování UI lze najít offline porovnáním. <a href="/mercedes-ntg6-hu6-research/how-it-works.html">Jak to funguje a nástroje →</a></p></div>
+  <div class="card"><span class="ico">3️⃣</span><h3>Nahlaste to</h3><p>Zveřejněte redigovaný, čistě faktický výsledek, aby z něj těžili ostatní se stejným buildem.</p></div>
+</section>
+<section class="note warn">Zde zatím není zveřejněna ověřená softwarová metoda celoobrazovkového Android Auto. Chybí potvrzený výsledek jen-konfig na známém buildu — přesně to poskytuje zpráva o měření.</section>
+<section class="glass pad"><h2>Časté dotazy</h2><div class="card" style="margin-bottom:12px"><h3>Lze na Mercedesu NTG6 dostat Android Auto na celou obrazovku?</h3><p>Na některých buildech ano, změnou konfigurace projekce Android Auto (šířka 1280 na 1920, hustota 360 na 240, actualDensity 300 na 200, poměr 1.5 na 1.0) a na některých buildech patchem komponenty vykreslování UI. Zde není zveřejněna ověřená metoda s otevřenou licencí; testujte pro každý build na vlastním autě.</p></div><div class="card" style="margin-bottom:12px"><h3>Které soubory obsahují nastavení projekce Android Auto?</h3><p>Hlášení ukazují na konfigurační soubory Android Auto aap.ini a aap39.ini a hlavní šablonu v jednotce. Přesná cesta a zda stačí samotná konfigurace závisí na softwarovém buildu.</p></div><div class="card" style="margin-bottom:12px"><h3>Musím auto rootnout kvůli celoobrazovkovému Android Auto?</h3><p>Změna konfigurace vyžaduje přístup pro zápis ke konfiguraci projekce v jednotce, kterou vlastníte. Zcela bezexploitová alternativa je provozovat open-source projekční software na externím zařízení místo úpravy tovární jednotky.</p></div></section>
+<section class="grid c2">
+  <a class="card" href="/mercedes-ntg6-hu6-research/cs/carplay-fullscreen.html"><h3>Apple CarPlay celá obrazovka →</h3></a>
+  <a class="card" href="/mercedes-ntg6-hu6-research/status.html"><h3>Živý stav →</h3></a>
+</section>
+</main>
+<footer><div class="wrap"><div class="glass">
+<div class="foot-grid">
+<div><div class="brand" style="margin-bottom:8px"><span class="dot"></span>NTG6 · HU6 Fullscreen</div>
+<p class="sub" style="max-width:40ch;margin:0">Nezávislý open-source výzkum nativního celoobrazovkového Apple CarPlay a Android Auto na Mercedes-Benz MBUX NTG6 / HU6. Není spojen s Mercedes-Benz.</p></div>
+<div>
+<p style="margin:0 0 6px"><a href="/mercedes-ntg6-hu6-research/cs/android-auto-fullscreen.html">Android Auto celá obrazovka</a></p>
+<p style="margin:0 0 6px"><a href="/mercedes-ntg6-hu6-research/cs/carplay-fullscreen.html">Apple CarPlay celá obrazovka</a></p>
+<p style="margin:0 0 6px"><a href="/mercedes-ntg6-hu6-research/how-it-works.html">Jak to funguje a nástroje</a></p>
+<p style="margin:0"><a href="/mercedes-ntg6-hu6-research/status.html">Živý stav</a></p>
+</div>
+<div>
+<p style="margin:0 0 6px"><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research">GitHub</a></p>
+<p style="margin:0 0 6px"><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml">Nahlásit měření</a></p>
+<p style="margin:0"><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/SECURITY.md">Responsible disclosure</a></p>
+</div>
+</div>
+<hr class="sep"><p class="updated">Pouze dokumentace na referenční úrovni — žádný kód exploitů, payloady ani firmware třetích stran. Pracujte jen na hardwaru, který vlastníte. Naposledy aktualizováno 2026-12-25.</p>
+</div></div></footer>
+</body></html>
