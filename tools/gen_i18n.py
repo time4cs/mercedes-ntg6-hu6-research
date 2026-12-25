@@ -506,26 +506,26 @@ S["ru"] = {
  "link_cp":"Apple CarPlay на весь экран","link_aa":"Android Auto на весь экран","link_status":"Статус в реальном времени","link_how":"Как это работает и инструменты",
 }
 
-# Accessibility labels: (skip link, menu, close menu, main navigation, breadcrumb)
+# Accessibility labels: (skip link, menu, main navigation, breadcrumb)
 A11Y = {
- "en":("Skip to main content","Menu","Close menu","Main navigation","Breadcrumb"),
- "de":("Zum Hauptinhalt springen","Menü","Menü schließen","Hauptnavigation","Brotkrümelnavigation"),
- "fr":("Aller au contenu principal","Menu","Fermer le menu","Navigation principale","Fil d’Ariane"),
- "it":("Vai al contenuto principale","Menu","Chiudi il menu","Navigazione principale","Percorso di navigazione"),
- "es":("Saltar al contenido principal","Menú","Cerrar el menú","Navegación principal","Ruta de navegación"),
- "ro":("Sari la conținutul principal","Meniu","Închide meniul","Navigare principală","Cale de navigare"),
- "ru":("Перейти к основному содержанию","Меню","Закрыть меню","Основная навигация","Навигационная цепочка"),
- "nl":("Naar hoofdinhoud springen","Menu","Menu sluiten","Hoofdnavigatie","Kruimelpad"),
- "pl":("Przejdź do głównej treści","Menu","Zamknij menu","Główna nawigacja","Ścieżka nawigacji"),
- "pt":("Saltar para o conteúdo principal","Menu","Fechar o menu","Navegação principal","Caminho de navegação"),
- "tr":("Ana içeriğe geç","Menü","Menüyü kapat","Ana gezinme","Sayfa yolu"),
- "zh":("跳到主要内容","菜单","关闭菜单","主导航","面包屑导航"),
- "uk":("Перейти до основного вмісту","Меню","Закрити меню","Основна навігація","Навігаційний ланцюжок"),
- "cs":("Přejít na hlavní obsah","Menu","Zavřít menu","Hlavní navigace","Drobečková navigace"),
- "sv":("Hoppa till huvudinnehållet","Meny","Stäng menyn","Huvudnavigering","Brödsmulor"),
+ "en":("Skip to main content","Menu","Main navigation","Breadcrumb"),
+ "de":("Zum Hauptinhalt springen","Menü","Hauptnavigation","Brotkrümelnavigation"),
+ "fr":("Aller au contenu principal","Menu","Navigation principale","Fil d’Ariane"),
+ "it":("Vai al contenuto principale","Menu","Navigazione principale","Percorso di navigazione"),
+ "es":("Saltar al contenido principal","Menú","Navegación principal","Ruta de navegación"),
+ "ro":("Sari la conținutul principal","Meniu","Navigare principală","Cale de navigare"),
+ "ru":("Перейти к основному содержанию","Меню","Основная навигация","Навигационная цепочка"),
+ "nl":("Naar hoofdinhoud springen","Menu","Hoofdnavigatie","Kruimelpad"),
+ "pl":("Przejdź do głównej treści","Menu","Główna nawigacja","Ścieżka nawigacji"),
+ "pt":("Saltar para o conteúdo principal","Menu","Navegação principal","Caminho de navegação"),
+ "tr":("Ana içeriğe geç","Menü","Ana gezinme","Sayfa yolu"),
+ "zh":("跳到主要内容","菜单","主导航","面包屑导航"),
+ "uk":("Перейти до основного вмісту","Меню","Основна навігація","Навігаційний ланцюжок"),
+ "cs":("Přejít na hlavní obsah","Menu","Hlavní navigace","Drobečková navigace"),
+ "sv":("Hoppa till huvudinnehållet","Meny","Huvudnavigering","Brödsmulor"),
 }
 def a11y(lang, key):
-    return html.escape(A11Y[lang][("skip","menu","close","nav","crumb").index(key)])
+    return html.escape(A11Y[lang][("skip","menu","nav","crumb").index(key)])
 
 def t(lang, key):
     return S.get(lang, S["en"]).get(key, S["en"][key])
@@ -621,18 +621,14 @@ LOGO_SVG = ('<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hi
 
 NAV_ITEMS = [("index","nav_home"),("aa","nav_aa"),("cp","nav_cp"),("how","nav_how"),("status","nav_status")]
 
-def lang_links(kind, slug, active_lang, sheet=False):
+def lang_links(kind, slug, active_lang):
     inner = ""
     for lg in LANGS:
         # English-only pages: the current language points at the page itself, the others at their homepage
         target_kind = kind if (kind in TRANSLATED or lg==active_lang) else "index"
         cur = ' class="active" aria-current="page"' if lg==active_lang else ""
-        role = "" if sheet else ' role="menuitem" tabindex="-1"'
-        inner += f'<a{cur}{role} href="{href(lg,target_kind,slug)}" hreflang="{lg}" lang="{lg}">{LANG_NAME[lg]}</a>'
-    label = html.escape(t(active_lang,"lang_label"))
-    if sheet:
-        return f'<div class="lang-row" role="group" aria-label="{label}">{inner}</div>'
-    return f'<div class="lang-menu" id="langMenu" role="menu" aria-label="{label}">{inner}</div>'
+        inner += f'<a{cur} role="menuitem" tabindex="-1" href="{href(lg,target_kind,slug)}" hreflang="{lg}" lang="{lg}">{LANG_NAME[lg]}</a>'
+    return f'<div class="lang-menu" id="langMenu" role="menu" aria-label="{html.escape(t(active_lang,"lang_label"))}">{inner}</div>'
 
 def nav_links(lang, active):
     out = ""
@@ -651,19 +647,15 @@ def header(lang, active, kind, slug=None):
     {lang_links(kind,slug,lang)}
   </div>
   <a class="signin desktop" href="{FORM}">{t(lang,'contribute')}</a>
-  <button type="button" class="burger" aria-label="{a11y(lang,'menu')}" aria-haspopup="dialog" aria-expanded="false" aria-controls="navSheet"><span></span><span></span></button>
+  <div class="menu">
+    <button type="button" class="burger" id="menuBtn" aria-label="{a11y(lang,'menu')}" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
+    <nav class="nav-menu" id="navMenu" aria-label="{a11y(lang,'nav')}">{nav_links(lang,active)}<a class="contribute" href="{FORM}">{t(lang,'contribute')}</a></nav>
+  </div>
 </header>"""
 
-def page_end(lang, active, kind, slug=None, extra=""):
-    """Mobile menu sheet, scripts and closing tags, shared by every page."""
-    return f"""<div class="overlay"></div>
-<div class="sheet" id="navSheet" role="dialog" aria-modal="true" aria-label="{a11y(lang,'menu')}" tabindex="-1">
-  <button type="button" class="sheet-close" aria-label="{a11y(lang,'close')}"><span aria-hidden="true">×</span></button>
-  <nav aria-label="{a11y(lang,'nav')}">{nav_links(lang,active)}</nav>
-  <a class="sheet-signin" href="{FORM}">{t(lang,'contribute')}</a>
-  {lang_links(kind,slug,lang,sheet=True)}
-</div>
-<script src="{ROOT}main.js"></script>{extra}
+def page_end(extra=""):
+    """Scripts and closing tags, shared by every page."""
+    return f"""<script src="{ROOT}main.js"></script>{extra}
 </body></html>"""
 
 # ---- interior page building blocks ----
@@ -800,7 +792,7 @@ def page_index(lang):
 </main>
 </div>
 
-{page_end(lang,'index','index')}"""
+{page_end()}"""
     return [head(lang,title,desc,kw,canonical,"index",jsonld=jl,cinematic=True), b]
 
 def _keyword_page(lang, kind):
@@ -856,7 +848,7 @@ def _keyword_page(lang, kind):
 {cross}
 </main>
 {footer(lang)}
-{page_end(lang,kind,kind)}"""
+{page_end()}"""
     return [head(lang,title,desc,kw,canonical,kind,jsonld=jl), b]
 
 def page_aa(lang): return _keyword_page(lang,"aa")
@@ -894,7 +886,7 @@ def page_model(lang,m):
 <section class="glass pad"><h2>{t(lang,'faq_heading')}</h2>{faq_html(qas)}</section>
 </main>
 {footer(lang)}
-{page_end(lang,None,'model',slug)}"""
+{page_end()}"""
     return [head(lang,title,desc,kw,canonical,"model",slug=slug,jsonld=jl), b]
 
 # ---- English-only informational pages (how-it-works, status) ----
@@ -934,7 +926,7 @@ def page_how():
 <section class="note warn"><strong>What this does not include.</strong> No exploit code, injection strings, ports, access methods, vendor or tool names, or third-party firmware. Potential new vulnerabilities go through <a href="{REPO}/blob/main/SECURITY.md">responsible disclosure</a>.</section>
 </main>
 {footer('en')}
-{page_end('en','how','how')}"""
+{page_end()}"""
     return [head("en",title,desc,kw,canonical,"how",jsonld=jl), b]
 
 STATUS_DATA = {
@@ -999,7 +991,7 @@ def page_status():
 <p class="sub">A single facts-only measurement from a real NTG6 car — does a reversible config change widen the projection on your build? That answer turns an open question into an open solution.</p>
 <div class="btns"><a class="cta" href="{FORM}">Submit a measurement</a><a class="cta ghost" href="{href('en','how')}">How to test</a></div></section>
 </main>
-"""+footer('en')+"\n"+page_end('en','status','status',extra=STATUS_JS.replace("STATUSURL", ROOT+"status.json"))
+"""+footer('en')+"\n"+page_end(extra=STATUS_JS.replace("STATUSURL", ROOT+"status.json"))
     return [head("en",title,desc,kw,canonical,"status",jsonld=jl), b]
 
 # ===========================================================================

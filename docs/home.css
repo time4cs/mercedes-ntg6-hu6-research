@@ -1,5 +1,5 @@
 /* Shared cinematic theme, loaded by every page: tokens, animated backdrop, floating
-   pill header, language menu, mobile sheet, buttons, focus styles. Also the homepage hero.
+   pill header, language menu, mobile menu, buttons, focus styles. Also the homepage hero.
    Interior pages add style.css on top for their content components. */
 :root{
   --bg:#000; --text:#fff; --muted:#d3d6e0;
@@ -15,11 +15,9 @@ html,body{margin:0}
 
 /* ---- Keyboard focus: light ring on dark surfaces, blue ring on white ones ---- */
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-.navpill a:focus-visible,.lang-menu a:focus-visible,.sheet a:focus-visible,.sheet-close:focus-visible{
-  outline-color:var(--focus-on-light);outline-offset:-3px}
-.lang-menu a.active:focus-visible,.sheet a.active:focus-visible,.sheet a.sheet-signin:focus-visible{outline-color:var(--focus)}
-.sheet nav a.active:focus-visible{outline-color:var(--focus-on-light)}
-main:focus,.sheet:focus{outline:none}
+.navpill a:focus-visible,.lang-menu a:focus-visible,.nav-menu a:focus-visible{outline-color:var(--focus-on-light);outline-offset:-3px}
+.lang-menu a.active:focus-visible,.nav-menu a.active:focus-visible{outline-color:var(--focus)}
+main:focus{outline:none}
 .skip{position:fixed;left:16px;top:12px;z-index:60;background:#fff;color:#111;font:600 15px/1 var(--font-sans);
   padding:14px 20px;border-radius:999px;text-decoration:none;transform:translateY(-200%)}
 .skip:focus{transform:none}
@@ -87,10 +85,10 @@ body.home{
   position:relative;box-shadow:var(--nav-shadow)}
 .burger span{position:absolute;left:15px;width:18px;height:1.5px;background:#fff;transition:.3s;border-radius:2px}
 .burger span:nth-child(1){top:21px}.burger span:nth-child(2){top:27px}
-body.menu-open .burger{background:#fff}
-body.menu-open .burger span{background:#111}
-body.menu-open .burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
-body.menu-open .burger span:nth-child(2){transform:translateY(-0px) rotate(-45deg);top:27px}
+.burger[aria-expanded="true"]{background:#fff}
+.burger[aria-expanded="true"] span{background:#111}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){transform:translateY(-0px) rotate(-45deg);top:27px}
 
 /* ---- Hero ---- */
 .hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;max-width:900px;width:100%}
@@ -138,31 +136,22 @@ body.menu-open .burger span:nth-child(2){transform:translateY(-0px) rotate(-45de
 .stat .val{font-family:var(--font-sans);color:#fff;font-weight:600;font-size:clamp(18px,2.2vw,26px);letter-spacing:-.025em;font-variant-numeric:tabular-nums;display:block}
 .stat .lbl{color:var(--muted);font-size:clamp(11px,1.2vw,12.5px);margin-top:2px}
 
-/* ---- Mobile overlay menu ---- */
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:40;display:none;animation:overlayIn .28s ease}
-body.menu-open .overlay{display:block}
-@keyframes overlayIn{from{opacity:0}to{opacity:1}}
-.sheet{position:fixed;left:50%;top:84px;transform:translateX(-50%);width:min(420px,92vw);background:#fff;border-radius:28px;
-  padding:22px 18px 20px;max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 20px 60px rgba(0,0,0,.45);z-index:41;display:none;animation:menuIn .38s cubic-bezier(.22,1,.36,1)}
-body.menu-open .sheet{display:block}
-@keyframes menuIn{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translateX(-50%)}}
-.sheet a{display:block;text-align:center;padding:14px;color:#2e2e2e;text-decoration:none;font-weight:500;font-size:16px;border-radius:14px;position:relative;opacity:0;animation:linkIn .4s ease forwards}
-.sheet nav a:nth-child(2){animation-delay:.05s}.sheet nav a:nth-child(3){animation-delay:.1s}.sheet nav a:nth-child(4){animation-delay:.15s}.sheet nav a:nth-child(5),.sheet a.sheet-signin{animation-delay:.2s}
-@keyframes linkIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.sheet a.active{color:#000;font-weight:600;background:#f1f1f1}
-.sheet-close{position:sticky;top:0;float:right;z-index:1;width:44px;height:44px;margin:-8px -4px 0 0;border:0;border-radius:50%;
-  background:#f1f1f1;color:#111;font:400 26px/1 var(--font-sans);cursor:pointer}
-.sheet nav{clear:both;padding-top:6px}
-.sheet a.sheet-signin{margin-top:8px;background:#111;color:#fff;border-radius:999px}
-.sheet .lang-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px;padding-top:14px;border-top:1px solid #eee}
-.sheet .lang-row a{display:inline-block;padding:9px 13px;font-size:13px;border-radius:999px;background:#f1f1f1;animation:none;opacity:1}
-.sheet .lang-row a.active{background:#111;color:#fff}
+/* ---- Mobile dropdown under the menu button ---- */
+.menu{position:relative;display:none}
+.nav-menu{position:absolute;top:calc(100% + 8px);right:0;display:none;width:max-content;min-width:210px;max-width:calc(100vw - 28px);
+  max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain;background:#fff;border-radius:16px;
+  padding:6px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.nav-menu.open{display:block}
+.nav-menu a{display:block;padding:12px 14px;border-radius:10px;color:#2e2e2e;text-decoration:none;font-size:15px;font-weight:500}
+.nav-menu a:hover{background:#f0f0f0}
+.nav-menu a.active{background:#111;color:#fff}
+.nav-menu a.contribute{margin-top:6px;border:1px solid #767676;text-align:center}
 
 @media(max-width:900px){
   .navpill,.signin.desktop{display:none}
   .hdr{max-width:none;justify-content:space-between}
-  .burger{display:block}
-  .hdr .lang{margin-left:auto}
+  .menu,.burger{display:block}
+  .hdr .lang{margin-left:auto;position:static}
 }
 @media(max-width:720px){
   .headline span{white-space:normal;letter-spacing:-.08em;line-height:1.05;font-size:clamp(30px,10vw,52px)}

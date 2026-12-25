@@ -103,43 +103,29 @@
     }
   }
 
-  /* ---------- Mobile menu (modal sheet) ---------- */
-  var burger = document.querySelector(".burger");
-  var overlay = document.querySelector(".overlay");
-  var sheet = document.getElementById("navSheet");
-  if (burger && overlay && sheet) {
-    var isMenuOpen = function () { return document.body.classList.contains("menu-open"); };
-    var setMenu = function (open) {
-      document.body.classList.toggle("menu-open", open);
-      burger.setAttribute("aria-expanded", String(open));
-      Array.prototype.forEach.call(document.body.children, function (el) {
-        if (el !== sheet && el !== overlay && el.tagName !== "SCRIPT") el.inert = open;
-      });
+  /* ---------- Mobile menu (dropdown under the burger) ---------- */
+  var menuBtn = document.getElementById("menuBtn");
+  var navMenu = document.getElementById("navMenu");
+  if (menuBtn && navMenu) {
+    var isNavOpen = function () { return navMenu.classList.contains("open"); };
+    var setNav = function (open) {
+      navMenu.classList.toggle("open", open);
+      menuBtn.setAttribute("aria-expanded", String(open));
     };
-    var closeMenu = function () {
-      if (!isMenuOpen()) return;
-      setMenu(false);
-      burger.focus();
-    };
-    burger.addEventListener("click", function () {
-      setMenu(true);
-      (sheet.querySelector("nav a.active") || sheet.querySelector("nav a")).focus();
+    menuBtn.addEventListener("click", function () {
+      setNav(!isNavOpen());
+      if (isNavOpen()) (navMenu.querySelector(".active") || navMenu.querySelector("a")).focus();
     });
-    overlay.addEventListener("click", closeMenu);
-    sheet.querySelector(".sheet-close").addEventListener("click", closeMenu);
-    sheet.addEventListener("click", function (e) { if (e.target.closest("a")) closeMenu(); });
+    navMenu.addEventListener("click", function (e) { if (e.target.closest("a")) setNav(false); });
     document.addEventListener("keydown", function (e) {
-      if (!isMenuOpen()) return;
-      if (e.key === "Escape") { closeMenu(); return; }
-      if (e.key !== "Tab") return;
-      var items = sheet.querySelectorAll("a, button");
-      var first = items[0], last = items[items.length - 1], cur = document.activeElement;
-      if (e.shiftKey && (cur === first || cur === sheet)) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && cur === last) { e.preventDefault(); first.focus(); }
+      if (e.key === "Escape" && isNavOpen()) { setNav(false); menuBtn.focus(); }
     });
-    /* the burger is hidden on wide screens, so the sheet must not stay open there */
-    window.addEventListener("resize", function () {
-      if (isMenuOpen() && getComputedStyle(burger).display === "none") setMenu(false);
+    document.addEventListener("click", function (e) {
+      if (isNavOpen() && !navMenu.contains(e.target) && !menuBtn.contains(e.target)) setNav(false);
+    });
+    /* close when keyboard focus moves on past the menu */
+    navMenu.parentNode.addEventListener("focusout", function (e) {
+      if (e.relatedTarget && !navMenu.parentNode.contains(e.relatedTarget)) setNav(false);
     });
   }
 
