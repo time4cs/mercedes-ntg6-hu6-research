@@ -3,11 +3,14 @@
 The `/docs` GitHub Pages site is generated from these scripts.
 
 - `gen_i18n.py` — builds every page for all languages (homepage, Android Auto
-  / CarPlay keyword pages, per-model pages, how-it-works, status), plus
+  / CarPlay keyword pages, plain-language page, per-model pages, how-it-works,
+  security research, status), plus
   `sitemap.xml`, `robots.txt` and `llms.txt`. Edit the templates and the
   translation dictionary `S` here, then run it.
 - `extra_langs.py` — additional language packs merged in at run time
   (NL, PL, PT, TR, ZH, UK, CS, SV). Keys missing from a pack fall back to English.
+- `plain_pack.py` — plain-language page, task list, measured data point and credits
+  in all languages.
 
 Regenerate:
 

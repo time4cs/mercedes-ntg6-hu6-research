@@ -21,7 +21,7 @@ body.inner{background:var(--bg);color:var(--text);font-family:var(--font-sans);f
 .topbar .hdr>*{pointer-events:auto}
 
 a{color:var(--link)}
-p a,.note a,.crumb a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+p a,li a:not(.chip),.note a,.crumb a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 p a:hover,.note a:hover,.crumb a:hover{color:#fff}
 p{margin:0 0 14px}
 section{margin:20px 0}
@@ -70,9 +70,11 @@ h3{font-weight:600;font-size:17px;line-height:1.35;letter-spacing:-.015em;margin
 .card{display:block;padding:20px 22px;border-radius:20px;background:var(--tile);border:1px solid rgba(255,255,255,.12);overflow-wrap:break-word}
 .card p{color:var(--body);margin:0;font-size:15px}
 .card .more{margin-top:8px}
+.glass a.card:hover{background:rgba(255,255,255,.13)}
+a.card .more{color:var(--link)}
 .glass>.card+.card{margin-top:12px}
 a.card{color:#fff;text-decoration:none;transition:transform .25s,background .25s}
-a.card h3{margin:0}
+a.card h3:last-child{margin:0}
 .wrap>.grid>a.card:hover{background:rgba(44,47,60,.8);transform:translateY(-2px)}
 .ico{display:grid;place-items:center;width:42px;height:42px;margin-bottom:14px;border-radius:50%;background:#fff;color:#111;font-size:16px}
 .num-ico{font-family:var(--font-display);font-size:21px;line-height:1}
@@ -81,6 +83,19 @@ a.card h3{margin:0}
 .chip{padding:9px 15px;border-radius:999px;font-size:14px;font-weight:500;color:#fff;text-decoration:none;
   background:var(--pill-dark);border:1px solid rgba(255,255,255,.18);transition:.2s}
 .chip:hover{background:#fff;color:#000}
+
+/* ---- Screen sketch: a 1920x720 panel with a 1280x708 or full-width window ---- */
+.screen{margin:0;text-align:center}
+.panel{aspect-ratio:1920/720;display:grid;place-items:center;border-radius:10px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.45)}
+.win{width:66.67%;height:98.3%;background:linear-gradient(120deg,#2f6bff,#8a4dff 60%,#10a4b5)}
+.win.full{width:100%;height:100%}
+.screen figcaption{margin-top:10px;font-size:14.5px;color:var(--body)}
+.measured{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center}
+.measured p:last-child{margin:0}
+@media(max-width:720px){.measured{grid-template-columns:1fr}}
+ul.chips{list-style:none;padding:0;margin:0}
+ul.chips .chip{display:block}
+@media(min-width:721px){ul.cols{columns:2;column-gap:36px} ul.cols li{break-inside:avoid}}
 
 /* ---- Tables ---- */
 .table-wrap{overflow-x:auto;border-radius:14px}

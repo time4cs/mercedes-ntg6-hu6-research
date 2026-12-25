@@ -44,6 +44,7 @@
     }
   ],
   "have": [
+    "First measured baseline: factory CarPlay window 1280×708 on a 1920×720 panel (build 081, 12.3″), one report",
     "Reported Android Auto values (width 1280→1920, density 360→240, actualDensity 300→200, aspect 1.5→1.0)",
     "Two-phase model: access (Layer A) vs the fullscreen change (Layer B)",
     "Offline tools: fullscreen_config.py, viewport.py, remoteui_diff.py",

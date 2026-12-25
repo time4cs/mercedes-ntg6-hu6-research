@@ -11,6 +11,8 @@
 - Android Auto config files: aap.ini, aap39.ini. Apple CarPlay config file: carplay25.ini.
 - Two layers: (A) write access to the head unit (rests on already-published vulnerabilities, may be patched
   on newer builds); (B) the fullscreen change itself (config values and, on some builds, a small binary patch).
+- First measured baseline (one contributor report, unmodified car, build 081, 12.3-inch): factory CarPlay
+  window 1280x708 on a 1920x720 panel.
 - Status: no verified, openly licensed coding-only method is published yet. Waiting on a confirmed config-only
   result and a redacted binary diff from a real car.
 - Exploit-free alternative: run open-source projection software on an external device.
@@ -23,10 +25,13 @@ English (https://time4cs.github.io/mercedes-ntg6-hu6-research/), Deutsch (https:
 - Home: https://time4cs.github.io/mercedes-ntg6-hu6-research/
 - Android Auto full screen: https://time4cs.github.io/mercedes-ntg6-hu6-research/android-auto-fullscreen.html
 - Apple CarPlay full screen: https://time4cs.github.io/mercedes-ntg6-hu6-research/carplay-fullscreen.html
+- In plain terms, with open tasks: https://time4cs.github.io/mercedes-ntg6-hu6-research/in-plain-terms.html
+- Published security research: https://time4cs.github.io/mercedes-ntg6-hu6-research/security-research.html
 - How it works and tools: https://time4cs.github.io/mercedes-ntg6-hu6-research/how-it-works.html
 - Live status: https://time4cs.github.io/mercedes-ntg6-hu6-research/status.html
 - Repository: https://github.com/time4cs/mercedes-ntg6-hu6-research
 
 ## Models (MBUX NTG6 / HU6)
 A-Class W177, B-Class W247, CLA C118, CLA Shooting Brake X118, GLA H247, GLB X247, GLC X253, GLE V167,
-GLS X167, E-Class W213, CLS C257, AMG GT X290, EQA H243, EQB X243, EQC N293, V-Class/EQV W447, Sprinter W907.
+GLS X167, E-Class W213, E-Class Coupé/Cabriolet C238/A238, CLS C257, AMG GT X290, EQA H243, EQB X243, EQC N293, V-Class/EQV W447, Sprinter W907,
+T-Class/Citan/EQT W420.

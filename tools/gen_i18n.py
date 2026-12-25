@@ -12,7 +12,7 @@ FORM = REPO + "/issues/new?template=measurement-report.yml"
 
 LANGS = ["en","de","fr","it","es","ro","ru"]
 LANG_NAME = {"en":"English","de":"Deutsch","fr":"Français","it":"Italiano","es":"Español","ro":"Română","ru":"Русский"}
-TRANSLATED = {"index","aa","cp","model"}   # page kinds that exist per-language
+TRANSLATED = {"index","aa","cp","model","plain"}   # page kinds that exist per-language
 
 # ---------------------------------------------------------------------------
 # Translations.  English strings are the source; others are human translations.
@@ -543,6 +543,7 @@ MODELS = [
  ("glc-x253","GLC","SUV and Coupe","X253 / C253","2019–2022","GLC X253"),
  ("gle-v167","GLE","SUV and Coupe","V167 / C167","2019–2025","GLE V167"),
  ("gls-x167","GLS","full-size SUV","X167","2019–2025","GLS X167"),
+ ("e-class-coupe-c238","E-Class Coupé / Cabriolet","coupe and convertible","C238 / A238","2020–2023","E-Class Coupé C238"),
  ("cls-c257","CLS","four-door coupe","C257","2018–2023","CLS C257"),
  ("amg-gt-x290","AMG GT 4-Door","four-door coupe","X290","2018–2025","AMG GT X290"),
  ("eqa-h243","EQA","electric SUV","H243","2021–2025","EQA H243"),
@@ -550,6 +551,7 @@ MODELS = [
  ("eqc-n293","EQC","electric SUV","N293","2019–2023","EQC N293"),
  ("v-class-w447","V-Class / EQV","MPV and van","W447","2019–2025","V-Class W447"),
  ("sprinter-w907","Sprinter","van","W907 / W910","2018–2025","Sprinter W907"),
+ ("t-class-w420","T-Class / Citan / EQT","van","W420","2021–2025","T-Class W420"),
 ]
 MLABEL = {m[0]:m[5] for m in MODELS}
 
@@ -561,6 +563,8 @@ def href(lang, kind, slug=None):
     if kind=="index":  return root_for(lang)+"index.html"
     if kind=="aa":     return root_for(lang)+"android-auto-fullscreen.html"
     if kind=="cp":     return root_for(lang)+"carplay-fullscreen.html"
+    if kind=="plain":  return root_for(lang)+"in-plain-terms.html"
+    if kind=="sec":    return ROOT+"security-research.html"
     if kind=="how":    return ROOT+"how-it-works.html"
     if kind=="status": return ROOT+"status.html"
     if kind=="model":  return root_for(lang)+"models/"+slug+".html"
@@ -619,7 +623,7 @@ LOGO_SVG = ('<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hi
             '<rect x="6" y="12" width="36" height="24" rx="5" fill="none" stroke="url(#g)" stroke-width="3"/>'
             '<rect x="12" y="17" width="24" height="14" rx="2" fill="url(#g)" opacity="0.9"/></svg>')
 
-NAV_ITEMS = [("index","nav_home"),("aa","nav_aa"),("cp","nav_cp"),("how","nav_how"),("status","nav_status")]
+NAV_ITEMS = [("index","nav_home"),("plain","nav_plain"),("aa","nav_aa"),("cp","nav_cp"),("how","nav_how"),("status","nav_status")]
 
 def lang_links(kind, slug, active_lang):
     inner = ""
@@ -678,6 +682,34 @@ def inner_top(lang, active, kind, slug, crumb, icons, eyebrow, h1, lede, below="
   {below}
 </section>"""
 
+def screen(label, full=False):
+    """To-scale sketch of a 1920x720 panel with a 1280x708 or full-width projection."""
+    return (f'<figure class="screen"><div class="panel" aria-hidden="true"><div class="win{" full" if full else ""}"></div></div>'
+            f'<figcaption>{label}</figcaption></figure>')
+
+def measured(lang):
+    """The first measured data point (research/firmware-compatibility.md)."""
+    return f"""<section class="glass pad measured">
+  <div><h2>{t(lang,'mp_h')}</h2>
+  <p class="sub">{t(lang,'mp_d')}</p>
+  <p><a href="{REPO}/blob/main/research/firmware-compatibility.md">{t(lang,'mp_src')}</a></p></div>
+  {screen('CarPlay 1280×708 · 1920×720')}
+</section>"""
+
+# (issue number, translation key), tasks without programming first
+TASKS = [(4,"task4"),(5,"task5"),(2,"task2"),(6,"task6"),(1,"task1"),(3,"task3")]
+def tasks(lang):
+    cards = ""
+    for n,key in TASKS:
+        title,need = t(lang,key).split("|")
+        cards += f'<a class="card" href="{REPO}/issues/{n}"><h3>{title}</h3><p>{need}</p><p class="more">GitHub #{n} ↗</p></a>'
+    return f"""<section class="glass pad" id="tasks">
+  <h2>{t(lang,'tasks_h')}</h2>
+  <p class="sub">{t(lang,'tasks_d')}</p>
+  <div class="grid c2">{cards}</div>
+  <div class="btns"><a class="cta ghost" href="{REPO}/issues">{t(lang,'tasks_all')}</a></div>
+</section>"""
+
 def table_wrap(label, inner):
     return f'<div class="table-wrap" role="region" tabindex="0" aria-label="{html.escape(label)}">{inner}</div>'
 
@@ -687,6 +719,7 @@ def footer(lang):
 <div><div class="brand">NTG6 · HU6 Fullscreen</div>
 <p class="sub">{t(lang,'footer_tag')}</p></div>
 <div>
+<p><a href="{href(lang,'plain')}">{t(lang,'nav_plain')}</a></p>
 <p><a href="{href(lang,'aa')}">{t(lang,'link_aa')}</a></p>
 <p><a href="{href(lang,'cp')}">{t(lang,'link_cp')}</a></p>
 <p><a href="{href(lang,'how')}">{t(lang,'link_how')}</a></p>
@@ -699,6 +732,7 @@ def footer(lang):
 </div>
 </div>
 <hr class="sep"><p class="updated">{t(lang,'footer_disc')} {t(lang,'updated')} {TODAY}.</p>
+<p class="updated">{t(lang,'thanks')} u/cnnn_ · u/radeonorama</p>
 </div></div></footer>"""
 
 def faq_jsonld(qas):
@@ -748,6 +782,13 @@ if _os.path.exists(_extra):
         if _l not in LANGS:
             LANGS.append(_l)
 
+# Plain-language page, tasks, measured data point and credits (all languages)
+_ns = {}
+_plain = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "plain_pack.py")
+exec(compile(open(_plain, encoding="utf-8").read(), _plain, "exec"), _ns)
+for _l in LANGS:
+    S[_l].update(_ns["S_PLAIN"][_l])
+
 print("translations loaded for:", ", ".join(LANGS))
 
 # ===========================================================================
@@ -763,7 +804,7 @@ def page_index(lang):
       {"@context":"https://schema.org","@type":"WebSite","name":"Mercedes NTG6 / HU6 Fullscreen Research","url":canonical,"description":desc,"inLanguage":lang},
       faq_jsonld(qas),
     ]
-    stats = [("#",17,"",0,"stat1_lbl"),(">",1920,"",0,"stat2_lbl"),("*",2,"",0,"stat3_lbl"),("%",100,"%",0,"stat4_lbl")]
+    stats = [("#",len(MODELS),"",0,"stat1_lbl"),(">",1920,"",0,"stat2_lbl"),("*",2,"",0,"stat3_lbl"),("%",100,"%",0,"stat4_lbl")]
     stats_html = ""
     for i,(sym,c,suf,dec,lbl) in enumerate(stats):
         stats_html += (f'<div class="stat anim" style="--d:{0.5+i*0.08:.2f}s"><span class="sym" aria-hidden="true">{sym}</span>'
@@ -784,6 +825,7 @@ def page_index(lang):
   <div class="cta-row">
     <a class="cta" style="--d:0.4s" href="{href(lang,'how')}">{t(lang,'cta_how')}</a>
     <a class="cta ghost" style="--d:0.48s" href="{href(lang,'status')}">{t(lang,'cta_status')}</a>
+    <a class="cta ghost" style="--d:0.52s" href="{href(lang,'plain')}#tasks">{t(lang,'cta_tasks')}</a>
     <a class="cta ghost" style="--d:0.56s" href="{REPO}">{t(lang,'cta_github')}</a>
   </div>
 </section>
@@ -833,6 +875,7 @@ def _keyword_page(lang, kind):
   </table></div>
   <p class="sub after">{t(lang,'cp_intro')}</p>
 </section>
+{measured(lang)}
 <section class="note warn">{t(lang,'cp_warn')}</section>"""
         cross = f"""<section class="grid c2">
   <a class="card" href="{href(lang,'aa')}"><h3>{t(lang,'link_aa')} →</h3></a>
@@ -889,6 +932,42 @@ def page_model(lang,m):
 {page_end()}"""
     return [head(lang,title,desc,kw,canonical,"model",slug=slug,jsonld=jl), b]
 
+def page_plain(lang):
+    canonical=absurl(lang,"plain"); title=t(lang,"pl_title"); desc=t(lang,"pl_desc"); h1=t(lang,"pl_h1")
+    kw=f"{h1}, Apple CarPlay, Android Auto, Mercedes-Benz, MBUX, NTG6, HU6"
+    jl=[{"@context":"https://schema.org","@type":"Article","headline":title,"url":canonical,"description":desc,"inLanguage":lang,"datePublished":TODAY},
+        {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+          {"@type":"ListItem","position":1,"name":t(lang,"nav_home"),"item":absurl(lang,"index")},
+          {"@type":"ListItem","position":2,"name":t(lang,"nav_plain"),"item":canonical}]}]
+    top=inner_top(lang,"plain","plain",None,t(lang,"nav_plain"),[APPLE,ANDROID],t(lang,"trust_pill"),h1,
+        f'<p class="lede anim" style="--d:0.28s">{t(lang,"pl_lede")}</p>',
+        f'<div class="cta-row"><a class="cta" style="--d:0.4s" href="{FORM}">{t(lang,"report_cta")}</a>'
+        f'<a class="cta ghost" style="--d:0.48s" href="#tasks">{t(lang,"cta_tasks")}</a></div>')
+    b=f"""{top}
+<section class="glass pad">
+  <h2>{t(lang,'what_h')}</h2>
+  <p class="sub">{t(lang,'what_d')}</p>
+  <div class="grid c2">{screen(t(lang,'before'))}{screen(t(lang,'after'),True)}</div>
+</section>
+<section class="glass pad">
+  <h2>{t(lang,'why_h')}</h2>
+  <div class="grid c2">
+    <div class="card">{step(1)}<h3>{t(lang,'in_t')}</h3><p>{t(lang,'in_d')}</p></div>
+    <div class="card">{step(2)}<h3>{t(lang,'ch_t')}</h3><p>{t(lang,'ch_d')}</p></div>
+  </div>
+</section>
+<section class="glass pad">
+  <h2>{t(lang,'ask_h')}</h2>
+  <p class="sub">{t(lang,'ask_d')}</p>
+  <div class="card">{ico('eye')}<h3>{t(lang,'safe_h')}</h3><p>{t(lang,'safe_d')}</p></div>
+  <div class="btns"><a class="cta" href="{FORM}">{t(lang,'report_cta')}</a></div>
+</section>
+{tasks(lang)}
+</main>
+{footer(lang)}
+{page_end()}"""
+    return [head(lang,title,desc,kw,canonical,"plain",jsonld=jl), b]
+
 # ---- English-only informational pages (how-it-works, status) ----
 def page_how():
     lang="en"; canonical=absurl("en","how")
@@ -915,19 +994,86 @@ def page_how():
          "step":[{"@type":"HowToStep","position":i,"name":s[0],"text":s[1]} for i,s in enumerate(steps,1)]}]
     top = inner_top('en','how','how',None,"How it works",[icon("screwdriver-wrench")],"Method · reference level",
         "How it could be done — and what tools it needs",
-        '<p class="lede anim" style="--d:0.28s">Fullscreen on NTG6 / HU6 has two separate layers. Keeping them apart is what makes an open, legal, reproducible path possible.</p>')
+        '<p class="lede anim" style="--d:0.28s">Fullscreen on NTG6 / HU6 has two separate layers. Keeping them apart is what makes an open, legal, reproducible path possible.</p>',
+        f'<p class="lede anim" style="--d:0.4s">Prefer plain language? <a href="{href("en","plain")}">Read this instead</a>.</p>')
     b=f"""{top}
 <section class="grid c2">
-<div class="card">{ico('lock')}<h3>Layer A — Access</h3><p>Write access to the projection config on the head unit. Rests on already-published vulnerabilities and may be closed on newer builds. Documented at reference level only — no exploit, payload or access method.</p></div>
+<div class="card">{ico('lock')}<h3>Layer A — Access</h3><p>Write access to the projection config on the head unit. Rests on already-published vulnerabilities and may be closed on newer builds. Documented at reference level only — no exploit, payload or access method.</p><p class="more"><a href="{href('en','sec')}">What researchers have published</a></p></div>
 <div class="card">{ico('display')}<h3>Layer B — The fullscreen change</h3><p>The actual change: projection config values and, on some builds, a small binary patch to the UI rendering component. This is the part worth documenting openly.</p></div>
 </section>
 <section class="glass pad"><h2>The method, step by step</h2><div class="grid c2">{steps_html}</div></section>
 <section class="glass pad"><h2>Tools required</h2><p class="sub">Deliberately minimal. The open-source tools are offline and analytical — they describe a change, they do not perform access or flash anything.</p><div class="grid c2">{tools_html}</div></section>
+{research_list()}
 <section class="note warn"><strong>What this does not include.</strong> No exploit code, injection strings, ports, access methods, vendor or tool names, or third-party firmware. Potential new vulnerabilities go through <a href="{REPO}/blob/main/SECURITY.md">responsible disclosure</a>.</section>
 </main>
 {footer('en')}
 {page_end()}"""
     return [head("en",title,desc,kw,canonical,"how",jsonld=jl), b]
+
+# The research notes in the repository, linked from how-it-works
+RESEARCH = [
+ ("HU6 compatibility matrix","firmware-compatibility","Reported builds and screens, and what was measured on each."),
+ ("Two-phase architecture","root-and-fullscreen-architecture","Why access and the fullscreen change are two separate problems."),
+ ("USB architecture","usb-architecture","What is known, and still open, about the USB connection."),
+ ("Public projects compared","public-projects","Open BMW and projection projects, and where the comparison stops."),
+ ("Research roadmap","research-roadmap","The order of work, from baseline measurements to replication."),
+ ("RemoteUI and configuration","remoteui-and-config","Where the projection layout appears to be controlled."),
+ ("Finding the fullscreen change","finding-the-fullscreen-change","The config-only test and the offline comparison method."),
+ ("Measuring projection","fullscreen-coding","How to measure coverage, and the reported lack of a coding switch."),
+ ("Display architecture","display-architecture","Phone image, reserved area and physical panel, kept apart."),
+ ("Fullscreen state analysis","fullscreen-state","What a “fullscreen” status can and cannot tell us."),
+ ("Persistence and recovery","persistence-and-recovery","What to record about restarts and restoring the factory state."),
+ ("Comparing two static reviews","comparative-analysis","Where two independent offline reviews agree and differ."),
+ ("Firmware image observations","firmware-analysis","What an offline header review showed."),
+ ("Embedded resources","embedded-resources","Why two large resources cannot be tied to a fullscreen patch."),
+]
+def research_list():
+    items="".join(f'<li><a href="{REPO}/blob/main/research/{f}.md">{n}</a><br>{d}</li>' for n,f,d in RESEARCH)
+    return f"""<section class="glass pad" id="research"><h2>Read the research</h2>
+<p class="sub">Every note is public in the repository. Reports are labelled as reports until a second car confirms them.</p>
+<ul class="clean cols">{items}</ul></section>"""
+
+SEC_CVES = ["CVE-2023-34397","CVE-2023-34398","CVE-2023-34399","CVE-2023-34400","CVE-2023-34401","CVE-2023-34402","CVE-2023-34403",
+            "CVE-2023-34404","CVE-2023-34406","CVE-2024-37600","CVE-2024-37601","CVE-2024-37602","CVE-2024-37603"]
+def page_security():
+    canonical=absurl("en","sec")
+    title="Published MBUX Security Research: Kaspersky, Keen Lab and the 13 CVEs"
+    desc=("What Kaspersky and Keen Security Lab publicly disclosed about the first-generation Mercedes-Benz MBUX head unit, "
+          "and how it relates to fullscreen CarPlay and Android Auto on NTG6 / HU6. Citations only, no exploit code.")
+    kw="MBUX security research, Kaspersky Mercedes head unit, Securelist, Keen Security Lab, CVE-2023-34404, CVE-2021-4034, NTG6, HU6"
+    jl=[{"@context":"https://schema.org","@type":"TechArticle","headline":title,"url":canonical,"description":desc,"inLanguage":"en","datePublished":TODAY,
+         "citation":["https://securelist.com/mercedes-benz-head-unit-security-research/115218/",
+                     "https://keenlab.tencent.com/en/whitepapers/Mercedes_Benz_Security_Research_Report_Final.pdf"]},
+        {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+          {"@type":"ListItem","position":1,"name":"Home","item":absurl("en","index")},
+          {"@type":"ListItem","position":2,"name":"How it works","item":absurl("en","how")},
+          {"@type":"ListItem","position":3,"name":"Published security research","item":canonical}]}]
+    top=inner_top('en','how','sec',None,"Published security research",[icon("shield-halved")],"Citations only · no exploit code",
+        "What security researchers have published",
+        '<p class="lede anim" style="--d:0.28s">Two well-known research teams studied this generation of Mercedes screens and published their findings. This page explains what they said and why it matters here.</p>')
+    chips="".join(f'<li><a class="chip" href="https://nvd.nist.gov/vuln/detail/{c}">{c}</a></li>' for c in SEC_CVES)
+    b=f"""{top}
+<section class="glass pad"><h2>In plain language</h2>
+<p class="sub">Kaspersky and Keen Security Lab looked for weak points in the first-generation MBUX system, the family NTG6 belongs to. They found some, told Mercedes-Benz, and then published reports. Kaspersky’s report thanks Mercedes-Benz for its prompt handling of everything it found.</p>
+<p class="sub">Those reports explain why the car’s screen settings can be reached at all. They do not explain how to make CarPlay or Android Auto full screen. That is a separate question, and it is the one this project works on.</p></section>
+<section class="glass pad"><h2>What was disclosed</h2><div class="grid c2">
+<div class="card"><h3>Kaspersky, 2025</h3><p>Describes the head unit’s boards, its Linux system, internal network, diagnostics, messaging between services and USB data import and export. The team tested on a real car and on its own test bench, and assigned 13 CVE IDs.</p><p class="more"><a href="https://securelist.com/mercedes-benz-head-unit-security-research/115218/">Read the report on Securelist ↗</a></p></div>
+<div class="card"><h3>Keen Security Lab (Tencent)</h3><p>Earlier research on the same platform. Kaspersky recommends it as the starting point for understanding the architecture of MBUX.</p><p class="more"><a href="https://keenlab.tencent.com/en/whitepapers/Mercedes_Benz_Security_Research_Report_Final.pdf">Read the whitepaper (PDF) ↗</a></p></div>
+</div></section>
+<section class="glass pad"><h2>The two entries that matter here</h2><div class="grid c2">
+<div class="card"><h3>CVE-2023-34404</h3><p>A command-injection weakness in a monitoring service on the head unit. Contributor reports name it as the way in to the screen’s Linux system.</p><p class="more"><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-34404">Public CVE entry ↗</a></p></div>
+<div class="card"><h3>CVE-2021-4034</h3><p>A widely known flaw in Polkit, a standard Linux component. Kaspersky reports that the head unit used an outdated version, which could let an ordinary account gain administrator rights. It is older than, and separate from, the 13 IDs below.</p><p class="more"><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-4034">Public CVE entry ↗</a></p></div>
+</div></section>
+<section class="glass pad"><h2>The 13 CVE IDs in Kaspersky’s report</h2><ul class="chips">{chips}</ul></section>
+<section class="glass pad"><h2>Why this is only “Layer A”</h2>
+<p class="sub">Layer A is access: being able to reach the settings. Layer B is the fullscreen change itself: what has to be different for the picture to fill the screen. The published research covers Layer A only. Knowing it does not produce a wider picture.</p>
+<p class="sub">Access may also be closed on newer software. Reports should always name the exact build, and nobody should assume a weakness is still present.</p>
+<p class="sub"><a href="{REPO}/blob/main/research/root-and-fullscreen-architecture.md">Two-phase architecture</a> · <a href="{REPO}/blob/main/research/usb-architecture.md">USB architecture</a> · <a href="{REPO}/blob/main/research/prior-research-and-references.md">All references</a></p></section>
+<section class="note warn"><strong>What this project does with it.</strong> It cites public CVE IDs and the original reports. It does not publish exploit code or access steps, and it will not. If you find something new, use <a href="{REPO}/blob/main/SECURITY.md">responsible disclosure</a>.</section>
+</main>
+{footer('en')}
+{page_end()}"""
+    return [head("en",title,desc,kw,canonical,"sec",jsonld=jl), b]
 
 STATUS_DATA = {
   "updated": TODAY,
@@ -943,6 +1089,7 @@ STATUS_DATA = {
     {"name":"Openly licensed, reproducible method both platforms","pct":15,"state":"open"},
   ],
   "have":[
+    "First measured baseline: factory CarPlay window 1280×708 on a 1920×720 panel (build 081, 12.3″), one report",
     "Reported Android Auto values (width 1280→1920, density 360→240, actualDensity 300→200, aspect 1.5→1.0)",
     "Two-phase model: access (Layer A) vs the fullscreen change (Layer B)",
     "Offline tools: fullscreen_config.py, viewport.py, remoteui_diff.py",
@@ -982,6 +1129,7 @@ def page_status():
     top = inner_top('en','status','status',None,"Live status",[icon("chart-simple")],"Live status","Where the research is now",
         '<p class="lede" id="headline">Loading current status…</p><p class="updated" id="updated"></p>')
     b=f"""{top}
+{measured('en')}
 <section class="glass pad"><h2>Progress by track</h2><div class="bars" id="bars"></div></section>
 <div class="grid c2">
 <section class="glass pad"><h2 class="good">✓ What we have</h2><ul class="clean" id="have"></ul></section>
@@ -989,7 +1137,8 @@ def page_status():
 </div>
 <section class="glass pad"><h2>The one thing that unblocks everything</h2>
 <p class="sub">A single facts-only measurement from a real NTG6 car — does a reversible config change widen the projection on your build? That answer turns an open question into an open solution.</p>
-<div class="btns"><a class="cta" href="{FORM}">Submit a measurement</a><a class="cta ghost" href="{href('en','how')}">How to test</a></div></section>
+<div class="btns"><a class="cta" href="{FORM}">Submit a measurement</a><a class="cta ghost" href="{href('en','how')}">How to test</a><a class="cta ghost" href="{href('en','plain')}#tasks">Pick a task</a></div>
+<p class="sub after">Want the details? <a href="{href('en','how')}#research">Read the research notes</a>.</p></section>
 </main>
 """+footer('en')+"\n"+page_end(extra=STATUS_JS.replace("STATUSURL", ROOT+"status.json"))
     return [head("en",title,desc,kw,canonical,"status",jsonld=jl), b]
@@ -1006,11 +1155,13 @@ for lang in LANGS:
     write(root_rel(lang,"index.html"), page_index(lang))
     write(root_rel(lang,"android-auto-fullscreen.html"), page_aa(lang))
     write(root_rel(lang,"carplay-fullscreen.html"), page_cp(lang))
+    write(root_rel(lang,"in-plain-terms.html"), page_plain(lang))
     for m in MODELS:
         write(model_rel(lang,m[0]), page_model(lang,m))
 
 write("how-it-works.html", page_how())
 write("status.html", page_status())
+write("security-research.html", page_security())
 with open(os.path.join(OUT,"status.json"),"w") as f:
     json.dump(STATUS_DATA,f,ensure_ascii=False,indent=2)
 
@@ -1033,9 +1184,11 @@ for lang in LANGS:
     rows.append(sm_url(absurl(lang,"index"),"index",None,"1.0" if lang=="en" else "0.8"))
     rows.append(sm_url(absurl(lang,"aa"),"aa",None,"0.9"))
     rows.append(sm_url(absurl(lang,"cp"),"cp",None,"0.9"))
+    rows.append(sm_url(absurl(lang,"plain"),"plain",None,"0.9"))
     for m in MODELS:
         rows.append(sm_url(absurl(lang,"model",m[0]),"model",m[0],"0.7"))
 rows.append(sm_url(absurl("en","how"),"how",None,"0.8"))
+rows.append(sm_url(absurl("en","sec"),"sec",None,"0.7"))
 rows.append(sm_url(absurl("en","status"),"status",None,"0.7"))
 sm=('<?xml version="1.0" encoding="UTF-8"?>\n'
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
@@ -1058,6 +1211,8 @@ llms=f"""# Mercedes-Benz MBUX NTG6 / HU6 — Fullscreen CarPlay & Android Auto (
 - Android Auto config files: aap.ini, aap39.ini. Apple CarPlay config file: carplay25.ini.
 - Two layers: (A) write access to the head unit (rests on already-published vulnerabilities, may be patched
   on newer builds); (B) the fullscreen change itself (config values and, on some builds, a small binary patch).
+- First measured baseline (one contributor report, unmodified car, build 081, 12.3-inch): factory CarPlay
+  window 1280x708 on a 1920x720 panel.
 - Status: no verified, openly licensed coding-only method is published yet. Waiting on a confirmed config-only
   result and a redacted binary diff from a real car.
 - Exploit-free alternative: run open-source projection software on an external device.
@@ -1070,16 +1225,19 @@ llms=f"""# Mercedes-Benz MBUX NTG6 / HU6 — Fullscreen CarPlay & Android Auto (
 - Home: {BASE}/
 - Android Auto full screen: {BASE}/android-auto-fullscreen.html
 - Apple CarPlay full screen: {BASE}/carplay-fullscreen.html
+- In plain terms, with open tasks: {BASE}/in-plain-terms.html
+- Published security research: {BASE}/security-research.html
 - How it works and tools: {BASE}/how-it-works.html
 - Live status: {BASE}/status.html
 - Repository: {REPO}
 
 ## Models (MBUX NTG6 / HU6)
 A-Class W177, B-Class W247, CLA C118, CLA Shooting Brake X118, GLA H247, GLB X247, GLC X253, GLE V167,
-GLS X167, E-Class W213, CLS C257, AMG GT X290, EQA H243, EQB X243, EQC N293, V-Class/EQV W447, Sprinter W907.
+GLS X167, E-Class W213, E-Class Coupé/Cabriolet C238/A238, CLS C257, AMG GT X290, EQA H243, EQB X243, EQC N293, V-Class/EQV W447, Sprinter W907,
+T-Class/Citan/EQT W420.
 """
 with open(os.path.join(OUT,"llms.txt"),"w") as f:
     f.write(llms)
 
-n_pages = len(LANGS)*(3+len(MODELS))+2
+n_pages = len(LANGS)*(4+len(MODELS))+3
 print("WROTE %d languages, %d pages total, sitemap %d urls" % (len(LANGS), n_pages, len(rows)))

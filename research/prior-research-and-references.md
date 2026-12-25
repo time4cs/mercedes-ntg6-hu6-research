@@ -2,6 +2,8 @@
 
 Much of how the MBUX head unit works is already documented in **public, responsibly disclosed security research** and in **existing open-source projection projects**. An open-source effort should build on that published work rather than rediscover it. This page is a reading list and a map of what is already known, with citations. It contains no exploit, payload or reproduction steps.
 
+For a plain-language summary, see [Published security research](https://time4cs.github.io/mercedes-ntg6-hu6-research/security-research.html) on the project website.
+
 ## Published security research
 
 Independent researchers have analyzed the first-generation MBUX head unit and disclosed their findings to Mercedes-Benz through a coordinated process. These are the authoritative public sources for the head unit's internal architecture.
@@ -11,7 +13,7 @@ Independent researchers have analyzed the first-generation MBUX head unit and di
 - **Coverage:** SecurityWeek, "Details Disclosed for Mercedes-Benz Infotainment Vulnerabilities." <https://www.securityweek.com/details-disclosed-for-mercedes-benz-infotainment-vulnerabilities/>
 - **Advisories:** the researchers state that per-CVE details are published at <https://github.com/klsecservices/Advisories>.
 
-During disclosure, **13 CVE IDs** were assigned (CVE-2024-37600 through -37603, and CVE-2023-34397 through -34406). Two are directly relevant to how privileged access is reportedly reached by the commercial tools:
+During disclosure, **13 CVE IDs** were assigned (CVE-2024-37600 through -37603, CVE-2023-34397 through -34404, and CVE-2023-34406). Two are directly relevant to how privileged access is reportedly reached by the commercial tools:
 
 - **CVE-2023-34404** — a command-injection class issue in a monitoring service on the head unit's internal network, documented by Kaspersky. This repository references its **existence and research relevance only**; it publishes no injection, payload, port recipe or reproduction steps.
 - **CVE-2021-4034 ("pwnkit")** — a well-known Polkit local privilege-escalation bug. Kaspersky reports the head unit shipped a vulnerable Polkit, which is the documented route from an unprivileged account to higher privileges.
