@@ -91,6 +91,8 @@ The phone may negotiate a wider image while MBUX still reserves a smaller displa
 
 The contributor found references to width checks, RemoteUI, separate binary changes and restoration. The review also mentions Bosch diagnostic and DoIP resources and server downloads. No complete fullscreen patch was located in the executable or local cache. Whether RemoteUI, a library or another component controls the viewport remains unknown.
 
+More detailed contributor reports — the Android Auto configuration fields (`screenWidth`, `displayWidth`, `density`, `actualDensity`, `pixelAspectRatio`), the reported HU6 filesystem layout, a live Apple CarPlay observation, and a hypothesis that the binary change is tied to specific firmware builds — are collected in [RemoteUI and configuration](research/remoteui-and-config.md).
+
 ## Hardware and evidence limits
 
 The reported setup requires a **Raspberry Pi Pico 2 W (RP2350)**. The offline Python tools require no board. The exact board requirement and the need for additional hardware during everyday projection remain unverified.
@@ -112,6 +114,7 @@ The contributor reports USB Ethernet, saved hotspot settings, automatic Wi-Fi re
 
 - [Compare HU6 releases](research/firmware-compatibility.md) including 080, 081, FreshUp 3.7 and FreshUp 4.
 - [Measure the projection area](research/fullscreen-coding.md) and evaluate documented DTS Monaco variant parameters.
+- [Map RemoteUI and the projection configuration](research/remoteui-and-config.md) reported by contributors.
 - [Study USB architecture](research/usb-architecture.md) and check the CDC-ECM hypothesis.
 - [Review UF2 evidence](research/firmware-analysis.md) for RP2350 and the proposed Raspberry Pi Pico 2 W platform.
 
@@ -131,6 +134,10 @@ The parser checks block framing and summarizes headers. It cannot certify comple
 Engineers, researchers and owners can start with one [redacted observation](CONTRIBUTING.md). Partial-width results are useful too. See [security reporting](SECURITY.md) before sharing.
 
 This project is independent of Mercedes-Benz. Work only on authorized hardware in a controlled environment. Third-party firmware remains subject to its original ownership and licensing terms.
+
+## Acknowledgements
+
+Thanks to the community members who shared independent observations that shaped this research, including Reddit contributors **u/cnnn_** (live bench observations on a parked vehicle and the diagnostic coding review) and **u/radeonorama** (static analysis of the projection configuration and the firmware-specific patching hypothesis). Findings here are summarized and anonymized at the system level; no proprietary files, payloads or identifiers are published. If you contributed and prefer a different credit or none at all, open an issue and we will update this section.
 
 ## License scope
 

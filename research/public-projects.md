@@ -5,9 +5,14 @@ Our goal is a reproducible, openly licensed way to use the factory display for A
 | Public work | What contributors can learn | Where the comparison stops |
 | --- | --- | --- |
 | [BMW / MINI NBT Evo CarPlay project](https://github.com/st1ng/nbtevo-carplay-advanced) | Record exact software builds and distinguish in-car tests from untested configurations. | BMW layout results do not establish Mercedes-Benz compatibility or Android Auto support. |
+| [BMW MGU app store project](https://github.com/robertnisipeanu/mgu-store) | An openly developed BMW infotainment project shows the kind of transparent, reproducible work this repository aims for. | A BMW head unit differs from HU6; its methods do not transfer directly. |
 | [Community projection compatibility table](https://github.com/catplay-labs/catplay) | The project lists MBUX 1 NTG 6.0 and documents projection compatibility. | A working projection connection does not demonstrate a native change to the HU6 viewport. |
 
 In the public sources reviewed, we found no reproducible open-source demonstration of native full-width projection on HU6 for both platforms. This is a limited search result. Commercial demonstrations and forum reports can suggest configurations to test, but do not by themselves establish the mechanism.
+
+## A lead worth checking
+
+Contributors note that Baidu CarLife reportedly renders full-width on some Mercedes-Benz units sold in China. If a non-Chinese unit carries CarLife configuration files, comparing them against the Apple CarPlay and Android Auto configuration could show whether full-width rendering is already expressed somewhere in the factory configuration. Record the exact files and build, and share only a redacted summary.
 
 ## What would change that assessment?
 
