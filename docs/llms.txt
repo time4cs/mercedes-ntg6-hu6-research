@@ -26,6 +26,7 @@ English (https://time4cs.github.io/mercedes-ntg6-hu6-research/), Deutsch (https:
 - Android Auto full screen: https://time4cs.github.io/mercedes-ntg6-hu6-research/android-auto-fullscreen.html
 - Apple CarPlay full screen: https://time4cs.github.io/mercedes-ntg6-hu6-research/carplay-fullscreen.html
 - In plain terms, with open tasks: https://time4cs.github.io/mercedes-ntg6-hu6-research/in-plain-terms.html
+- All Mercedes-Benz models in scope: https://time4cs.github.io/mercedes-ntg6-hu6-research/models.html
 - Published security research: https://time4cs.github.io/mercedes-ntg6-hu6-research/security-research.html
 - How it works and tools: https://time4cs.github.io/mercedes-ntg6-hu6-research/how-it-works.html
 - Live status: https://time4cs.github.io/mercedes-ntg6-hu6-research/status.html

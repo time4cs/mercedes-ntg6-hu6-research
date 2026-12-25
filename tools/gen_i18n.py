@@ -12,13 +12,13 @@ FORM = REPO + "/issues/new?template=measurement-report.yml"
 
 LANGS = ["en","de","fr","it","es","ro","ru"]
 LANG_NAME = {"en":"English","de":"Deutsch","fr":"Français","it":"Italiano","es":"Español","ro":"Română","ru":"Русский"}
-TRANSLATED = {"index","aa","cp","model","plain"}   # page kinds that exist per-language
+TRANSLATED = {"index","aa","cp","model","plain","models"}   # page kinds that exist per-language
 
 # ---------------------------------------------------------------------------
 # Translations.  English strings are the source; others are human translations.
 S = {}
 S["en"] = {
- "nav_home":"Home","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"How it works","nav_status":"Status",
+ "nav_home":"Home","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"How it works","nav_status":"Status","nav_models":"Models","models_title":"Mercedes-Benz Models with MBUX NTG6 / HU6 — Fullscreen CarPlay & Android Auto","models_desc":"Every Mercedes-Benz model that can carry MBUX NTG6 / HU6, in one place. Find your model, check your head unit build, and see what's known so far.","models_h1":"Find your Mercedes-Benz model","models_lede":"19 model families are in scope — including any model not listed here. A model name or year alone cannot confirm the installed head unit; check your software build.",
  "contribute":"Contribute","lang_label":"Language",
  "footer_tag":"Independent, open-source research into native fullscreen Apple CarPlay and Android Auto on Mercedes-Benz MBUX NTG6 / HU6. Not affiliated with Mercedes-Benz.",
  "footer_disc":"Reference-level documentation only — no exploit code, payloads or third-party firmware. Work only on hardware you own.",
@@ -94,7 +94,7 @@ S["en"] = {
 
 # --- German ---
 S["de"] = {
- "nav_home":"Start","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"So funktioniert's","nav_status":"Status",
+ "nav_home":"Start","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"So funktioniert's","nav_status":"Status","nav_models":"Modelle","models_title":"Mercedes-Benz Modelle mit MBUX NTG6 / HU6 — Vollbild CarPlay & Android Auto","models_desc":"Alle Mercedes-Benz Modelle, die MBUX NTG6 / HU6 haben können, an einem Ort. Finden Sie Ihr Modell, prüfen Sie den Softwarestand Ihrer Einheit und sehen Sie, was bisher bekannt ist.","models_h1":"Finden Sie Ihr Mercedes-Benz Modell","models_lede":"19 Modellreihen sind erfasst — auch Modelle, die hier nicht aufgeführt sind. Modellname oder Baujahr allein bestätigen nicht, welche Einheit verbaut ist; prüfen Sie Ihren Softwarestand.",
  "contribute":"Mitmachen","lang_label":"Sprache",
  "footer_tag":"Unabhängige Open-Source-Forschung zu nativem Vollbild für Apple CarPlay und Android Auto auf Mercedes-Benz MBUX NTG6 / HU6. Nicht mit Mercedes-Benz verbunden.",
  "footer_disc":"Nur Dokumentation auf Referenzebene — kein Exploit-Code, keine Payloads, keine Fremd-Firmware. Arbeiten Sie nur an eigener Hardware.",
@@ -163,7 +163,7 @@ S["de"] = {
 
 # --- French ---
 S["fr"] = {
- "nav_home":"Accueil","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"Comment ça marche","nav_status":"Statut",
+ "nav_home":"Accueil","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"Comment ça marche","nav_status":"Statut","nav_models":"Modèles","models_title":"Modèles Mercedes-Benz avec MBUX NTG6 / HU6 — CarPlay et Android Auto plein écran","models_desc":"Tous les modèles Mercedes-Benz pouvant avoir le MBUX NTG6 / HU6, au même endroit. Trouvez votre modèle, vérifiez la version logicielle de votre unité et voyez ce qui est déjà connu.","models_h1":"Trouvez votre modèle Mercedes-Benz","models_lede":"19 familles de modèles sont concernées — y compris les modèles absents de cette liste. Le nom du modèle ou l'année seuls ne confirment pas l'unité installée ; vérifiez votre version logicielle.",
  "contribute":"Contribuer","lang_label":"Langue",
  "footer_tag":"Recherche open-source indépendante sur le plein écran natif d'Apple CarPlay et Android Auto sur Mercedes-Benz MBUX NTG6 / HU6. Non affilié à Mercedes-Benz.",
  "footer_disc":"Documentation de niveau référence uniquement — aucun code d'exploitation, charge utile ni micrologiciel tiers. Travaillez uniquement sur du matériel vous appartenant.",
@@ -232,7 +232,7 @@ S["fr"] = {
 
 # --- Italian ---
 S["it"] = {
- "nav_home":"Home","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"Come funziona","nav_status":"Stato",
+ "nav_home":"Home","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"Come funziona","nav_status":"Stato","nav_models":"Modelli","models_title":"Modelli Mercedes-Benz con MBUX NTG6 / HU6 — CarPlay e Android Auto a schermo intero","models_desc":"Tutti i modelli Mercedes-Benz che possono avere MBUX NTG6 / HU6, in un unico posto. Trova il tuo modello, controlla la versione software della tua unità e scopri cosa si sa finora.","models_h1":"Trova il tuo modello Mercedes-Benz","models_lede":"19 famiglie di modelli sono in ambito, inclusi i modelli non elencati qui. Nome del modello o anno da soli non confermano l'unità installata; controlla la tua versione software.",
  "contribute":"Contribuisci","lang_label":"Lingua",
  "footer_tag":"Ricerca open-source indipendente sul fullscreen nativo di Apple CarPlay e Android Auto su Mercedes-Benz MBUX NTG6 / HU6. Non affiliata a Mercedes-Benz.",
  "footer_disc":"Solo documentazione a livello di riferimento — nessun codice exploit, payload o firmware di terze parti. Lavora solo su hardware di tua proprietà.",
@@ -301,7 +301,7 @@ S["it"] = {
 
 # --- Spanish ---
 S["es"] = {
- "nav_home":"Inicio","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"Cómo funciona","nav_status":"Estado",
+ "nav_home":"Inicio","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"Cómo funciona","nav_status":"Estado","nav_models":"Modelos","models_title":"Modelos Mercedes-Benz con MBUX NTG6 / HU6 — CarPlay y Android Auto a pantalla completa","models_desc":"Todos los modelos Mercedes-Benz que pueden tener MBUX NTG6 / HU6, en un solo lugar. Encuentra tu modelo, comprueba la versión de software de tu unidad y mira qué se sabe hasta ahora.","models_h1":"Encuentra tu modelo Mercedes-Benz","models_lede":"Hay 19 familias de modelos en el alcance, incluidos los modelos que no aparecen aquí. El nombre del modelo o el año por sí solos no confirman la unidad instalada; comprueba tu versión de software.",
  "contribute":"Contribuir","lang_label":"Idioma",
  "footer_tag":"Investigación independiente de código abierto sobre pantalla completa nativa de Apple CarPlay y Android Auto en Mercedes-Benz MBUX NTG6 / HU6. No afiliado a Mercedes-Benz.",
  "footer_disc":"Solo documentación de nivel de referencia — sin código de exploit, cargas útiles ni firmware de terceros. Trabaja solo en hardware de tu propiedad.",
@@ -370,7 +370,7 @@ S["es"] = {
 
 # --- Romanian ---
 S["ro"] = {
- "nav_home":"Acasă","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"Cum funcționează","nav_status":"Status",
+ "nav_home":"Acasă","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"Cum funcționează","nav_status":"Status","nav_models":"Modele","models_title":"Modele Mercedes-Benz cu MBUX NTG6 / HU6 — CarPlay și Android Auto pe tot ecranul","models_desc":"Toate modelele Mercedes-Benz care pot avea MBUX NTG6 / HU6, într-un singur loc. Găsește-ți modelul, verifică versiunea de software a unității tale și vezi ce se știe până acum.","models_h1":"Găsește-ți modelul Mercedes-Benz","models_lede":"19 familii de modele sunt în domeniu — inclusiv modele care nu apar aici. Numele modelului sau anul, singure, nu confirmă unitatea instalată; verifică versiunea de software.",
  "contribute":"Contribuie","lang_label":"Limbă",
  "footer_tag":"Cercetare independentă open-source despre fullscreen nativ pentru Apple CarPlay și Android Auto pe Mercedes-Benz MBUX NTG6 / HU6. Neafiliată cu Mercedes-Benz.",
  "footer_disc":"Doar documentație la nivel de referință — fără cod de exploit, payload-uri sau firmware terț. Lucrează doar pe hardware pe care îl deții.",
@@ -439,7 +439,7 @@ S["ro"] = {
 
 # --- Russian ---
 S["ru"] = {
- "nav_home":"Главная","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"Как это работает","nav_status":"Статус",
+ "nav_home":"Главная","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"Как это работает","nav_status":"Статус","nav_models":"Модели","models_title":"Модели Mercedes-Benz с MBUX NTG6 / HU6 — CarPlay и Android Auto на весь экран","models_desc":"Все модели Mercedes-Benz, которые могут иметь MBUX NTG6 / HU6, в одном месте. Найдите свою модель, проверьте версию ПО головного устройства и узнайте, что уже известно.","models_h1":"Найдите свою модель Mercedes-Benz","models_lede":"В сферу охвата входят 19 семейств моделей — включая модели, отсутствующие в списке. Название модели или год сами по себе не подтверждают установленное устройство; проверьте версию ПО.",
  "contribute":"Участвовать","lang_label":"Язык",
  "footer_tag":"Независимое открытое исследование нативного полноэкранного Apple CarPlay и Android Auto на Mercedes-Benz MBUX NTG6 / HU6. Не связано с Mercedes-Benz.",
  "footer_disc":"Только документация справочного уровня — без кода эксплойтов, полезной нагрузки и стороннего прошивки. Работайте только на своём оборудовании.",
@@ -568,6 +568,7 @@ def href(lang, kind, slug=None):
     if kind=="how":    return ROOT+"how-it-works.html"
     if kind=="status": return ROOT+"status.html"
     if kind=="model":  return root_for(lang)+"models/"+slug+".html"
+    if kind=="models": return root_for(lang)+"models.html"
 def absurl(lang, kind, slug=None):
     return "https://time4cs.github.io"+href(lang,kind,slug)
 def hreflangs(kind, slug=None):
@@ -623,7 +624,7 @@ LOGO_SVG = ('<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hi
             '<rect x="6" y="12" width="36" height="24" rx="5" fill="none" stroke="url(#g)" stroke-width="3"/>'
             '<rect x="12" y="17" width="24" height="14" rx="2" fill="url(#g)" opacity="0.9"/></svg>')
 
-NAV_ITEMS = [("index","nav_home"),("plain","nav_plain"),("aa","nav_aa"),("cp","nav_cp"),("how","nav_how"),("status","nav_status")]
+NAV_ITEMS = [("index","nav_home"),("plain","nav_plain"),("aa","nav_aa"),("cp","nav_cp"),("models","nav_models"),("how","nav_how"),("status","nav_status")]
 
 def lang_links(kind, slug, active_lang):
     inner = ""
@@ -969,6 +970,26 @@ def page_plain(lang):
 {page_end()}"""
     return [head(lang,title,desc,kw,canonical,"plain",jsonld=jl), b]
 
+def page_models(lang):
+    canonical=absurl(lang,"models"); title=t(lang,"models_title"); desc=t(lang,"models_desc"); h1=t(lang,"models_h1")
+    kw=f"Mercedes-Benz, MBUX, NTG6, HU6, {t(lang,'nav_models')}, Apple CarPlay, Android Auto"
+    jl=[{"@context":"https://schema.org","@type":"CollectionPage","headline":title,"url":canonical,"description":desc,"inLanguage":lang,"datePublished":TODAY},
+        {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+          {"@type":"ListItem","position":1,"name":t(lang,"nav_home"),"item":absurl(lang,"index")},
+          {"@type":"ListItem","position":2,"name":t(lang,"nav_models"),"item":canonical}]}]
+    top=inner_top(lang,"models","models",None,t(lang,"nav_models"),[APPLE,ANDROID],t(lang,"trust_pill"),h1,
+        f'<p class="lede anim" style="--d:0.28s">{t(lang,"models_lede")}</p>')
+    b=f"""{top}
+<section class="glass pad"><div class="chips">{model_chips(lang)}</div></section>
+<section class="glass pad">
+  <div class="btns"><a class="cta" href="{FORM}">{t(lang,'report_cta')}</a>
+  <a class="cta ghost" href="{href(lang,'plain')}">{t(lang,'nav_plain')}</a></div>
+</section>
+</main>
+{footer(lang)}
+{page_end()}"""
+    return [head(lang,title,desc,kw,canonical,"models",jsonld=jl), b]
+
 # ---- English-only informational pages (how-it-works, status) ----
 def page_how():
     lang="en"; canonical=absurl("en","how")
@@ -1157,6 +1178,7 @@ for lang in LANGS:
     write(root_rel(lang,"android-auto-fullscreen.html"), page_aa(lang))
     write(root_rel(lang,"carplay-fullscreen.html"), page_cp(lang))
     write(root_rel(lang,"in-plain-terms.html"), page_plain(lang))
+    write(root_rel(lang,"models.html"), page_models(lang))
     for m in MODELS:
         write(model_rel(lang,m[0]), page_model(lang,m))
 
@@ -1186,6 +1208,7 @@ for lang in LANGS:
     rows.append(sm_url(absurl(lang,"aa"),"aa",None,"0.9"))
     rows.append(sm_url(absurl(lang,"cp"),"cp",None,"0.9"))
     rows.append(sm_url(absurl(lang,"plain"),"plain",None,"0.9"))
+    rows.append(sm_url(absurl(lang,"models"),"models",None,"0.8"))
     for m in MODELS:
         rows.append(sm_url(absurl(lang,"model",m[0]),"model",m[0],"0.7"))
 rows.append(sm_url(absurl("en","how"),"how",None,"0.8"))
@@ -1227,6 +1250,7 @@ llms=f"""# Mercedes-Benz MBUX NTG6 / HU6 — Fullscreen CarPlay & Android Auto (
 - Android Auto full screen: {BASE}/android-auto-fullscreen.html
 - Apple CarPlay full screen: {BASE}/carplay-fullscreen.html
 - In plain terms, with open tasks: {BASE}/in-plain-terms.html
+- All Mercedes-Benz models in scope: {BASE}/models.html
 - Published security research: {BASE}/security-research.html
 - How it works and tools: {BASE}/how-it-works.html
 - Live status: {BASE}/status.html
@@ -1240,5 +1264,5 @@ T-Class/Citan/EQT W420.
 with open(os.path.join(OUT,"llms.txt"),"w") as f:
     f.write(llms)
 
-n_pages = len(LANGS)*(4+len(MODELS))+3
+n_pages = len(LANGS)*(5+len(MODELS))+3
 print("WROTE %d languages, %d pages total, sitemap %d urls" % (len(LANGS), n_pages, len(rows)))

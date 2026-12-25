@@ -15,7 +15,7 @@ MEAN_EXTRA = {
 S_EXTRA = {}
 
 S_EXTRA["nl"] = {
- "nav_home":"Start","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"Hoe het werkt","nav_status":"Status",
+ "nav_home":"Start","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"Hoe het werkt","nav_status":"Status","nav_models":"Modellen","models_title":"Mercedes-Benz modellen met MBUX NTG6 / HU6 — CarPlay en Android Auto op volledig scherm","models_desc":"Alle Mercedes-Benz modellen die MBUX NTG6 / HU6 kunnen hebben, op één plek. Vind uw model, controleer de softwarebuild van uw eenheid en bekijk wat al bekend is.","models_h1":"Vind uw Mercedes-Benz model","models_lede":"19 modelfamilies vallen binnen bereik — ook modellen die hier niet staan. Modelnaam of bouwjaar alleen bevestigen niet welke eenheid is geïnstalleerd; controleer uw softwarebuild.",
  "contribute":"Bijdragen","lang_label":"Taal",
  "footer_tag":"Onafhankelijk open-source onderzoek naar native volledig scherm voor Apple CarPlay en Android Auto op Mercedes-Benz MBUX NTG6 / HU6. Niet gelieerd aan Mercedes-Benz.",
  "footer_disc":"Alleen documentatie op referentieniveau — geen exploitcode, payloads of firmware van derden. Werk alleen op hardware die u bezit.",
@@ -79,7 +79,7 @@ S_EXTRA["nl"] = {
 }
 
 S_EXTRA["pl"] = {
- "nav_home":"Start","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"Jak to działa","nav_status":"Status",
+ "nav_home":"Start","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"Jak to działa","nav_status":"Status","nav_models":"Modele","models_title":"Modele Mercedes-Benz z MBUX NTG6 / HU6 — CarPlay i Android Auto na pełnym ekranie","models_desc":"Wszystkie modele Mercedes-Benz, które mogą mieć MBUX NTG6 / HU6, w jednym miejscu. Znajdź swój model, sprawdź build oprogramowania swojej jednostki i zobacz, co już wiadomo.","models_h1":"Znajdź swój model Mercedes-Benz","models_lede":"W zakresie jest 19 rodzin modeli — w tym modele spoza tej listy. Sama nazwa modelu lub rok nie potwierdzają zainstalowanej jednostki; sprawdź build oprogramowania.",
  "contribute":"Dołącz","lang_label":"Język",
  "footer_tag":"Niezależne badania open-source nad natywnym pełnym ekranem Apple CarPlay i Android Auto na Mercedes-Benz MBUX NTG6 / HU6. Niepowiązane z Mercedes-Benz.",
  "footer_disc":"Tylko dokumentacja na poziomie referencyjnym — bez kodu exploitów, ładunków ani oprogramowania firm trzecich. Pracuj tylko na sprzęcie, który posiadasz.",
@@ -143,7 +143,7 @@ S_EXTRA["pl"] = {
 }
 
 S_EXTRA["pt"] = {
- "nav_home":"Início","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"Como funciona","nav_status":"Estado",
+ "nav_home":"Início","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"Como funciona","nav_status":"Estado","nav_models":"Modelos","models_title":"Modelos Mercedes-Benz com MBUX NTG6 / HU6 — CarPlay e Android Auto em ecrã inteiro","models_desc":"Todos os modelos Mercedes-Benz que podem ter MBUX NTG6 / HU6, num só lugar. Encontre o seu modelo, verifique o build de software da sua unidade e veja o que já se sabe.","models_h1":"Encontre o seu modelo Mercedes-Benz","models_lede":"Há 19 famílias de modelos no âmbito — incluindo modelos não listados aqui. O nome do modelo ou o ano, por si só, não confirmam a unidade instalada; verifique o seu build de software.",
  "contribute":"Contribuir","lang_label":"Idioma",
  "footer_tag":"Investigação independente de código aberto sobre ecrã inteiro nativo do Apple CarPlay e Android Auto no Mercedes-Benz MBUX NTG6 / HU6. Não afiliada à Mercedes-Benz.",
  "footer_disc":"Apenas documentação de nível de referência — sem código de exploração, payloads ou firmware de terceiros. Trabalhe apenas em hardware que lhe pertence.",
@@ -207,7 +207,7 @@ S_EXTRA["pt"] = {
 }
 
 S_EXTRA["tr"] = {
- "nav_home":"Ana sayfa","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"Nasıl çalışır","nav_status":"Durum",
+ "nav_home":"Ana sayfa","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"Nasıl çalışır","nav_status":"Durum","nav_models":"Modeller","models_title":"MBUX NTG6 / HU6'lı Mercedes-Benz Modelleri — Tam Ekran CarPlay ve Android Auto","models_desc":"MBUX NTG6 / HU6'a sahip olabilecek tüm Mercedes-Benz modelleri tek yerde. Modelinizi bulun, ünitenizin yazılım derlemesini kontrol edin ve şimdiye kadar bilinenleri görün.","models_h1":"Mercedes-Benz modelinizi bulun","models_lede":"Kapsamda 19 model ailesi var — burada listelenmeyen modeller dahil. Yalnızca model adı veya yıl, takılı üniteyi doğrulamaz; yazılım derlemenizi kontrol edin.",
  "contribute":"Katkıda bulun","lang_label":"Dil",
  "footer_tag":"Mercedes-Benz MBUX NTG6 / HU6 üzerinde yerel tam ekran Apple CarPlay ve Android Auto hakkında bağımsız açık kaynak araştırma. Mercedes-Benz ile bağlantılı değildir.",
  "footer_disc":"Yalnızca referans düzeyinde belgeler — exploit kodu, yük veya üçüncü taraf yazılımı yok. Yalnızca sahip olduğunuz donanımda çalışın.",
@@ -271,7 +271,7 @@ S_EXTRA["tr"] = {
 }
 
 S_EXTRA["zh"] = {
- "nav_home":"首页","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"工作原理","nav_status":"状态",
+ "nav_home":"首页","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"工作原理","nav_status":"状态","nav_models":"车型","models_title":"搭载 MBUX NTG6 / HU6 的 Mercedes-Benz 车型 — 全屏 CarPlay 与 Android Auto","models_desc":"汇总所有可能搭载 MBUX NTG6 / HU6 的 Mercedes-Benz 车型。找到你的车型，核对你的主机软件版本，了解目前已知的信息。","models_h1":"找到你的 Mercedes-Benz 车型","models_lede":"共有 19 个车型系列在范围内——包括此处未列出的车型。仅凭车型名称或年份无法确认所装主机；请核对你的软件版本。",
  "contribute":"参与贡献","lang_label":"语言",
  "footer_tag":"关于在 Mercedes-Benz MBUX NTG6 / HU6 上实现原生全屏 Apple CarPlay 和 Android Auto 的独立开源研究。与 Mercedes-Benz 无关联。",
  "footer_disc":"仅限参考级文档——不含漏洞利用代码、载荷或第三方固件。只在你拥有的硬件上操作。",
@@ -335,7 +335,7 @@ S_EXTRA["zh"] = {
 }
 
 S_EXTRA["uk"] = {
- "nav_home":"Головна","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"Як це працює","nav_status":"Статус",
+ "nav_home":"Головна","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"Як це працює","nav_status":"Статус","nav_models":"Моделі","models_title":"Моделі Mercedes-Benz з MBUX NTG6 / HU6 — CarPlay та Android Auto на весь екран","models_desc":"Усі моделі Mercedes-Benz, які можуть мати MBUX NTG6 / HU6, в одному місці. Знайдіть свою модель, перевірте версію ПЗ свого пристрою та дізнайтеся, що вже відомо.","models_h1":"Знайдіть свою модель Mercedes-Benz","models_lede":"У сферу охоплення входять 19 родин моделей — включно з моделями, яких немає в цьому списку. Сама назва моделі чи рік не підтверджують встановлений пристрій; перевірте версію ПЗ.",
  "contribute":"Долучитися","lang_label":"Мова",
  "footer_tag":"Незалежне відкрите дослідження нативного повноекранного Apple CarPlay та Android Auto на Mercedes-Benz MBUX NTG6 / HU6. Не пов'язане з Mercedes-Benz.",
  "footer_disc":"Лише документація довідкового рівня — без коду експлойтів, корисного навантаження чи стороннього прошивки. Працюйте лише на обладнанні, яким ви володієте.",
@@ -399,7 +399,7 @@ S_EXTRA["uk"] = {
 }
 
 S_EXTRA["cs"] = {
- "nav_home":"Domů","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"Jak to funguje","nav_status":"Stav",
+ "nav_home":"Domů","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"Jak to funguje","nav_status":"Stav","nav_models":"Modely","models_title":"Modely Mercedes-Benz s MBUX NTG6 / HU6 — CarPlay a Android Auto na celou obrazovku","models_desc":"Všechny modely Mercedes-Benz, které mohou mít MBUX NTG6 / HU6, na jednom místě. Najděte svůj model, zkontrolujte softwarový build své jednotky a zjistěte, co už je známo.","models_h1":"Najděte svůj model Mercedes-Benz","models_lede":"Do záběru spadá 19 modelových řad — včetně modelů zde neuvedených. Samotný název modelu nebo rok nepotvrzují nainstalovanou jednotku; zkontrolujte svůj softwarový build.",
  "contribute":"Přispět","lang_label":"Jazyk",
  "footer_tag":"Nezávislý open-source výzkum nativního celoobrazovkového Apple CarPlay a Android Auto na Mercedes-Benz MBUX NTG6 / HU6. Není spojen s Mercedes-Benz.",
  "footer_disc":"Pouze dokumentace na referenční úrovni — žádný kód exploitů, payloady ani firmware třetích stran. Pracujte jen na hardwaru, který vlastníte.",
@@ -463,7 +463,7 @@ S_EXTRA["cs"] = {
 }
 
 S_EXTRA["sv"] = {
- "nav_home":"Hem","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"Så fungerar det","nav_status":"Status",
+ "nav_home":"Hem","nav_aa":"Android Auto","nav_cp":"CarPlay","nav_how":"Så fungerar det","nav_status":"Status","nav_models":"Modeller","models_title":"Mercedes-Benz-modeller med MBUX NTG6 / HU6 — Helskärm CarPlay och Android Auto","models_desc":"Alla Mercedes-Benz-modeller som kan ha MBUX NTG6 / HU6, på ett ställe. Hitta din modell, kontrollera din enhets mjukvarubuild och se vad som redan är känt.","models_h1":"Hitta din Mercedes-Benz-modell","models_lede":"19 modellfamiljer omfattas — inklusive modeller som inte listas här. Modellnamn eller år ensamt bekräftar inte vilken enhet som är installerad; kontrollera din mjukvarubuild.",
  "contribute":"Bidra","lang_label":"Språk",
  "footer_tag":"Oberoende forskning med öppen källkod om inbyggt helskärmsläge för Apple CarPlay och Android Auto på Mercedes-Benz MBUX NTG6 / HU6. Inte anknutet till Mercedes-Benz.",
  "footer_disc":"Endast dokumentation på referensnivå — ingen exploit-kod, inga payloads eller tredjepartsfirmware. Arbeta bara på hårdvara du äger.",
