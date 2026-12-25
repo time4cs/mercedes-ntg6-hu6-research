@@ -733,6 +733,7 @@ def footer(lang):
 </div>
 <hr class="sep"><p class="updated">{t(lang,'footer_disc')} {t(lang,'updated')} {TODAY}.</p>
 <p class="updated">{t(lang,'thanks')} u/cnnn_ · u/radeonorama</p>
+<p class="updated" style="font-size:11px;opacity:.6">Display headline font via <a href="https://www.onlinewebfonts.com" rel="nofollow">Web Fonts</a>.</p>
 </div></div></footer>"""
 
 def faq_jsonld(qas):
