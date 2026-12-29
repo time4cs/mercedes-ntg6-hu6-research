@@ -692,13 +692,15 @@ def step(n):    return f'<span class="ico num-ico" aria-hidden="true">{n}</span>
 
 def inner_top(lang, active, kind, slug, crumb, icons, eyebrow, h1, lede, below=""):
     """Header, breadcrumb and hero of an interior page; opens <main>."""
+    localized = lang not in ("uk", "ru", "zh") and any(c.isalpha() and not c.isascii() for c in h1)
+    title_class = "anim localized-title" if localized else "anim"
     avatars = "".join(f'<span class="av">{i}</span>' for i in icons)
     return f"""<div class="topbar">{header(lang,active,kind,slug)}</div>
 <main class="wrap" id="main" tabindex="-1">
 <nav class="crumb" aria-label="{a11y(lang,'crumb')}"><a href="{href(lang,'index')}">{t(lang,'nav_home')}</a> <span aria-hidden="true">›</span> <span aria-current="page">{crumb}</span></nav>
 <section class="phero">
   <div class="trust anim" style="--d:0.05s">{avatars}<span class="trust-pill">{eyebrow}</span></div>
-  <h1 class="anim" style="--d:0.12s">{h1}</h1>
+  <h1 class="{title_class}" style="--d:0.12s">{h1}</h1>
   {lede}
   {below}
 </section>"""
