@@ -63,3 +63,8 @@ for path in files:
     suffix = "" if path.parent == site else "." + path.parent.name
     json.loads((site / f"status{suffix}.json").read_text())
 print(f"Verified {len(pages)} pages and {len(files)} language inventories.")
+
+# The shared .bar class clips content to an 8px progress track.
+explorer_html = (site / "configuration-explorer.html").read_text(encoding="utf-8")
+assert 'class="explorer-row"' in explorer_html and 'class="bar"' not in explorer_html
+assert "className='bar result'" not in explorer_html

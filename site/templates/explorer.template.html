@@ -1,8 +1,8 @@
 <style>
 .explorer {color-scheme:dark;line-height:1.55;overflow-wrap:anywhere}
 .explorer section {margin:20px 0;min-width:0;scroll-margin-top:110px}
-.explorer .bar {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.explorer .bar>* {min-width:0;max-width:100%}
+.explorer .explorer-row {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.explorer .explorer-row>* {min-width:0;max-width:100%}
 .explorer h2 {margin:0;font-size:clamp(20px,3vw,26px)}
 .explorer p,.explorer details {margin:12px 0;color:#c5ccdd}
 .explorer a,.explorer summary,.explorer small,#scanStatus,.result code,tr[data-change=yes] {color:#8ce4d5}
@@ -43,19 +43,19 @@
 </style>
 <div class="explorer">
 <section class="glass pad" id="backup" aria-labelledby="archive-title">
-<div class="bar"><h2 id="archive-title">Backup Analyzer <small>v0.6</small></h2><button id="sample">Try sample archives</button></div>
+<div class="explorer-row"><h2 id="archive-title">Backup Analyzer <small>v0.6</small></h2><button id="sample">Try sample archives</button></div>
 <p>Compare authorized backups from the same head unit and software build. Select TAR, TGZ, ZIP, ELF or individual metadata files for one or both sides. Files stay in your browser.</p>
 <div class="compare-grid">
 <label><b>A · Reference</b><input id="archives" type="file" multiple></label>
 <label><b>B · Comparison</b><input id="archivesB" type="file" multiple></label>
 </div>
-<div class="bar"><button class="cta" id="compareFiles">Scan &amp; compare</button><button id="cancelScan" hidden>Stop</button><button id="forget">Clear all</button></div>
+<div class="explorer-row"><button class="cta" id="compareFiles">Scan &amp; compare</button><button id="cancelScan" hidden>Stop</button><button id="forget">Clear all</button></div>
 <div id="scanStatus" role="status">No files selected. You can also paste INI text below.</div>
 <div id="elf" style="scroll-margin-top:110px">
-<div class="bar"><h3>ELF Metadata Explorer</h3><span id="elfSource">Local only</span></div>
+<div class="explorer-row"><h3>ELF Metadata Explorer</h3><span id="elfSource">Local only</span></div>
 <p id="elfStatus" role="status">Choose an ELF file on either side or try the sample archives. Compare architecture, GNU Build ID and file fingerprints.</p>
 <div id="elfResults" hidden>
-<div class="bar"><label>Component <select id="elfSelect"></select></label><div><button id="elfJSON">Download JSON</button> <button id="elfCSV">Download CSV</button></div></div>
+<div class="explorer-row"><label>Component <select id="elfSelect"></select></label><div><button id="elfJSON">Download JSON</button> <button id="elfCSV">Download CSV</button></div></div>
 <div style="overflow:auto" tabindex="0" role="region" aria-label="ELF comparison">
 <table style="min-width:455px;table-layout:fixed;width:100%"><thead><tr><th>Property</th><th>A</th><th>B</th></tr></thead><tbody id="elfRows"></tbody></table>
 </div>
@@ -66,10 +66,10 @@
 <p>Select any standalone ELF up to 64 MiB. In archives the analyzer checks RemoteUI, libconn_carplay.so and files ending in .elf within the scan limits. A missing ID can also mean the note format is unsupported. <a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/backup-analyzer.md">Read the guide ↗</a></p></details>
 </div>
 <div id="metadata" style="scroll-margin-top:110px">
-<div class="bar"><h3>Firmware Metadata Explorer</h3><span id="metaSource">Local only</span></div>
+<div class="explorer-row"><h3>Firmware Metadata Explorer</h3><span id="metaSource">Local only</span></div>
 <p id="metaStatus" role="status">Choose an archive or manifest above, or try the synthetic sample. API 081 alone cannot identify FreshUp.</p>
 <div id="metaResults" hidden>
-<div class="bar"><label>Filter fields and packages <input id="metaQuery" type="search" autocomplete="off" placeholder="Build, FreshUp, library…"></label><button id="metaSave">Download presence report</button></div>
+<div class="explorer-row"><label>Filter fields and packages <input id="metaQuery" type="search" autocomplete="off" placeholder="Build, FreshUp, library…"></label><button id="metaSave">Download presence report</button></div>
 <p class="sub">Reports include field names, comparison status and package counts only. Raw values, file paths and package names stay on this page.</p>
 <div style="overflow:auto;max-height:420px" role="region" aria-label="Firmware metadata comparison" tabindex="0">
 <table style="min-width:490px"><thead><tr><th>Field or package</th><th>A</th><th>B</th><th>Observation</th></tr></thead><tbody id="metaRows"></tbody></table>
@@ -85,7 +85,7 @@
 <h3>Component comparison</h3>
 <div style="overflow:auto"><table style="min-width:420px"><thead><tr><th>Component</th><th>A</th><th>B</th><th>SHA-256</th></tr></thead><tbody id="components"></tbody></table></div>
 <p>Matched by file name. Check the paths below. Missing, duplicate or unreadable entries are unknown. A change alone cannot establish fullscreen activation.</p>
-<div class="bar"><button id="saveComponents">Download component summary</button><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/16" target="_blank" rel="noopener">Share observations in issue #16 ↗</a></div>
+<div class="explorer-row"><button id="saveComponents">Download component summary</button><a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/16" target="_blank" rel="noopener">Share observations in issue #16 ↗</a></div>
 <p>Only component names and comparison results are exported. Review before sharing.</p>
 </div>
 <div id="inventory"></div>
@@ -96,19 +96,19 @@
 </details>
 <a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/13">Share a reviewed HU6 API 081 comparison on GitHub ↗</a>
 </section>
-<div class="bar"><label>Platform <select id="platform"><option>Apple CarPlay</option><option>Android Auto</option></select></label>
+<div class="explorer-row"><label>Platform <select id="platform"><option>Apple CarPlay</option><option>Android Auto</option></select></label>
 <div><button id="demo">Synthetic example</button> <button id="reset">Clear</button></div></div>
 <p id="state" aria-live="polite"></p><p id="skip"></p>
 <div class="compare-grid">
 <section class="glass pad"><h2><b>A</b> &nbsp; Reference</h2><div style="overflow-wrap:anywhere;color:#80e3ce" id="sourcea"></div><input aria-label="File A" type="file" id="fa" accept=".ini,.txt"><textarea autocomplete="off" autocorrect="off" autocapitalize="off" id="a" aria-label="INI text A" rows="7" spellcheck="false" placeholder="Paste the reference configuration"></textarea></section>
 <section class="glass pad"><h2><b>B</b> &nbsp; Comparison</h2><div style="overflow-wrap:anywhere;color:#80e3ce" id="sourceb"></div><input aria-label="File B" type="file" id="fb" accept=".ini,.txt"><textarea autocomplete="off" autocorrect="off" autocapitalize="off" id="b" aria-label="INI text B" rows="7" spellcheck="false" placeholder="Paste the second configuration"></textarea></section></div>
 <p role="alert" id="err"></p>
-<section class="glass pad"><div class="bar"><h2>Estimated coverage</h2><a href="https://time4cs.github.io/mercedes-ntg6-hu6-research/projection-renderer.html">Try the Projection Renderer ↗</a><div><label>Panel <input type="number" id="pw" value="1920" min="1" max="8192"></label> × <input aria-label="Panel height" type="number" id="ph" min="1" max="8192" value="720"></div></div>
+<section class="glass pad"><div class="explorer-row"><h2>Estimated coverage</h2><a href="https://time4cs.github.io/mercedes-ntg6-hu6-research/projection-renderer.html">Try the Projection Renderer ↗</a><div><label>Panel <input type="number" id="pw" value="1920" min="1" max="8192"></label> × <input aria-label="Panel height" type="number" id="ph" min="1" max="8192" value="720"></div></div>
 <p>Choose a width and height pair from each file. The preview assumes a centered image at 1:1 scale. Hatching marks the remaining area.</p>
 <div class="compare-grid"><div><select id="sa" aria-label="Dimensions A"></select><figure><div class="panel"><div class="area"></div></div><figcaption></figcaption></figure></div>
 <div><select id="sb" aria-label="Dimensions B"></select><figure><div class="panel"><div class="area"></div></div><figcaption></figcaption></figure></div></div>
 </section>
-<section class="glass pad"><div class="bar"><h2 id="summary">Differences</h2><label><input id="only" type="checkbox" checked> Changes only</label></div>
+<section class="glass pad"><div class="explorer-row"><h2 id="summary">Differences</h2><label><input id="only" type="checkbox" checked> Changes only</label></div>
 <div style="overflow:auto"><table><thead><tr><th>Section / key</th><th>A</th><th>B</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
 <details><summary>What does the report include?</summary><p>The report includes numeric dimensions, density and pixel aspect ratio. It replaces section names with numbers and excludes filenames, comments, unknown keys and free text. Review it before sharing. Inputs must be UTF-8 or UTF-16 with a byte order mark for UTF-16, up to 1 MiB per file. Resolve repeated display keys in the same section before comparing.</p></details>
 <button id="export" class="cta">Download Markdown report</button>
@@ -404,7 +404,7 @@ async function scanFiles(files,sample=false,split=files.length){
       note.textContent=data.entries+' headers checked · '+data.found.length+' matching entries'+
         (data.skipped?' · '+data.skipped+' special entries skipped':'');
       for(const row of data.found){
-        const line=document.createElement('div');line.className='bar result';
+        const line=document.createElement('div');line.className='explorer-row result';
         const info=document.createElement('div'), path=document.createElement('code');
         path.textContent=row.path;
         info.append(path,document.createElement('br'),row.role+' · '+row.size.toLocaleString('en-US')+' bytes · '+row.status);
