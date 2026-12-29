@@ -11,7 +11,7 @@ button,select{border-radius:24px;padding:10px 15px;color:inherit;background:#202
 canvas{display:block;width:100%;aspect-ratio:8/3;object-fit:contain;touch-action:none;border-radius:12px;cursor:crosshair;outline:1px solid #ffffff20}canvas:fullscreen{height:100%;border-radius:0;background:#000}
 aside{justify-content:space-between;margin-top:18px}strong{font-size:1.2em;display:block}output{display:block;font:14px monospace;margin:14px 0}
 </style>
-<main><small>NTG6 / HU6 &nbsp; · &nbsp; OFFLINE LAB &nbsp; · &nbsp; 0.2</small>
+<main><small>NTG6 / HU6 &nbsp; · &nbsp; OFFLINE LAB &nbsp; · &nbsp; 0.3</small>
 <h1>Projection renderer · Dual Display</h1>
 <p>1920 × 720 reference panel · Local playback only. No CarPlay session or vehicle connection. API 081 unverified.</p>
 <section><!-- controls -->
@@ -21,15 +21,21 @@ aside{justify-content:space-between;margin-top:18px}strong{font-size:1.2em;displ
 .cockpit figcaption{font-size:14px;margin-bottom:10px;color:#becbe1}
 .cockpit #cluster{cursor:default;touch-action:auto}
 .cockpit:fullscreen{background:#050a12;align-content:center;padding:2vw}
-#route{accent-color:#79f6dc;max-width:100%;vertical-align:middle}
+[hidden]{display:none!important} #clusterStatus:empty{display:none} #clusterStatus{margin-bottom:14px} #route{accent-color:#79f6dc;max-width:100%;vertical-align:middle}
 @media(max-width:760px){.cockpit{grid-template-columns:1fr}}
 </style>
 <h2>W213 facelift · Dual Display</h2>
-<p>Two simulated 1920 × 720 surfaces. Move along the sample route while the center display stays on media or a test pattern.</p>
+<p>Two simulated 1920 × 720 surfaces. Play the 600 m route or open a separate local video on each screen. Choose a cluster layout to return to navigation.</p>
 <nav aria-label="Instrument cluster">
-<select id="clusterMode" aria-label="Cluster layout"><option value="dials">Map between dials</option><option value="wide">Wide map</option><option value="turn">Turn guidance</option></select>
-<label>Route progress <input type="range" min="0" max="100" value="25" id="route"></label>
+<button id="clusterOpen">Open cluster video</button>
+<input id="clusterFile" type="file" accept="video/*" hidden>
+<select id="clusterMode" aria-label="Cluster layout"><option value="dials">Map between dials</option><option value="wide">Wide map</option><option value="turn">Turn guidance</option><option value="custom" disabled>Local video</option></select>
+<button id="run">Play route</button>
+<select id="clusterScale" aria-label="Cluster video scaling" hidden><option value="fit">Fit</option><option value="crop">Fill · crop</option><option value="stretch">Stretch</option></select>
+<button id="clusterPlay" aria-label="Toggle cluster playback" hidden>Pause</button>
+<label id="routeControl">Route progress <input type="range" min="0" max="100" value="0" step="0.01" id="route"></label>
 <button id="both">Fullscreen pair</button></nav>
+<output id="clusterStatus" role="status"></output>
 <div class="cockpit" id="pair">
 <figure><figcaption>01 · Instrument cluster</figcaption><canvas id="cluster" width="1920" height="720" aria-label="Simulated route"></canvas></figure>
 <figure><figcaption>02 · Center display</figcaption><canvas id="panel" width="1920" height="720" aria-label="Projection test surface"></canvas></figure>
@@ -38,7 +44,7 @@ aside{justify-content:space-between;margin-top:18px}strong{font-size:1.2em;displ
 <nav aria-label="Preview controls"><button id="open">Open image or video</button><input id="file" type="file" accept="image/png,image/jpeg,image/webp,video/*" hidden>
 <select id="demo" aria-label="Center source"><option value="media">Media demo · silent</option><option value="1920,720">1920 × 720 · target</option><option value="1280,720">1280 × 720 · stream</option><option value="1280,708">1280 × 708 · window model</option><option value="custom" disabled>Local media</option></select>
 <select id="mode" aria-label="Scaling"><option value="fit">Fit · preserve shape</option><option value="crop">Fill · crop</option><option value="stretch">Stretch · distort</option></select>
-<button id="play" hidden>Pause</button><button id="full">Fullscreen center</button></nav>
+<button id="play" aria-label="Toggle center playback" hidden>Pause</button><button id="full">Fullscreen center</button></nav>
 
 <aside id="stats"></aside><p id="note" role="status"></p><output id="point">Tap the preview to check source coordinates.</output><!-- /controls --></section>
 <p>The circles expose distortion. Edge markers reveal cropping. Native means the input dimensions match the panel, regardless of how the original image was produced.</p></main>
@@ -46,9 +52,9 @@ aside{justify-content:space-between;margin-top:18px}strong{font-size:1.2em;displ
 <script>
 'use strict';
 const by=id=>document.getElementById(id),panel=by('panel'),demo=by('demo'),mode=by('mode'),play=by('play');
-let src,transform,url,raf;
+let src,transform,url;
 function clear(){
- cancelAnimationFrame(raf);if(src instanceof HTMLVideoElement){src.pause();src.removeAttribute('src');src.load()}
+ centerPlayer.stop();
  if(url)URL.revokeObjectURL(url);url=null;src=null;transform=null;play.hidden=true;
  panel.getContext('2d').clearRect(0,0,1920,720);by('stats').replaceChildren();by('point').textContent='Tap the preview to check source coordinates.';
 }
@@ -76,33 +82,123 @@ function pattern(){
  c.font='28px monospace';for(const y of [56,h-36])c.fillText('EDGE   /   SYNTHETIC TEST PATTERN',w/2,y);render()
 }
 demo.onchange=pattern;mode.onchange=()=>{by('point').textContent='Tap the preview to check source coordinates.';render()};by('open').onclick=()=>by('file').click();
+// One decoder, object URL and scheduled paint per surface.
+function videoPlayer(button,draw,status){
+  let video,objectURL,ticket;
+  function cancel(){
+    if(video?.cancelVideoFrameCallback)video.cancelVideoFrameCallback(ticket);
+    else cancelAnimationFrame(ticket);
+  }
+  function stop(){
+    cancel();
+    if(video){
+      const old=video;video=null;
+      old.pause();old.removeAttribute('src');old.load();
+      URL.revokeObjectURL(objectURL);
+    }
+    button.hidden=true;
+  }
+  function resume(){
+    const current=video;
+    current.play().catch(()=>{if(current===video)button.textContent='Play'});
+  }
+  button.onclick=()=>video.paused?resume():video.pause();
+  function load(file,failed){
+    stop();
+    const v=video=document.createElement('video');
+    v.playsInline=true;v.muted=true;v.loop=true;
+    function frame(){
+      if(v!==video||v.paused)return;
+      if(v.readyState>=2)draw(v);
+      ticket=v.requestVideoFrameCallback?v.requestVideoFrameCallback(frame):requestAnimationFrame(frame);
+    }
+    v.onloadeddata=()=>{
+      if(v!==video)return;
+      status.textContent=v.videoWidth+' × '+v.videoHeight+' · silent loop';
+      draw(v);button.hidden=false;button.textContent='Play';resume();
+    };
+    v.onplay=()=>{if(v===video){button.textContent='Pause';cancel();frame()}};
+    v.onpause=()=>{if(v===video){cancel();button.textContent='Play'}};
+    v.onerror=()=>{
+      if(v!==video)return;
+      stop();failed();status.textContent='Unsupported video. Choose another file.';
+    };
+    v.src=objectURL=URL.createObjectURL(file);
+  }
+  return {load,stop,repaint(){if(video?.readyState>=2)draw(video)}};
+}
+const centerPlayer=videoPlayer(play,v=>{
+  if(src!==v||transform?.w!==v.videoWidth||transform?.h!==v.videoHeight){src=v;render()}
+  else transform=Projection.draw(panel,v,mode.value);
+},by('note'));
 by('file').onchange=e=>{
- const file=e.target.files[0];if(!file)return;e.target.value='';clear();demo.value='custom';by('note').textContent='Loading…';
- const video=file.type.startsWith('video/'), media=src=video?document.createElement('video'):new Image();
- media.onerror=()=>{if(src===media){clear();by('note').textContent='Unsupported media. Choose another file or a test pattern.'}};
- if(video){
- media.playsInline=true;media.muted=true;media.loop=true;
- media.onloadeddata=()=>{if(media!==src)return;render();play.hidden=false;play.textContent='Play';media.play().catch(()=>{})};
- media.onplay=()=>{if(media!==src)return;play.textContent='Pause';cancelAnimationFrame(raf);
- function frame(){if(src!==media||media.paused)return;if(media.readyState>=2){if(transform?.w!==media.videoWidth||transform?.h!==media.videoHeight)render();else transform=Projection.draw(panel,media,mode.value)}raf=requestAnimationFrame(frame)}frame()};
- media.onpause=()=>{if(media===src)play.textContent='Play'}
- }else media.onload=()=>{if(media===src)render()};
- media.src=url=URL.createObjectURL(file)
+  const file=e.target.files[0];if(!file)return;
+  e.target.value='';clear();demo.value='custom';by('note').textContent='Loading…';
+  if(file.type.startsWith('video/')){
+    centerPlayer.load(file,clear);
+    return;
+  }
+  const media=src=new Image();
+  media.onerror=()=>{if(src===media){clear();by('note').textContent='Unsupported image. Choose another file.'}};
+  media.onload=()=>{if(media===src)render()};
+  media.src=url=URL.createObjectURL(file);
 };
-play.onclick=()=>src.paused?src.play():src.pause();
 by('full').onclick=async()=>{try{await panel.requestFullscreen()}catch{by('note').textContent='Browser fullscreen unavailable.'}};
 panel.onpointerdown=e=>{
  if(!transform)return;const r=panel.getBoundingClientRect(),s=Math.min(r.width/1920,r.height/720);
  const px=(e.clientX-r.left-r.width/2)/s+960,py=(e.clientY-r.top-r.height/2)/s+360;
  const hit=transform.touch(px,py);by('point').textContent=hit?'Panel '+Math.floor(px)+', '+Math.floor(py)+' → Source '+Math.floor(hit.x)+', '+Math.floor(hit.y):'Outside image · input ignored'
 };
+const layout=by('clusterMode'),route=by('route'),run=by('run'),cluster=by('cluster');
+const clusterPlayer=videoPlayer(by('clusterPlay'),v=>{
+  Projection.draw(cluster,v,by('clusterScale').value);
+},by('clusterStatus'));
+let timer,startTime,lastPaint;
 function drawCluster(){
- const step=Number(by('route').value);
- const layout=by('clusterMode');
- Dual.cluster(by('cluster'),layout.value,step);
- by('cluster').ariaLabel=layout.selectedOptions[0].text+' · turn right in '+(400-step*3)+' m';
+  const step=Number(route.value);
+  Dual.cluster(cluster,layout.value,step);
+  const p=Dual.position(step);
+  cluster.ariaLabel=layout.selectedOptions[0].text+' · '+p.street+' · '+p.remaining+' m';
 }
-by('clusterMode').onchange=by('route').oninput=drawCluster;
+function pauseRoute(){
+  cancelAnimationFrame(timer);timer=null;
+  run.textContent=Number(route.value)>=100?'Replay route':'Play route';
+}
+function animate(now){
+  if(now-lastPaint>=1000/30){
+    route.value=Math.min(100,(now-startTime)/450);
+    drawCluster();lastPaint=now;
+  }
+  if(Number(route.value)>=100)pauseRoute();
+  else timer=requestAnimationFrame(animate);
+}
+run.onclick=()=>{
+  if(timer!=null){pauseRoute();return}
+  if(Number(route.value)>=100)route.value=0;
+  startTime=performance.now()-Number(route.value)*450;lastPaint=0;
+  run.textContent='Pause route';timer=requestAnimationFrame(animate);
+};
+route.oninput=()=>{pauseRoute();drawCluster()};
+function selectCluster(local){
+  by('routeControl').hidden=run.hidden=local;
+  by('clusterScale').hidden=!local;
+  by('clusterStatus').textContent='';
+  if(local){
+    pauseRoute();layout.value='custom';cluster.ariaLabel='Local cluster video';
+    cluster.getContext('2d').clearRect(0,0,1920,720);
+  }else{
+    clusterPlayer.stop();drawCluster();
+  }
+}
+layout.onchange=()=>selectCluster(false);
+by('clusterScale').onchange=()=>clusterPlayer.repaint();
+by('clusterOpen').onclick=()=>by('clusterFile').click();
+by('clusterFile').onchange=e=>{
+  const file=e.target.files[0];if(!file)return;
+  e.target.value='';selectCluster(true);
+  by('clusterStatus').textContent='Loading…';
+  clusterPlayer.load(file,()=>{layout.value='dials';selectCluster(false)});
+};
 by('both').onclick=async()=>{try{await by('pair').requestFullscreen()}catch{by('note').textContent='Browser fullscreen unavailable.'}};
 drawCluster();
 pattern()

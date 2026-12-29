@@ -1,10 +1,14 @@
-# HU6 Projection Renderer 0.2 · Dual Display (MIT)
+# HU6 Projection Renderer 0.3 · Dual Display (MIT)
 
 Open index.html locally in Chrome or Edge. No server, npm installation or network connection is required. Try the test pattern, or open a locally authorized PNG, JPEG, WebP or browser-supported video. Video playback is silent. Press Escape to leave fullscreen. Tap in the normal preview to see the mapping. Media stays in memory.
 
 ## W213 facelift preview
 
-Move the route slider and switch between dials, a wide map and turn guidance. The center display keeps its own source. Choose a test pattern for geometry checks or load local media. Fullscreen pair shows both panels together. All route and instrument data is simulated. Both 1920 × 720 canvases are design assumptions. See the [display report](https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/display-architecture.md#w213-facelift-dual-display).
+Play the 45-second route or move the route slider and switch between dials, a wide map and turn guidance. The center display keeps its own source. Choose a test pattern for geometry checks or load local media. Fullscreen pair shows both panels together. All route and instrument data is simulated. Both 1920 × 720 canvases are design assumptions. See the [display report](https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/display-architecture.md#w213-facelift-dual-display).
+
+## Two local videos
+
+Choose Open cluster video, then Open image or video on the center display. Each silent loop has its own decoder, pause button and scaling mode. Switching to a route layout releases the cluster video. Selecting a test pattern releases the center video. Codec availability and smooth simultaneous playback depend on the browser and device.
 
 ## Scope
 

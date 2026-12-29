@@ -27,3 +27,11 @@ for(const [w,h] of [[1280,708],[1280,720],[1920,720],[960,540],[720,1280]]){
  if(mode!=='stretch')assert.equal(t.sx,t.sy);
  }}
 console.log('Projection tests passed')
+const {position}=require('./dual.js');
+for(const [step,x,y] of [[0,0,0],[30,0,-180],[60,140,-220],[80,140,-340],[100,260,-340]]){
+ const p=position(step);
+ assert.equal(p.x,x);assert.equal(p.y,y);
+}
+assert.equal(position(100).remaining,0);
+assert.equal(position(30).east,true);
+assert.equal(position(60).east,false);

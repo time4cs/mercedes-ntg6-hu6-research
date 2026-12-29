@@ -1234,16 +1234,16 @@ def page_renderer():
     scripts = offline.split("<!-- scripts -->",1)[1].split("<!-- /scripts -->",1)[0]
     shutil.copyfile(source / "dual.js", OUT / "dual.js")
     shutil.copyfile(source / "projection.js", OUT / "projection.js")
-    with zipfile.ZipFile(OUT / "hu6-projection-v0.2.zip", "w", zipfile.ZIP_DEFLATED) as archive:
+    with zipfile.ZipFile(OUT / "hu6-projection-v0.3.zip", "w", zipfile.ZIP_DEFLATED) as archive:
         for name in ("index.html","projection.js","dual.js","test.cjs","README.md","LICENSE"):
             archive.write(source / name, name)
     title = "HU6 Projection Renderer"
-    desc = "Explore the W213 facelift cockpit. Compare three cluster layouts while playing local media on the center display."
-    top = head("en",title+" v0.2 · NTG6",desc,"HU6, MBUX, projection, viewport",absurl("en","renderer"),"renderer")
+    desc = "Explore the W213 facelift cockpit. Follow animated guidance or play two independent local videos."
+    top = head("en",title+" v0.3 · NTG6",desc,"HU6, MBUX, projection, viewport",absurl("en","renderer"),"renderer")
     policy = LOCAL_POLICY.replace("connect-src", "media-src blob:; img-src blob:; connect-src")
     top = top.replace("<head>", "<head>\n"+policy)
     hero = inner_top("en","renderer","renderer",None,title,[icon("display"),icon("expand")],
-        "Offline lab · Dual Display v0.2",title,f'<p class="lede">{desc}</p>',
+        "Offline lab · Dual Display v0.3",title,f'<p class="lede">{desc}</p>',
         '<p class="updated">Browser preview only · No vehicle connection or CarPlay session · API 081 unverified</p>')
     return [top,hero,f"""
 <section class="glass pad renderer" aria-label="Projection preview">
@@ -1251,7 +1251,7 @@ def page_renderer():
 <p class="sub after">Media stays in this tab. Videos play silently. Tap the preview to map a point back to the source. Press Escape to leave fullscreen.</p>
 </section>
 <section class="glass pad"><h2>What can two screens show?</h2>
-<p class="sub">Apple and Google document secondary navigation views. In this simulator, the cluster follows a synthetic route while the center display plays local media. W213 API 081 compatibility remains unverified.</p>
+<p class="sub">Apple and Google document secondary navigation views. In this simulator, each display can play its own local video. The animated route uses synthetic map data. W213 API 081 compatibility remains unverified.</p>
 <p class="more"><a href="{REPO}/blob/main/research/display-architecture.md#w213-facelift-dual-display">Dual Display report and test procedure ↗</a></p></section>
 <section class="glass pad"><h2>Read the test pattern</h2>
 <div class="grid c3">
@@ -1262,7 +1262,7 @@ def page_renderer():
 <p class="sub after">The 1280 × 708 preset models a reported visible window. The 1280 × 720 preset models a stream. Matching panel dimensions alone cannot establish extra map coverage.</p></section>
 <section class="glass pad"><h2>Run locally or inspect the source</h2>
 <p class="sub">Download the MIT-licensed viewer, extract the ZIP and open index.html. The kit includes geometry tests and requires no installation for playback.</p>
-<div class="btns"><a class="cta" href="hu6-projection-v0.2.zip" download>Download v0.2</a>
+<div class="btns"><a class="cta" href="hu6-projection-v0.3.zip" download>Download v0.3</a>
 <a class="cta ghost" href="{REPO}/tree/main/tools/projection">Source on GitHub ↗</a>
 <a class="cta ghost" href="archive-review.html">HU6 evidence</a></div></section>
 </main>""",footer("en"),page_end(extra=scripts)]
