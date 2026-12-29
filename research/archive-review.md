@@ -8,6 +8,10 @@ A local review of ntg6_full_package.zip found 38 entries with 37 distinct conten
 
 The inventory below describes the supplied files in archive order. Sizes refer to uncompressed bytes. This review does not reproduce code, conversation text, private identifiers or raw attachments. The project’s MIT tools are separate from the contributed material. No supplied code was executed for this review.
 
+The contributor clarified that they reconstructed the package from an archived discussion and did not develop or test it on their own hardware. They reported that the SoftwareVersion contents were unavailable in both the thread and the BR_167 diagnostic record. The exact RL_NTG6 and E_STAND remain unknown. The transcript and the verification report repeat a RemoteUI identifier and size. Both derive from the same material. No original ELF was available to measure those values independently.
+
+The Google Drive copy matched the repository ZIP byte for byte. Both files measured 2,428,089 bytes with SHA-256 97782aef77661683740cfd569cfafb52ea5c4c795f5ed145f23b33add21e4778. This establishes that the two copies examined were identical. It provides no independent evidence of installation or compatibility.
+
 ## Credits and provenance
 
 - **Radu Motspan (Kaspersky)** discovered [CVE-2023-34404](https://github.com/klsecservices/Advisories/blob/master/K-Mercedes-Benz-2023-009.md), according to Kaspersky advisory K-Mercedes-Benz-2023-009. The advisory names NetworkService. It does not document a fullscreen change or validate an API 081 build.

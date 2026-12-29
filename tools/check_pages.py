@@ -52,7 +52,7 @@ while queue:
             if tag == "a":
                 queue.append(dest)
 assert seen == pages.keys(), pages.keys() - seen
-assert {"backup","metadata","metaRows","metaSave"} <= pages["configuration-explorer.html"].ids
+assert {"backup","elf","elfSelect","elfRows","elfCSV","elfJSON","metadata","metaRows","metaSave"} <= pages["configuration-explorer.html"].ids
 assert {"inventory", "evidence", "credits", "fileQuery", "fileType"} <= pages["archive-review.html"].ids
 assert {"run", "clusterFile", "clusterPlay", "clusterScale", "cluster", "clusterMode", "both", "pair", "route", "panel", "mode", "demo", "stats", "full"} <= pages["projection-renderer.html"].ids
 files = list(site.rglob("llms.txt"))

@@ -34,23 +34,37 @@
 #state {color:#ffd58b}
 #err {color:#ffb09f}
 @media(max-width:740px){.explorer .compare-grid{grid-template-columns:1fr}}
-#metadata{margin:22px 0;padding:18px;border:1px solid var(--panel-brd);background:var(--tile);border-radius:18px}
-#metaSource,#metaCount{color:var(--good);font-size:14px}
-#metaRows td{vertical-align:top;max-width:260px;overflow-wrap:anywhere}
+#metadata,#elf{margin:22px 0;padding:18px;border:1px solid var(--panel-brd);background:var(--tile);border-radius:18px}
+#elfSource,#metaSource,#metaCount{color:var(--good);font-size:14px}
+#metaRows td,#elfRows td{vertical-align:top;max-width:260px;overflow-wrap:anywhere}
 #metaRows small{color:var(--body);font-size:11px}
-#metadata th{position:sticky;top:0;background:#131622}
-#metadata h3{margin:0;font-size:20px}
+#metadata th,#elf th{position:sticky;top:0;background:#131622}
+#metadata h3,#elf h3{margin:0;font-size:20px}
 </style>
 <div class="explorer">
 <section class="glass pad" id="backup" aria-labelledby="archive-title">
-<div class="bar"><h2 id="archive-title">Backup Analyzer <small>v0.5</small></h2><button id="sample">Try sample archives</button></div>
-<p>Compare authorized backups from the same head unit and software build. Select TAR, TGZ, ZIP or individual metadata files for one or both sides. Files stay in your browser.</p>
+<div class="bar"><h2 id="archive-title">Backup Analyzer <small>v0.6</small></h2><button id="sample">Try sample archives</button></div>
+<p>Compare authorized backups from the same head unit and software build. Select TAR, TGZ, ZIP, ELF or individual metadata files for one or both sides. Files stay in your browser.</p>
 <div class="compare-grid">
 <label><b>A · Reference</b><input id="archives" type="file" multiple></label>
 <label><b>B · Comparison</b><input id="archivesB" type="file" multiple></label>
 </div>
 <div class="bar"><button class="cta" id="compareFiles">Scan &amp; compare</button><button id="cancelScan" hidden>Stop</button><button id="forget">Clear all</button></div>
 <div id="scanStatus" role="status">No files selected. You can also paste INI text below.</div>
+<div id="elf" style="scroll-margin-top:110px">
+<div class="bar"><h3>ELF Metadata Explorer</h3><span id="elfSource">Local only</span></div>
+<p id="elfStatus" role="status">Choose an ELF file on either side or try the sample archives. Compare architecture, GNU Build ID and file fingerprints.</p>
+<div id="elfResults" hidden>
+<div class="bar"><label>Component <select id="elfSelect"></select></label><div><button id="elfJSON">Download JSON</button> <button id="elfCSV">Download CSV</button></div></div>
+<div style="overflow:auto" tabindex="0" role="region" aria-label="ELF comparison">
+<table style="min-width:455px;table-layout:fixed;width:100%"><thead><tr><th>Property</th><th>A</th><th>B</th></tr></thead><tbody id="elfRows"></tbody></table>
+</div>
+<p>Exports include both sides of the selected component, full IDs and hashes. Names and paths stay local. Review fingerprints before sharing.</p>
+</div>
+<details><summary>How to read these results</summary>
+<p>Files are grouped by basename. Matching Build IDs can survive changes to file contents. Compare SHA-256 separately. Neither field identifies the vehicle software release on its own.</p>
+<p>Select any standalone ELF up to 64 MiB. In archives the analyzer checks RemoteUI, libconn_carplay.so and files ending in .elf within the scan limits. A missing ID can also mean the note format is unsupported. <a href="https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/backup-analyzer.md">Read the guide ↗</a></p></details>
+</div>
 <div id="metadata" style="scroll-margin-top:110px">
 <div class="bar"><h3>Firmware Metadata Explorer</h3><span id="metaSource">Local only</span></div>
 <p id="metaStatus" role="status">Choose an archive or manifest above, or try the synthetic sample. API 081 alone cannot identify FreshUp.</p>
@@ -286,7 +300,53 @@ function showMetadata(sides,sample,failed){
   };
   el('metaResults').hidden=false;
 }
+function resetElf(){
+  el('elfRows').replaceChildren();el('elfSelect').replaceChildren();
+  el('elfSelect').onchange=el('elfCSV').onclick=el('elfJSON').onclick=null;
+  el('elfResults').hidden=true;el('elfSource').textContent='Local only';
+  el('elfStatus').textContent='Choose standalone ELF files or archives above.';
+}
+function showElf(sides,sample,failed){
+  const status=el('elfStatus'),select=el('elfSelect');
+  if(failed){status.textContent='Scan incomplete. ELF comparison withheld.';return}
+  const keys=[...new Set(sides.flat().filter(r=>r.elf).map(r=>r.name))];
+  if(!keys.length){status.textContent='No ELF header detected in the files inspected.';return}
+  el('elfSource').textContent=sample?'Synthetic example':'Local only';
+  for(const name of keys)select.add(new Option(name,name));
+  const fields={side:'Side',state:'Read status',architecture:'Architecture',bits:'Class (bits)',order:'Byte order',size:'Bytes',buildId:'GNU Build ID',sha256:'SHA-256'};
+  function update(){
+    const data=sides.map((rows,i)=>{
+      const matches=rows.filter(r=>r.name===select.value),side=i?'B':'A';
+      if(matches.length!==1)return {side,state:matches.length?'Multiple matches':'Missing'};
+      const row=matches[0];
+      return {side,size:row.size,sha256:row.hash,...(row.elf||{state:'No ELF data'})};
+    });
+    const [a,b]=data;
+    status.textContent=a.sha256&&b.sha256?
+      (a.sha256===b.sha256?'Identical SHA-256 fingerprints.':'Different SHA-256 fingerprints.'):'Select one readable file per side with the same basename to compare.';
+    el('elfRows').replaceChildren();
+    for(const [key,title] of Object.entries(fields)){
+      if(key==='side')continue;
+      const tr=el('elfRows').insertRow();
+      for(const value of [title,a[key],b[key]])tr.insertCell().textContent=value??'—';
+      if(a[key]!=null&&b[key]!=null&&a[key]!==b[key])tr.dataset.change='yes';
+    }
+    function download(format){
+      const keys=Object.keys(fields);
+      const source=sample?'synthetic':'local';
+      // All CSV fields are controlled labels, numeric values or hexadecimal strings.
+      const content=format==='json'?JSON.stringify({source,records:data},null,2):
+        ['source,'+keys.join(','),...data.map(row=>[source,...keys.map(k=>row[k])].join(','))].join('\r\n');
+      const link=document.createElement('a');
+      link.href=URL.createObjectURL(new Blob([content],{type:format==='json'?'application/json':'text/csv'}));
+      link.download='elf-'+source+'.'+format;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+    }
+    el('elfCSV').onclick=()=>download('csv');el('elfJSON').onclick=()=>download('json');
+  }
+  select.onchange=update;el('elfResults').hidden=false;update();
+}
 function clearComparison(){
+  resetElf();
   resetMetadata();
   el('comparison').hidden=true;
   el('components').replaceChildren();
@@ -369,6 +429,7 @@ async function scanFiles(files,sample=false,split=files.length){
   const hasComponents=sides.some(side=>side.some(row=>!row.manifest));
   status.textContent=(sample?'Synthetic example · ':'')+count+' matches across '+files.length+' files. '+
     (failed?failed+' incomplete. ':'')+(hasIni?'Use Load A and Load B for matching INI files.':count?'Review the local results below.':'No target names found in completed scans.');
+  showElf(sides,sample,failed);
   showMetadata(sides,sample,failed);
   if(!failed && hasComponents && split && split<files.length)showComparison(sides,sample);
   if(failed)status.textContent+=' Comparison withheld because a scan failed.';
@@ -393,7 +454,7 @@ el('sample').onclick=async()=>{
   el('scanStatus').textContent='Preparing synthetic archives…';
   const files=samples.map((ini,i)=>{
     function entry(path,value){
-    const bytes=new TextEncoder().encode(value);
+    const bytes=value instanceof Uint8Array?value:new TextEncoder().encode(value);
     const h=new Uint8Array(512);
     const put=(pos,s)=>h.set(new TextEncoder().encode(s),pos);
     put(0,path);
@@ -403,10 +464,16 @@ el('sample').onclick=async()=>{
     put(148,h.reduce((a,b)=>a+b,0).toString(8).padStart(6,'0')+'\0 ');
     return [h,bytes,new Uint8Array(512-bytes.length)];
     }
+    // Synthetic ELF64 header with one PT_NOTE and no executable payload.
+    const demo=new Uint8Array(156),d=new DataView(demo.buffer);
+    demo.set([127,69,76,70,2,1,1]);
+    for(const [at,n] of [[16,3],[18,183],[52,64],[54,56],[56,1]])d.setUint16(at,n,true);
+    for(const [at,n] of [[20,1],[32,64],[64,4],[72,120],[96,36],[104,36],[120,4],[124,20],[128,3]])d.setUint32(at,n,true);
+    demo.set([71,78,85,0],132);demo.fill(0x11+i,136);
     return new File([...entry('var/opt/remoteui/configuration/CarPlay/carplay25.ini',ini),
       ...entry('etc/firmware.json',JSON.stringify({apiLevel:'081',buildId:'DEMO-01',buildDate:'2026-01-15',manufacturer:'Example',region:'ECE'})),
       ...entry('etc/sbom.json',JSON.stringify({bomFormat:'CycloneDX',components:[{name:'example-display',version:i?'1.1':'1.0',licenses:[{license:{id:'MIT'}}]}]})),
-      ...entry('opt/remoteui/bin/RemoteUI','fixture-'+i),
+      ...entry('opt/remoteui/bin/RemoteUI',demo),
       ...entry('opt/remoteui/lib/libconn_carplay.so','same fixture'),new Uint8Array(1024)],i?'sample-B.tar':'sample-A.tar');
   });
   await scanFiles(files,true,1);

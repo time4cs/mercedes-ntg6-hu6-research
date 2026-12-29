@@ -1,6 +1,16 @@
-# Backup Analyzer v0.5
+# Backup Analyzer v0.6
 
 [Open the analyzer](https://time4cs.github.io/mercedes-ntg6-hu6-research/configuration-explorer.html#backup). Use **Try sample archives**, then **Load A** on the first result and **Load B** on the second. The example uses fabricated INI data. On a 1920 × 720 panel the two rectangles cover 65.6% and 100% of the area. A larger rectangle does not establish that more content is visible.
+
+## ELF Metadata Explorer
+
+[Open ELF Metadata Explorer](https://time4cs.github.io/mercedes-ntg6-hu6-research/configuration-explorer.html#elf). Select standalone ELF files or backups in A and B. Use **Scan & compare**, then choose a component. The example uses fabricated ELF headers with no executable payload. The viewer reads metadata without loading code for execution.
+
+Standalone ELF files can have any name. Archive scanning is limited to RemoteUI, libconn_carplay.so and .elf entries. Limits are 64 MiB per binary and 128 MiB of hashed input per archive including INI files. ELF32 and ELF64 in either byte order are supported. The parser checks standard program and section note tables for four-byte-aligned GNU Build IDs. Extended numbering, compressed sections and unusual note layouts may leave IDs unknown. Multiple distinct IDs are flagged. The reader limits table entries and note counts to 16,384 each and note data to 4 MiB.
+
+Comparison uses case-insensitive basenames. Duplicate matches remain unresolved. The SHA-256 covers the entire file. A Build ID can remain unchanged after editing. Neither value establishes E_STAND, provenance or compatibility without independent records. See the [archive review](archive-review.md#what-the-archive-establishes).
+
+**Download JSON** and **Download CSV** include the selected component's metadata for both sides, including full fingerprints. File names, paths and binary contents are excluded. Review exports before sharing.
 
 ## Firmware Metadata Explorer
 

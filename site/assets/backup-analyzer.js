@@ -74,6 +74,56 @@ const BackupAnalyzer = (() => {
     }
     return rows;
   }
+  // Inventory only. Read ELF header and bounded GNU note records, never executable code.
+  const isElf=b=>b[0]===127 && b[1]===69 && b[2]===76 && b[3]===70;
+  function elf(bytes){
+    if(!isElf(bytes))return null;
+    const invalid={state:'Invalid or unsupported ELF'};
+    try {
+      const wide=bytes[4]===2, le=bytes[5]===1;
+      const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+      const u16=i=>view.getUint16(i,le),u32=i=>view.getUint32(i,le);
+      const word=i=>wide?Number(view.getBigUint64(i,le)):u32(i);
+      if(![1,2].includes(bytes[4])||![1,2].includes(bytes[5])||bytes[6]!==1||
+          u32(20)!==1||u16(wide?52:40)!==(wide?64:52))return invalid;
+      const machine=u16(18);
+      const architecture=({3:'x86',8:'MIPS',20:'PowerPC',21:'PowerPC64',40:'ARM',
+        62:'x86-64',183:'AArch64',243:'RISC-V'})[machine]||'Machine '+machine;
+      const ids=new Set();
+      let budget=4194304,records=0;
+      const align=n=>Math.ceil(n/4)*4;
+      function notes(pos,length){
+        if(pos+length>bytes.length||(budget-=length)<0)throw Error();
+        const end=pos+length;
+        while(pos+12<=end){
+          if(++records>16384)throw Error();
+          const namesz=u32(pos),size=u32(pos+4),kind=u32(pos+8);
+          pos+=12;
+          const desc=pos+align(namesz),next=desc+align(size);
+          if(next>end)throw Error();
+          if(kind===3&&namesz===4&&u32(pos)===(le?0x00554e47:0x474e5500)){
+            if(!size||size>128)throw Error();
+            ids.add(Array.from(bytes.subarray(desc,desc+size),b=>b.toString(16).padStart(2,'0')).join(''));
+          }
+          pos=next;
+        }
+      }
+      function table(start,stride,count,program){
+        if(!count)return;
+        if(!start||count>16384||stride<(program?(wide?56:32):(wide?64:40))||
+            start+stride*count>bytes.length)throw Error();
+        for(let i=0;i<count;i++){
+          const base=start+i*stride;
+          if(program&&u32(base)===4)notes(word(base+(wide?8:4)),word(base+(wide?32:16)));
+          if(!program&&u32(base+4)===7)notes(word(base+(wide?24:16)),word(base+(wide?32:20)));
+        }
+      }
+      table(word(wide?32:28),u16(wide?54:42),u16(wide?56:44),true);
+      table(word(wide?40:32),u16(wide?58:46),u16(wide?60:48),false);
+      return {architecture,bits:wide?64:32,order:le?'Little':'Big',
+        buildId:ids.size===1?[...ids][0]:null,state:ids.size>1?'Multiple IDs':ids.size?'Recorded':'No ID read'};
+    } catch {return invalid}
+  }
   function identify(raw) {
     const path = raw.replaceAll('\\', '/').replace(/^(\.\/)+/, '');
     if (/^\/|^[A-Za-z]:|[\x00-\x1f\x7f]|[\u202a-\u202e]/.test(path) ||
@@ -81,6 +131,7 @@ const BackupAnalyzer = (() => {
     const name = path.split('/').pop().toLowerCase();
     if (metadataName.test(name)) return {path,name,role:"Metadata",manifest:true};
     if (targets.has(name)) return {path, name, role:targets.get(name)};
+    if(name.endsWith('.elf'))return {path,name,role:'ELF candidate'};
   }
   function text(bytes) {
     const encoding = bytes[0]===255 && bytes[1]===254 ? 'utf-16le' :
@@ -137,8 +188,8 @@ const BackupAnalyzer = (() => {
       check(++entries <= 250000, 'More than 250,000 entries.');
       if (entries % 500 === 0) progress(entries);
     }
-    async function collect(raw, size, regular, getBytes) {
-      const match = identify(raw);
+    async function collect(raw, size, regular, getBytes, direct=false) {
+      const match = direct ? {path:raw,name:raw.toLowerCase(),role:'ELF file'} : identify(raw);
       if (!match) return;
       check(found.length < 200, 'Too many matching entries.');
       const row = {...match, size, status:regular ? 'Listed' : 'Link or special entry'};
@@ -155,12 +206,13 @@ const BackupAnalyzer = (() => {
           check(metadataRows<=1000,'Too many metadata rows in archive.');
         }
       } else if (regular) {
-        const ini = row.name.endsWith('.ini');
+        const ini = !direct && row.name.endsWith('.ini');
         if (!size || size > (ini ? 1 : 64)*MiB || hashed+size > 128*MiB)
           row.status='Empty or over size limit';
         else {
           const bytes = await getBytes();
           hashed += size;
+          if(!ini)row.elf=elf(bytes);
           signal.throwIfAborted();
           if (globalThis.crypto?.subtle) {
             const digest = await crypto.subtle.digest('SHA-256',bytes);
@@ -181,6 +233,11 @@ const BackupAnalyzer = (() => {
       check(start >= 0 && length >= 0 && start+length <= file.size);
       return new Uint8Array(await file.slice(start, start+length).arrayBuffer());
     };
+    if(file.size>=4 && isElf(await slice(0,4))){
+      check(file.size<=64*MiB,'Select an ELF file up to 64 MiB.');
+      await collect(file.name||'local.elf',file.size,true,()=>slice(0,file.size),true);
+      return {found,entries:1,skipped};
+    }
     if(file.name && metadataName.test(file.name)){
       await collect(file.name,file.size,true,()=>slice(0,file.size));
       return {found,entries:1,skipped};
@@ -281,6 +338,6 @@ const BackupAnalyzer = (() => {
       return {name:name==='remoteui'?'RemoteUI':name,labels,result};
     });
   }
-  return {scan,compare,metadata};
+  return {scan,compare,metadata,elf};
 })();
 if (typeof module !== 'undefined') module.exports = BackupAnalyzer;

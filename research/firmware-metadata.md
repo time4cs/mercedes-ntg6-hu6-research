@@ -1,4 +1,4 @@
-# Firmware Metadata Explorer · Backup Analyzer v0.5
+# Firmware Metadata Explorer · Backup Analyzer v0.6
 
 [Open the local viewer](https://time4cs.github.io/mercedes-ntg6-hu6-research/configuration-explorer.html#metadata) · [Download the offline kit](https://time4cs.github.io/mercedes-ntg6-hu6-research/hu6-offline-tools.zip)
 

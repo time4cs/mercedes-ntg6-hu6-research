@@ -1272,13 +1272,13 @@ write("projection-renderer.html", page_renderer())
 def page_explorer():
     with open(PROJECT / "site/templates/explorer.template.html", encoding="utf-8") as source:
         style, content = source.read().split("</style>", 1)
-    desc = "Inspect backup archives and compare CarPlay or Android Auto display settings locally in your browser."
+    desc = "Compare ELF fingerprints, firmware metadata and projection settings locally in your browser."
     top = head("en", "NTG6 Configuration Explorer · Backup Analyzer", desc,
                "NTG6, HU6, CarPlay, Android Auto", absurl("en","explorer"), "explorer")
     policy = LOCAL_POLICY
     top = top.replace("<head>", "<head>\n"+policy).replace("</head>", style+"</style>\n</head>")
     hero = inner_top("en","","explorer",None,"Configuration Explorer",[APPLE,ANDROID],
-                     "Local processing · v0.5","Configuration Explorer",f'<p class="lede">{desc}</p>')
+                     "Local processing · v0.6","Configuration Explorer",f'<p class="lede">{desc}</p>')
     page = "\n".join([top, hero.replace("\n  \n", "\n"), content, "</main>", footer("en"), page_end()])
     for asset in ("home.css", "style.css", "main.js"):
         page = page.replace(ROOT+asset, asset)
@@ -1341,7 +1341,7 @@ def page_evidence():
 <section class="glass pad"><h2>Compare your own backups</h2>
 <p class="sub">Compare component fingerprints locally, then measure the visible window and map coverage. The offline kit includes the Explorer, Backup Analyzer, two Python measurement tools and a blank form. Keep backups and identifiers private.</p>
 <div class="btns"><a class="cta" href="configuration-explorer.html#backup">Open Backup Analyzer</a><a class="cta ghost" href="hu6-offline-tools.zip" download>Download offline kit</a></div></section>
-<section class="glass pad" id="inventory"><h2>Inside the archive</h2>
+<section class="glass pad" style="overflow-wrap:anywhere" id="inventory"><h2>Inside the archive</h2>
 {paragraphs(guide.split(chr(10)*2)[0])}
 {table("Evidence by category",guide,6)}
 <details class="file-list" open><summary>File inventory · 38 entries</summary>
