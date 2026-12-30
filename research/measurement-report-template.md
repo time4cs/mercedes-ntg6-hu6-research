@@ -1,39 +1,29 @@
-# Measurement report template
+# Measurement Report v2
 
-Copy this block into a new issue or pull request and fill it in. Report **facts you measured on hardware you own**. Do not include exploit code, access methods, ports, vendor or tool names, download links, or any third-party firmware or binary. See [SECURITY.md](../SECURITY.md) and [finding the fullscreen change](finding-the-fullscreen-change.md).
+[Open the GitHub form](https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml) or copy the checklist below into a draft. Use one vehicle, one software build and one platform per record. Keep missing fields unknown. A factory observation is useful on its own.
 
-Prefer the structured [measurement report form](https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml) if you can; this file is for pull requests and offline drafting.
+## Vehicle and software
 
-```markdown
-## Fullscreen measurement report
+- Vehicle series, model year and market
+- API level exactly as displayed
+- E_STAND or complete RL_NTG6 build
+- FreshUp and the record connecting it to this unit
+- Display diagonal, active pixel dimensions and source
 
-- Platform: Android Auto | Apple CarPlay | Both
-- Model and series code: (e.g. E-Class W213)
-- Model year / build date:
-- Display size: 10.25" | 12.3"
-- Head-unit API level / software build: (exactly as the unit reports it)
+## Projection and evidence
 
-### Stock behaviour
-- Stock projection size: (e.g. 1280x720 inside a 1920x720 panel)
+- Apple CarPlay or Android Auto, phone OS and app versions
+- Wired, adapter, documented factory wireless or unknown receiver
+- Factory window and optional comparison window in pixels or percent
+- Documented stream size, if available
+- Baseline only, unchanged, wider with more content, cropped, stretched or inconclusive
+- Cluster behavior during guidance and evidence for the map source
+- Observation date, method, zoom, common landmarks, touch alignment and repeatability
 
-### Config-only test (reversible, no binary patch)
-- Result: not tested | fullscreen | wider but letterboxed | no effect | rejected/reverted
-- Values changed (names and numbers only):
-  - displayWidth: 1280 -> 1920
-  - density: 360 -> 240
-  - actualDensity: 300 -> 200
-  - pixelAspectRatio: 1.5 -> 1.0
+## Before posting
 
-### Binary patch (only if config alone was not enough)
-- Needed: unknown | no | yes
-- Redacted diff summary from tools/remoteui_diff.py (offsets + nature of change ONLY):
-  - (paste redacted summary; never the binary)
+Confirm that you measured your own hardware while parked. Remove VINs, personal details, locations and device identifiers. Keep raw logs, access methods, binaries and backups private.
 
-### Evidence
-- Result photo link (optional, blur anything identifying):
-- Notes (facts only):
+## Review process
 
-### Confirmation
-- [ ] No exploit code, access method, vendor/tool name, or third-party firmware in this report.
-- [ ] Measured on hardware I own.
-```
+New issues appear in the [review queue](https://github.com/time4cs/mercedes-ntg6-hu6-research/issues?q=is%3Aissue+label%3Ameasurement). A maintainer checks the source, separates the visible window from the stream and flags missing evidence. Add a reviewed entry to [the registry data](hu6-registry.json) through a pull request. Preserve leading zeroes in API levels and use null for missing values. Reserve Verified for an independently reproduced observation on the stated build. Never infer compatibility from a shared model name.

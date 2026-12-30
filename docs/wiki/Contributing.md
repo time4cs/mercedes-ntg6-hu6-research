@@ -4,6 +4,8 @@
 - **Developers** can reproduce a [tool issue](https://github.com/time4cs/mercedes-ntg6-hu6-research/issues) using synthetic input. Include browser version, viewport width, expected behavior and actual output.
 - **Writers** can propose an edit to the [Wiki source](https://github.com/time4cs/mercedes-ntg6-hu6-research/tree/main/docs/wiki). Link the source for each factual change and state what remains uncertain.
 
+[Firmware Compatibility Registry](https://time4cs.github.io/mercedes-ntg6-hu6-research/firmware-registry.html) · [Community Research Board](https://time4cs.github.io/mercedes-ntg6-hu6-research/community-research.html) · [Measurement Report v2](https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml)
+
 ### Before sharing
 
 Remove VINs, account names, serial numbers, pairing codes, locations and device identifiers. Keep private backups, binaries and diagnostic logs local. Inspect the exported text before posting it. Use the [security policy](https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/SECURITY.md) for sensitive findings.

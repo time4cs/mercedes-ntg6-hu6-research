@@ -563,6 +563,8 @@ MLABEL = {m[0]:m[5] for m in MODELS}
 def root_for(lang):
     return ROOT + ("" if lang=="en" else lang+"/")
 def href(lang, kind, slug=None):
+    if kind=="registry": return ROOT+"firmware-registry.html"
+    if kind=="board": return ROOT+"community-research.html"
     if kind=="renderer": return ROOT+"projection-renderer.html"
     if kind=="evidence": return ROOT+"archive-review.html"
     if kind=="explorer": return ROOT+"configuration-explorer.html"
@@ -750,6 +752,8 @@ def footer(lang):
 </div>
 <div>
 <p><a href="{REPO}">GitHub</a></p>
+<p><a href="{href(lang,'board')}" hreflang="en">Research Board · EN</a></p>
+<p><a href="{href(lang,'registry')}" hreflang="en">Firmware Registry · EN</a></p>
 <p><a href="{REPO}/wiki" hreflang="en">Wiki · EN</a></p>
 <p><a href="{FORM}">{t(lang,'report_cta')}</a></p>
 <p><a href="{REPO}/blob/main/SECURITY.md">Responsible disclosure</a></p>
@@ -873,6 +877,7 @@ def page_index(lang):
     <a class="cta ghost" style="--d:0.44s" href="{href(lang,'wireless')}">{HOME_WIRELESS_CTA[lang]}</a>
 {explorer}    <a class="cta ghost" style="--d:0.48s" href="{href(lang,'status')}">{t(lang,'cta_status')}</a>
     <a class="cta ghost" style="--d:0.52s" href="{href(lang,'plain')}#tasks">{t(lang,'cta_tasks')}</a>
+    <a class="cta ghost" style="--d:0.53s" href="{href(lang,'board')}" hreflang="en">Research Board · EN</a>
     <a class="cta ghost" style="--d:0.54s" href="{REPO}/wiki" hreflang="en">Wiki · EN</a>
     <a class="cta ghost" style="--d:0.56s" href="{REPO}">{t(lang,'cta_github')}</a>
   </div>
@@ -1229,6 +1234,80 @@ def page_wireless(lang):
 
 LOCAL_POLICY = """<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://db.onlinewebfonts.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://db.onlinewebfonts.com https://cdnjs.cloudflare.com; connect-src 'none'; base-uri 'none'; form-action 'none'">"""
 
+def community_page(kind, title, summary, contents):
+    top = head("en", title, summary, "HU6, NTG6, MBUX, measurements", absurl("en",kind),kind)
+    other = "board" if kind == "registry" else "registry"
+    link = "Community Research Board" if other == "board" else "Firmware Registry"
+    actions = f"""<div class="btns">
+<a class="cta" href="{FORM}">Measurement Report v2 ↗</a>
+<a class="cta ghost" href="{href('en',other)}">{link}</a></div>"""
+    hero = inner_top("en","",kind,None,title,[icon("database" if kind=="registry" else "users")],
+                     "NTG6 · Community research",title,f'<p class="lede">{summary}</p>',actions)
+    return [top,hero,contents,'</main>',footer("en"),page_end()]
+
+
+def registry_page():
+    source = PROJECT / "research/hu6-registry.json"
+    records = json.loads(source.read_text(encoding="utf-8"))
+    assert len({r['id'] for r in records}) == len(records)
+    cards = []
+    for r in records:
+        assert r["source"].startswith("https://")
+        assert r["evidence"] in ("Reported","Unverified","Verified")
+        fields = [('API level','api'),('Region','region'),('E_STAND','estand'),('FreshUp','freshup'),
+                  ('Panel','display'),('Visible window','window')]
+        values = ''.join(f'<div><dt>{label}</dt><dd>{html.escape(r[key] or "Unknown")}</dd></div>' for label,key in fields)
+        info = {k:html.escape(v or 'Unknown') for k,v in r.items()}
+        cards.append(f"""<article class="card" data-platform="{info['platform']}" data-level="{info['evidence']}">
+<small>{info['id']} · {info['evidence']}</small>
+<h3>{info['series'] if r['series'] else 'Series unknown'} · {info['platform']}</h3>
+<dl>{values}</dl><p>{info['result']}</p><p class="more"><a href="{info['source']}">View evidence ↗</a></p></article>""")
+    shutil.copyfile(source,OUT/source.name)
+    content = f"""<section class="glass pad registry"><h2>Vehicle observations</h2>
+<p class="sub">Search by series, API, market, E_STAND or FreshUp. Each result describes one platform. Unknown fields stay open until a source identifies them.</p>
+<div class="filters"><label>Search records<input type="search" id="findRecord" placeholder="W167, 081, ECE…"></label>
+<label>Platform<select id="pickPlatform"><option value="">All platforms</option><option>Apple CarPlay</option><option>Android Auto</option></select></label>
+<label>Evidence<select id="pickLevel"><option value="">All levels</option><option>Reported</option><option>Unverified</option><option>Verified</option></select></label>
+<button id="clearFilters" type="button">Reset</button></div>
+<p role="status" id="recordCount">{len(records)} records</p>
+<div class="grid c2" id="records">{''.join(cards)}</div>
+<div class="btns"><a class="cta ghost" download href="hu6-registry.json">Download all records · JSON</a>
+<a class="cta ghost" href="configuration-explorer.html#metadata">Check local metadata</a></div></section>
+<section class="glass pad"><h2>How to read the registry</h2>
+<p><strong>Reported</strong> means a contributor described a measurement. <strong>Unverified</strong> means key evidence is missing. <strong>Verified</strong> requires an independent repeat on the identified build.</p>
+<p>The W213 facelift ECE API 081 remains a research target. We cannot assign an observation with an unknown series to that vehicle.</p>
+<a href="{REPO}/wiki/Compatibility-Matrix">Read the compatibility guide ↗</a></section>
+<script src="registry.js"></script>"""
+    return community_page('registry','HU6 Firmware Compatibility Registry',
+        'Find observations for a particular build and see which measurements are still missing.',content)
+
+
+def board_page():
+    groups = [
+        ('Collect factory measurements',[
+            (4,'Apple CarPlay','Measure the stock window against the active panel. Include the phone OS and display size.'),
+            (5,'Android Auto','Record the wired layout and reserved controls at a fixed map zoom.')]),
+        ('Compare observations',[
+            (6,'Same panel, two platforms','Use the same parked vehicle and build. Submit a separate report for each phone platform.'),
+            (16,'Match the software build','Compare redacted metadata and display measurements on the same release. Keep raw files private.')]),
+        ('Review and reproduce',[
+            (3,'Validate report data','Help build an offline check for missing build details, conflicting sources or duplicate evidence.'),
+            (13,'Check the CarPlay evidence','Document visible dimensions, touch alignment and repeatability. Share a sanitized measurement summary.')])]
+    sections=[]
+    for title,tasks in groups:
+        cards=''.join(f'<a class="card" href="{REPO}/issues/{number}"><small>GitHub issue #{number} ↗</small><h3>{name}</h3><p>{detail}</p></a>' for number,name,detail in tasks)
+        sections.append(f'<section class="glass pad registry"><h2>{title}</h2><div class="grid c2">{cards}</div></section>')
+    intro=f"""<section class="glass pad"><h2>Community review queue</h2>
+<p>Choose a task below. Each card opens its GitHub discussion with the current issue status. Reports enter the queue immediately. A maintainer checks the source before adding a record to the registry.</p>
+<div class="btns"><a class="cta" href="{REPO}/issues?q=is%3Aissue+label%3Ameasurement">View measurement reports ↗</a>
+<a class="cta ghost" href="{REPO}/discussions">Ask a question ↗</a>
+<a class="cta ghost" href="{REPO}/blob/main/research/measurement-report-template.md">Offline checklist ↗</a></div></section>"""
+    return community_page('board','Community Research Board',
+        'Start with one parked observation. Unchanged results and incomplete software identifiers are welcome.',intro+''.join(sections))
+
+write('firmware-registry.html',registry_page())
+write('community-research.html',board_page())
+
 def page_renderer():
     import zipfile
     source = PROJECT / "tools/projection"
@@ -1405,6 +1484,8 @@ for lang in LANGS:
     rows.append(sm_url(absurl(lang,"sec"),"sec",None,"0.7"))
     rows.append(sm_url(absurl(lang,"status"),"status",None,"0.7"))
     rows.append(sm_url(absurl(lang,"wireless"),"wireless",None,"0.8"))
+rows.append(f"  <url><loc>{BASE}/firmware-registry.html</loc></url>")
+rows.append(f"  <url><loc>{BASE}/community-research.html</loc></url>")
 rows.append(f"  <url><loc>{BASE}/projection-renderer.html</loc></url>")
 rows.append(f"  <url><loc>{BASE}/archive-review.html</loc></url>")
 rows.append(f"  <url><loc>{BASE}/configuration-explorer.html</loc></url>")
@@ -1478,5 +1559,5 @@ for L in LANGS:
     with open(os.path.join(out_dir, "llms.txt"), "w", encoding="utf-8") as f:
         f.write(doc)
 
-n_pages = len(LANGS)*(9+len(MODELS)) + 3
+n_pages = len(rows)
 print("WROTE %d languages, %d pages total, sitemap %d urls" % (len(LANGS), n_pages, len(rows)))

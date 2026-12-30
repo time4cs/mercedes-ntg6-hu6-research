@@ -1,113 +1,107 @@
-name: Fullscreen measurement report
-description: Report what you measured on your own Mercedes-Benz NTG6 / HU6 head unit. Facts only — no paid activation, no exploit code, no third-party firmware.
-title: "[measurement] <model> <API level> — <result>"
+name: Measurement Report v2
+description: Share a parked NTG6 observation for the HU6 Firmware Compatibility Registry.
+title: "[Measurement v2] "
 labels: ["measurement", "community-report"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for contributing a measurement. This project documents the **fullscreen change** as reproducible facts, on hardware you own.
-
-        **Please do not post:** exploit code, injection strings, ports, access methods, vendor/tool names, download links, or any third-party firmware or binary. Reports containing those will be edited or closed. See [SECURITY.md](../blob/main/SECURITY.md) and [finding the fullscreen change](../blob/main/research/finding-the-fullscreen-change.md).
-  - type: dropdown
-    id: platform
-    attributes:
-      label: Platform
-      options:
-        - Android Auto
-        - Apple CarPlay
-        - Both
-    validations:
-      required: true
+        **One vehicle, one software build, one platform.** Factory observations and unchanged results are welcome. Work while parked. Enter Unknown for missing values. This report is public and reviewed before inclusion in the [registry](https://time4cs.github.io/mercedes-ntg6-hu6-research/firmware-registry.html).
+        Keep VINs, account names, device IDs, addresses, binaries, logs, access methods and private files out of the report.
   - type: input
     id: model
     attributes:
-      label: Vehicle model and series code
-      placeholder: "e.g. E-Class W213, GLA H247, Sprinter W907"
+      label: Vehicle series and model year
+      placeholder: W213 facelift, 2021
     validations:
       required: true
   - type: input
-    id: year
+    id: region
     attributes:
-      label: Model year / build date
-      placeholder: "e.g. 2021, build 03/2021"
-  - type: input
-    id: display
-    attributes:
-      label: Display size
-      placeholder: "e.g. 10.25\" or 12.3\""
+      label: Market or region
+      placeholder: ECE
+    validations:
+      required: true
   - type: input
     id: api
     attributes:
-      label: Head-unit API level / software build
-      description: How to read it is in the compatibility matrix. Give exactly what the unit reports.
-      placeholder: "e.g. apilevel/ntg6/081, FreshUp 3.7"
+      label: API level as displayed
+      placeholder: apilevel/ntg6/081
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: E_STAND or full RL_NTG6 software build
+      description: Copy only the software identifier. Use Unknown if unavailable.
+    validations:
+      required: true
+  - type: input
+    id: freshup
+    attributes:
+      label: FreshUp and evidence source
+      description: Use an explicit release record. Never infer FreshUp from the API level alone.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Projection platform
+      options: [Apple CarPlay, Android Auto]
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection
+      options: [Wired, Wireless via adapter, Documented factory wireless, Wireless with unknown receiver, Unknown]
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone OS and app versions
+  - type: input
+    id: display
+    attributes:
+      label: Display diagonal and active panel dimensions
+      placeholder: 12.3 inches, 1920 × 720 px
     validations:
       required: true
   - type: input
     id: stock_size
     attributes:
-      label: Stock projection size (before any change)
-      description: The width x height the projection actually uses out of the box.
-      placeholder: "e.g. 1280x720 inside a 1920x720 panel"
+      label: Factory projection window
+      description: Give visible width × height in pixels or a percentage. Leave the stream resolution separate.
     validations:
       required: true
   - type: dropdown
-    id: config_only
+    id: outcome
     attributes:
-      label: Did a config-only change widen the projection?
-      description: A reversible edit to the projection config only — no binary patch.
-      options:
-        - "Not tested"
-        - "Yes — config-only made it fullscreen"
-        - "Partly — wider but letterboxed / wrong density"
-        - "No — config change had no visible effect"
-        - "No — config change was rejected / reverted"
+      label: Center display observation
+      options: [Factory baseline only, Unchanged, Wider with additional content, Cropped, Stretched, Inconclusive]
     validations:
       required: true
-  - type: textarea
-    id: config_values
-    attributes:
-      label: Config values you changed (names and numbers only)
-      description: Field names and values, e.g. width, density, aspect. Numbers are facts; do not paste whole vendor files.
-      placeholder: |
-        displayWidth: 1280 -> 1920
-        density: 360 -> 240
-        actualDensity: 300 -> 200
-        pixelAspectRatio: 1.5 -> 1.0
-      render: text
-  - type: dropdown
-    id: binary_needed
-    attributes:
-      label: Was a binary patch also required for fullscreen?
-      options:
-        - "Unknown / not investigated"
-        - "No — config alone was enough"
-        - "Yes — a binary patch was also needed"
-    validations:
-      required: true
-  - type: textarea
-    id: binary_diff
-    attributes:
-      label: Redacted binary-diff summary (optional)
-      description: If a binary patch was needed, paste ONLY the redacted summary from tools/remoteui_diff.py — offsets and the nature of the change. Do NOT attach or paste the binary itself.
-      render: text
   - type: input
-    id: result_photo
+    id: comparison
     attributes:
-      label: Result photo (optional)
-      description: A link to a photo of the screen showing the before/after width. Blur anything identifying.
+      label: Comparison window and documented stream dimensions if available
+  - type: dropdown
+    id: cluster
+    attributes:
+      label: Instrument cluster during phone guidance
+      options: [Not observed, No guidance, Turn prompts, Map with unknown source, Factory map, Confirmed phone map]
+    validations:
+      required: true
   - type: textarea
     id: notes
     attributes:
-      label: Notes
-      description: Anything else reproducible and useful. Keep it to facts.
+      label: Observation date, method and uncertainty
+      description: Describe the source, zoom, landmarks, touch alignment and repeatability. Explain how any map source was established.
+    validations:
+      required: true
   - type: checkboxes
     id: confirm
     attributes:
-      label: Confirmation
+      label: Publication check
       options:
-        - label: This report contains no exploit code, access method, vendor/tool name, or third-party firmware.
-          required: true
-        - label: I measured this on hardware I own.
+        - label: I observed this on hardware I own while parked and removed identifying or sensitive information.
           required: true

@@ -163,3 +163,21 @@ footer .updated{margin:0}
 .inventory-tools output{align-self:center;color:var(--good);font-size:14px}
 .file-list td:nth-child(2){overflow-wrap:anywhere;min-width:150px}
 #inventory td,#inventory th{vertical-align:top}
+
+/* Community research and compatibility records */
+.registry .filters{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:20px 0}
+.registry label{flex:1 1 148px;min-width:0;font-size:14px;color:var(--body)}
+.registry label:first-child{flex-grow:2}
+.registry :is(input,select,button){font:inherit;color:white;border:1px solid var(--panel-brd);background:var(--tile);border-radius:14px;padding:11px 14px;height:48px;color-scheme:dark}
+.registry :is(input,select){display:block;width:100%;margin-top:5px}
+.registry option{background:#121420}
+.registry button{cursor:pointer}
+.registry button:hover{border-color:var(--good)}
+.registry [hidden]{display:none}
+.registry small,.registry #recordCount{color:var(--good)}
+.registry h3{margin:8px 0 10px;font-size:19px}
+.registry dl{margin:15px 0;font-size:14px}
+.registry dl div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--panel-brd)}
+.registry dt{color:var(--body)}
+.registry dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.registry .cta{max-width:100%;overflow-wrap:anywhere}

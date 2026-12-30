@@ -2,6 +2,8 @@
 
 Can the factory MBUX display show more of a phone app without stretching it? This independent community project studies Apple CarPlay and Android Auto separately. A wider image can also come from cropping or scaling, so we compare visible landmarks, proportions and touch alignment.
 
+[Firmware Compatibility Registry](https://time4cs.github.io/mercedes-ntg6-hu6-research/firmware-registry.html) · [Community Research Board](https://time4cs.github.io/mercedes-ntg6-hu6-research/community-research.html) · [Measurement Report v2](https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml)
+
 **Current finding · Unverified** — The project has no reproducible full-width procedure for a confirmed European API 081 build. The browser tools work without a vehicle.
 
 | Your goal | Start here | What you will learn |

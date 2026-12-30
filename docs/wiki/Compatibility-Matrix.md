@@ -2,6 +2,8 @@
 
 The [repository matrix](https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/firmware-compatibility.md) holds the detailed records. Each row describes the evidence available for that context. Unknown means the project lacks a conclusive observation.
 
+[Firmware Compatibility Registry](https://time4cs.github.io/mercedes-ntg6-hu6-research/firmware-registry.html) · [Community Research Board](https://time4cs.github.io/mercedes-ntg6-hu6-research/community-research.html) · [Measurement Report v2](https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml)
+
 | Context | CarPlay | Android Auto | Evidence |
 |---|---|---|---|
 | API 080 | Unknown | Unknown | Unverified |

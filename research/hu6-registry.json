@@ -1,0 +1,16 @@
+[
+  {
+    "id": "HU6-001",
+    "series": null, "region": null, "api": "081", "estand": null, "freshup": null,
+    "platform": "Apple CarPlay", "display": "12.3 in · 1920 × 720", "window": "1280 × 708",
+    "evidence": "Reported", "result": "Factory window measured against a phone screenshot while parked. Full-width operation remains unverified.",
+    "source": "https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/firmware-compatibility.md"
+  },
+  {
+    "id": "HU6-002",
+    "series": "GLE W167 pre-facelift", "region": null, "api": "081", "estand": null, "freshup": null,
+    "platform": "Android Auto", "display": null, "window": null,
+    "evidence": "Unverified", "result": "An owner identified this vehicle and API level. No paired Android Auto measurements were supplied.",
+    "source": "https://benzpro.ru/forum/posts/101755/"
+  }
+]

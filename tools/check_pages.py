@@ -29,7 +29,7 @@ class Page(HTMLParser):
 
 pages = {p.relative_to(site).as_posix(): Page(p) for p in site.rglob("*.html")}
 urls = {e.text for e in ElementTree.parse(site / "sitemap.xml").iterfind(".//{*}loc")}
-assert len(pages) >= 423 and urls == {base + name for name in pages}, "Sitemap mismatch"
+assert len(pages) >= 425 and urls == {base + name for name in pages}, "Sitemap mismatch"
 seen = set()
 queue = ["index.html"]
 while queue:
@@ -93,3 +93,8 @@ for index in ['Home.md', '_Sidebar.md']:
         if not chapter.name.startswith('_') and chapter.name != index:
             assert f'({home}/{chapter.stem})' in contents, (index, chapter)
 print('Verified Wiki navigation, source paths and project site links.')
+
+assert {"records", "findRecord", "pickLevel", "pickPlatform", "clearFilters"} <= pages["firmware-registry.html"].ids
+assert (site / 'hu6-registry.json').read_bytes() == (root / 'research/hu6-registry.json').read_bytes()
+for name in ['community-research.html', 'firmware-registry.html']:
+    assert ('a', repo + '/issues/new?template=measurement-report.yml') in pages[name].links
