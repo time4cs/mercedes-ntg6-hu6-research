@@ -1,0 +1,129 @@
+name: Отчёт об измерении v2 · RU
+description: Добавьте наблюдение на стоянке в реестр совместимости прошивок HU6.
+title: "[Measurement v2] "
+labels:
+  - measurement
+  - community-report
+body:
+  - type: markdown
+    attributes:
+      value: |-
+        **Один автомобиль, одна сборка, одна платформа.** Проводите измерения на стоянке. Принимаются заводские показатели и результаты без изменений. Если данных нет, укажите «Неизвестно». Отчёт публичный. Перед добавлением в [реестр](https://time4cs.github.io/mercedes-ntg6-hu6-research/ru/firmware-registry.html) данные проверят.
+
+        Не прикладывайте VIN, имена учётных записей, идентификаторы устройств, адреса, бинарные файлы, журналы, способы доступа и личные данные.
+  - type: input
+    id: model
+    attributes:
+      label: Серия автомобиля и модельный год
+      placeholder: W213 после рестайлинга, 2021
+    validations:
+      required: true
+  - type: input
+    id: region
+    attributes:
+      label: Рынок или регион
+      placeholder: ECE
+    validations:
+      required: true
+  - type: input
+    id: api
+    attributes:
+      label: Уровень API как на экране
+      placeholder: apilevel/ntg6/081
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: E_STAND или полная сборка RL_NTG6
+      description: Только идентификатор ПО. Если его нет, укажите «Неизвестно».
+    validations:
+      required: true
+  - type: input
+    id: freshup
+    attributes:
+      label: FreshUp и источник
+      description: Укажите документ с явной версией. Уровня API для определения FreshUp недостаточно.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Платформа проекции
+      options:
+        - Apple CarPlay
+        - Android Auto
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Подключение
+      options:
+        - Кабель
+        - Без проводов через адаптер
+        - Документированное штатное беспроводное подключение
+        - Беспроводное подключение с неизвестным приёмником
+        - Неизвестно
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: ОС телефона и версии приложений
+  - type: input
+    id: display
+    attributes:
+      label: Диагональ и размеры активной области экрана
+      placeholder: 12,3 дюйма, 1920 × 720 пикселей
+    validations:
+      required: true
+  - type: input
+    id: stock_size
+    attributes:
+      label: Штатное окно проекции
+      description: Укажите видимую ширину и высоту в пикселях или процентах. Разрешение потока укажите отдельно.
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Результат на центральном экране
+      options:
+        - Только штатное окно
+        - Без изменений
+        - Шире с дополнительным содержимым
+        - Обрезано
+        - Растянуто
+        - Неясно
+    validations:
+      required: true
+  - type: input
+    id: comparison
+    attributes:
+      label: Размер окна для сравнения и известное разрешение потока
+  - type: dropdown
+    id: cluster
+    attributes:
+      label: Приборная панель при навигации с телефона
+      options:
+        - Не наблюдалось
+        - Нет подсказок
+        - Подсказки поворотов
+        - Карта неизвестного происхождения
+        - Штатная карта
+        - Подтверждена карта телефона
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Дата, метод и погрешность наблюдения
+      description: Опишите источник, масштаб, ориентиры, точность касаний и повторяемость. Как определили источник карты?
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Проверка перед публикацией
+      options:
+        - label: Я провёл наблюдение на своём оборудовании на стоянке и удалил личные и конфиденциальные данные.
+          required: true

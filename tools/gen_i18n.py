@@ -15,6 +15,8 @@ FORM = REPO + "/issues/new?template=measurement-report.yml"
 
 LANGS = ["en","de","fr","it","es","ro","ru"]
 LANG_NAME = {"en":"English","de":"Deutsch","fr":"Français","it":"Italiano","es":"Español","ro":"Română","ru":"Русский"}
+import tool_ru
+TOOL_KINDS = {"registry", "board", "renderer", "explorer"}
 TRANSLATED = {"index","aa","cp","model","plain","models","how","status","sec","wireless"}   # page kinds that exist per-language
 
 # ---------------------------------------------------------------------------
@@ -563,11 +565,11 @@ MLABEL = {m[0]:m[5] for m in MODELS}
 def root_for(lang):
     return ROOT + ("" if lang=="en" else lang+"/")
 def href(lang, kind, slug=None):
-    if kind=="registry": return ROOT+"firmware-registry.html"
-    if kind=="board": return ROOT+"community-research.html"
-    if kind=="renderer": return ROOT+"projection-renderer.html"
+    if kind=="registry": return root_for("ru" if lang=="ru" else "en")+"firmware-registry.html"
+    if kind=="board": return root_for("ru" if lang=="ru" else "en")+"community-research.html"
+    if kind=="renderer": return root_for("ru" if lang=="ru" else "en")+"projection-renderer.html"
     if kind=="evidence": return ROOT+"archive-review.html"
-    if kind=="explorer": return ROOT+"configuration-explorer.html"
+    if kind=="explorer": return root_for("ru" if lang=="ru" else "en")+"configuration-explorer.html"
     if kind=="index":  return root_for(lang)+"index.html"
     if kind=="aa":     return root_for(lang)+"android-auto-fullscreen.html"
     if kind=="cp":     return root_for(lang)+"carplay-fullscreen.html"
@@ -583,7 +585,7 @@ def absurl(lang, kind, slug=None):
 def hreflangs(kind, slug=None):
     """alternate links across languages for a translated page kind."""
     out = ""
-    for lg in LANGS:
+    for lg in (("en","ru") if kind in TOOL_KINDS else LANGS):
         out += f'<link rel="alternate" hreflang="{lg}" href="{absurl(lg,kind,slug)}">\n'
     out += f'<link rel="alternate" hreflang="x-default" href="{absurl("en",kind,slug)}">\n'
     return out
@@ -599,7 +601,7 @@ def head(lang, title, desc, kw, canonical, kind, slug=None, jsonld=None, cinemat
              '<link href="https://db.onlinewebfonts.com/c/8cb707a9b8a73f8a7403336b861c3074?family=BubbledotICG-FinePos" rel="stylesheet">\n'
              '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">\n')
     blocks = "\n".join(f'<script type="application/ld+json">{json.dumps(j,ensure_ascii=False)}</script>' for j in (jsonld or []))
-    alts = hreflangs(kind, slug) if kind in TRANSLATED else ""
+    alts = hreflangs(kind, slug) if kind in TRANSLATED | TOOL_KINDS else ""
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -648,7 +650,7 @@ def lang_links(kind, slug, active_lang):
     inner = ""
     for lg in LANGS:
         # English-only pages: the current language points at the page itself, the others at their homepage
-        target_kind = kind if (kind in TRANSLATED or lg==active_lang) else "index"
+        target_kind = kind if (kind in TRANSLATED or lg==active_lang or (kind in TOOL_KINDS and lg in ("en","ru"))) else "index"
         cur = ' class="active" aria-current="page"' if lg==active_lang else ""
         inner += f'<a{cur} role="menuitem" tabindex="-1" href="{href(lg,target_kind,slug)}" hreflang="{lg}" lang="{lg}">{LANG_NAME[lg]}</a>'
     return f'<div class="lang-menu" id="langMenu" role="menu" aria-label="{html.escape(t(active_lang,"lang_label"))}">{inner}</div>'
@@ -658,8 +660,9 @@ def nav_links(lang, active):
     for k,label in NAV_ITEMS:
         cur = ' class="active" aria-current="page"' if k==active else ""
         if k == "renderer":
-            title = "Projection Renderer" + (" · EN" if lang != "en" else "")
-            out += f'<a{cur} href="{href(lang,k)}" lang="en" hreflang="en">{title}</a>'
+            target = "ru" if lang == "ru" else "en"
+            title = "Симулятор HU6" if lang == "ru" else "Projection Renderer" + (" · EN" if lang != "en" else "")
+            out += f'<a{cur} href="{href(lang,k)}" lang="{target}" hreflang="{target}">{title}</a>'
         else:
             out += f'<a{cur} href="{href(lang,k)}">{t(lang,label)}</a>'
     return out
@@ -752,8 +755,9 @@ def footer(lang):
 </div>
 <div>
 <p><a href="{REPO}">GitHub</a></p>
-<p><a href="{href(lang,'board')}" hreflang="en">Research Board · EN</a></p>
-<p><a href="{href(lang,'registry')}" hreflang="en">Firmware Registry · EN</a></p>
+<p><a href="{REPO}/blob/main/research/fullscreen-and-wireless.md" hreflang="en">Fullscreen &amp; wireless · EN</a></p>
+<p><a href="{href(lang,'board')}" hreflang="{'ru' if lang=='ru' else 'en'}">{'Задачи сообщества' if lang=='ru' else 'Research Board · EN'}</a></p>
+<p><a href="{href(lang,'registry')}" hreflang="{'ru' if lang=='ru' else 'en'}">{'Реестр прошивок' if lang=='ru' else 'Firmware Registry · EN'}</a></p>
 <p><a href="{REPO}/wiki" hreflang="en">Wiki · EN</a></p>
 <p><a href="{FORM}">{t(lang,'report_cta')}</a></p>
 <p><a href="{REPO}/blob/main/SECURITY.md">Responsible disclosure</a></p>
@@ -777,7 +781,10 @@ def write(path, parts):
     full = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(full) or OUT, exist_ok=True)
     with open(full,"w") as f:
-        f.write("\n".join(parts))
+        document = "\n".join(parts)
+        if path.startswith("ru/"):
+            document = document.replace(FORM, FORM.replace(".yml", "-ru.yml"))
+        f.write(document)
 
 def aa_table(lang):
     return table_wrap(t(lang,'aa_sec'), f"""<table>
@@ -860,6 +867,8 @@ def page_index(lang):
                        f'<span class="val" data-count="{c}" data-suffix="{suf}" data-decimals="{dec}" data-i="{i}">{c}{suf}</span>'
                        f'<span class="lbl">{t(lang,lbl)}</span></div>')
     explorer = '    <a class="cta ghost" style="--d:0.46s" href="/mercedes-ntg6-hu6-research/configuration-explorer.html">Configuration Explorer</a>\n' if lang == "en" else ""
+    if lang == "ru":
+        explorer = f'<a class="cta ghost" href="{href(lang,"explorer")}">Анализ резервных копий</a>'
     b = f"""<div class="page">
 {header(lang,'index','index')}
 
@@ -877,7 +886,7 @@ def page_index(lang):
     <a class="cta ghost" style="--d:0.44s" href="{href(lang,'wireless')}">{HOME_WIRELESS_CTA[lang]}</a>
 {explorer}    <a class="cta ghost" style="--d:0.48s" href="{href(lang,'status')}">{t(lang,'cta_status')}</a>
     <a class="cta ghost" style="--d:0.52s" href="{href(lang,'plain')}#tasks">{t(lang,'cta_tasks')}</a>
-    <a class="cta ghost" style="--d:0.53s" href="{href(lang,'board')}" hreflang="en">Research Board · EN</a>
+    <a class="cta ghost" style="--d:0.53s" href="{href(lang,'board')}" hreflang="{'ru' if lang=='ru' else 'en'}">{'Задачи сообщества' if lang=='ru' else 'Research Board · EN'}</a>
     <a class="cta ghost" style="--d:0.54s" href="{REPO}/wiki" hreflang="en">Wiki · EN</a>
     <a class="cta ghost" style="--d:0.56s" href="{REPO}">{t(lang,'cta_github')}</a>
   </div>
@@ -1234,19 +1243,21 @@ def page_wireless(lang):
 
 LOCAL_POLICY = """<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://db.onlinewebfonts.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://db.onlinewebfonts.com https://cdnjs.cloudflare.com; connect-src 'none'; base-uri 'none'; form-action 'none'">"""
 
-def community_page(kind, title, summary, contents):
-    top = head("en", title, summary, "HU6, NTG6, MBUX, measurements", absurl("en",kind),kind)
+def community_page(kind, title, summary, contents, lang):
+    if lang == "ru":
+        title, summary, contents = tool_ru.label(title), tool_ru.label(summary), tool_ru.fragment(contents)
+    top = head(lang, title, summary, "HU6, NTG6, MBUX, measurements", absurl(lang,kind),kind)
     other = "board" if kind == "registry" else "registry"
     link = "Community Research Board" if other == "board" else "Firmware Registry"
     actions = f"""<div class="btns">
 <a class="cta" href="{FORM}">Measurement Report v2 ↗</a>
-<a class="cta ghost" href="{href('en',other)}">{link}</a></div>"""
-    hero = inner_top("en","",kind,None,title,[icon("database" if kind=="registry" else "users")],
+<a class="cta ghost" href="{href(lang,other)}">{link}</a></div>"""
+    hero = inner_top(lang,"",kind,None,title,[icon("database" if kind=="registry" else "users")],
                      "NTG6 · Community research",title,f'<p class="lede">{summary}</p>',actions)
-    return [top,hero,contents,'</main>',footer("en"),page_end()]
+    return [top,tool_ru.fragment(hero) if lang=="ru" else hero,contents,'</main>',footer(lang),page_end()]
 
 
-def registry_page():
+def registry_page(lang):
     source = PROJECT / "research/hu6-registry.json"
     records = json.loads(source.read_text(encoding="utf-8"))
     assert len({r['id'] for r in records}) == len(records)
@@ -1279,10 +1290,10 @@ def registry_page():
 <a href="{REPO}/wiki/Compatibility-Matrix">Read the compatibility guide ↗</a></section>
 <script src="registry.js"></script>"""
     return community_page('registry','HU6 Firmware Compatibility Registry',
-        'Find observations for a particular build and see which measurements are still missing.',content)
+        'Find observations for a particular build and see which measurements are still missing.',content,lang)
 
 
-def board_page():
+def board_page(lang):
     groups = [
         ('Collect factory measurements',[
             (4,'Apple CarPlay','Measure the stock window against the active panel. Include the phone OS and display size.'),
@@ -1303,12 +1314,11 @@ def board_page():
 <a class="cta ghost" href="{REPO}/discussions">Ask a question ↗</a>
 <a class="cta ghost" href="{REPO}/blob/main/research/measurement-report-template.md">Offline checklist ↗</a></div></section>"""
     return community_page('board','Community Research Board',
-        'Start with one parked observation. Unchanged results and incomplete software identifiers are welcome.',intro+''.join(sections))
+        'Start with one parked observation. Unchanged results and incomplete software identifiers are welcome.',intro+''.join(sections),lang)
 
-write('firmware-registry.html',registry_page())
-write('community-research.html',board_page())
 
-def page_renderer():
+
+def page_renderer(lang):
     import zipfile
     source = PROJECT / "tools/projection"
     offline = (source / "index.html").read_text(encoding="utf-8")
@@ -1322,13 +1332,15 @@ def page_renderer():
             archive.write(source / name, name)
     title = "HU6 Projection Renderer"
     desc = "Explore the W213 facelift cockpit. Follow animated guidance or play two independent local videos."
-    top = head("en",title+" v0.3 · NTG6",desc,"HU6, MBUX, projection, viewport",absurl("en","renderer"),"renderer")
+    if lang == "ru":
+        title, desc = tool_ru.label(title), tool_ru.label(desc)
+    top = head(lang,title+" v0.3 · NTG6",desc,"HU6, MBUX, projection, viewport",absurl(lang,"renderer"),"renderer")
     policy = LOCAL_POLICY.replace("connect-src", "media-src blob:; img-src blob:; connect-src")
     top = top.replace("<head>", "<head>\n"+policy)
-    hero = inner_top("en","renderer","renderer",None,title,[icon("display"),icon("expand")],
+    hero = inner_top(lang,"renderer","renderer",None,title,[icon("display"),icon("expand")],
         "Offline lab · Dual Display v0.3",title,f'<p class="lede">{desc}</p>',
         '<p class="updated">Browser preview only · No vehicle connection or CarPlay session · API 081 unverified</p>')
-    return [top,hero,f"""
+    body = f"""
 <section class="glass pad renderer" aria-label="Projection preview">
 {controls}
 <p class="sub after">Media stays in this tab. Videos play silently. Tap the preview to map a point back to the source. Press Escape to leave fullscreen.</p>
@@ -1348,26 +1360,47 @@ def page_renderer():
 <div class="btns"><a class="cta" href="hu6-projection-v0.3.zip" download>Download v0.3</a>
 <a class="cta ghost" href="{REPO}/tree/main/tools/projection">Source on GitHub ↗</a>
 <a class="cta ghost" href="archive-review.html">HU6 evidence</a></div></section>
-</main>""",footer("en"),page_end(extra=scripts)]
+</main>"""
+    if lang == "ru":
+        hero, body, scripts = map(tool_ru.fragment, (hero, body, scripts))
+    return [top,hero,body,footer(lang),page_end(extra=scripts)]
 
-write("projection-renderer.html", page_renderer())
 
-def page_explorer():
+
+def page_explorer(lang):
     with open(PROJECT / "site/templates/explorer.template.html", encoding="utf-8") as source:
         style, content = source.read().split("</style>", 1)
     desc = "Compare ELF fingerprints, firmware metadata and projection settings locally in your browser."
-    top = head("en", "NTG6 Configuration Explorer · Backup Analyzer", desc,
-               "NTG6, HU6, CarPlay, Android Auto", absurl("en","explorer"), "explorer")
+    title = "NTG6 Configuration Explorer · Backup Analyzer"
+    if lang == "ru":
+        title, desc, content = tool_ru.label(title), tool_ru.label(desc), tool_ru.fragment(content)
+    top = head(lang, title, desc,
+               "NTG6, HU6, CarPlay, Android Auto", absurl(lang,"explorer"), "explorer")
     policy = LOCAL_POLICY
     top = top.replace("<head>", "<head>\n"+policy).replace("</head>", style+"</style>\n</head>")
-    hero = inner_top("en","","explorer",None,"Configuration Explorer",[APPLE,ANDROID],
+    hero = inner_top(lang,"","explorer",None,"Configuration Explorer",[APPLE,ANDROID],
                      "Local processing · v0.6","Configuration Explorer",f'<p class="lede">{desc}</p>')
-    page = "\n".join([top, hero.replace("\n  \n", "\n"), content, "</main>", footer("en"), page_end()])
+    if lang == "ru":
+        hero = tool_ru.fragment(hero)
+    page = "\n".join([top, hero.replace("\n  \n", "\n"), content, "</main>", footer(lang), page_end()])
+    if lang == "ru":
+        return [page]
     for asset in ("home.css", "style.css", "main.js"):
         page = page.replace(ROOT+asset, asset)
     return [page]
 
-write("configuration-explorer.html", page_explorer())
+
+
+for lang in ("en", "ru"):
+    write(root_rel(lang,"firmware-registry.html"), registry_page(lang))
+    write(root_rel(lang,"community-research.html"), board_page(lang))
+    write(root_rel(lang,"projection-renderer.html"), page_renderer(lang))
+    write(root_rel(lang,"configuration-explorer.html"), page_explorer(lang))
+
+for asset in (PROJECT / "tools/projection/dual.js", PROJECT / "site/assets/backup-analyzer.js",
+              PROJECT / "site/assets/registry.js"):
+    (OUT / "ru" / asset.name).write_text(tool_ru.script(asset.read_text(encoding="utf-8")), encoding="utf-8")
+
 def page_evidence():
     import zipfile
     research = PROJECT / "research"
@@ -1489,6 +1522,8 @@ rows.append(f"  <url><loc>{BASE}/community-research.html</loc></url>")
 rows.append(f"  <url><loc>{BASE}/projection-renderer.html</loc></url>")
 rows.append(f"  <url><loc>{BASE}/archive-review.html</loc></url>")
 rows.append(f"  <url><loc>{BASE}/configuration-explorer.html</loc></url>")
+for kind in sorted(TOOL_KINDS):
+    rows.append(f"  <url><loc>{absurl('ru',kind)}</loc></url>")
 sm=('<?xml version="1.0" encoding="UTF-8"?>\n'
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     +"\n".join(rows)+"\n</urlset>\n")

@@ -98,3 +98,14 @@ assert {"records", "findRecord", "pickLevel", "pickPlatform", "clearFilters"} <=
 assert (site / 'hu6-registry.json').read_bytes() == (root / 'research/hu6-registry.json').read_bytes()
 for name in ['community-research.html', 'firmware-registry.html']:
     assert ('a', repo + '/issues/new?template=measurement-report.yml') in pages[name].links
+
+# Localized pages must preserve control IDs, language switching and the report form.
+for tool in ("configuration-explorer", "projection-renderer", "firmware-registry", "community-research"):
+    name = tool + ".html"
+    ru = "ru/" + name
+    assert pages[name].ids == pages[ru].ids, name
+    content = (site / ru).read_text()
+    assert f'href="/mercedes-ntg6-hu6-research/{name}" hreflang="en" lang="en"' in content, ru
+    assert "template=measurement-report-ru.yml" in content, ru
+assert "by('records').children" in (site / "ru/registry.js").read_text()
+assert (root / ".github/ISSUE_TEMPLATE/measurement-report-ru.yml").is_file()

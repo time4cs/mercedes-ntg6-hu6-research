@@ -17,7 +17,7 @@ Contributor reports and sandboxed analysis of one small USB board firmware descr
 
 - A small single-board computer (an RP2350-class board in the commercial case, but reportedly any board that can act as a **USB CDC-ECM/NCM Ethernet gadget** on the projection USB port) presents itself to the head unit as a network interface.
 - On connection it brings up a **private point-to-point link** to the head unit, with a small DHCP responder and a minimal HTTP server, so the two devices can exchange files over USB.
-- It then relies on a **publicly disclosed vulnerability, [CVE-2023-34404](https://nvd.nist.gov/vuln/detail/CVE-2023-34404)**, in a network/diagnostic service reachable over that link, to obtain a shell. A small helper script is then delivered over the local HTTP server to make access persistent.
+- Contributors have suggested a connection to [CVE-2023-34404](https://github.com/klsecservices/Advisories/blob/master/K-Mercedes-Benz-2023-009.md). The advisory documents an NTG6 vulnerability. We have no independent confirmation that a specific commercial Pico firmware uses it or obtains root on API 081. See [fullscreen and wireless evidence](fullscreen-and-wireless.md).
 
 This repository documents the **existence and research relevance** of that public CVE only. It does not publish the injection, the affected command, the ports, a reverse-shell recipe, or any step-by-step procedure, and it will not. A contributor who has independently reached an unprivileged shell has reported being able to read the relevant configuration files; see the [USB architecture note](usb-architecture.md).
 

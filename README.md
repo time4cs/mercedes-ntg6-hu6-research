@@ -2,6 +2,8 @@
 
 Can Apple CarPlay and Android Auto use the full width of the factory NTG6 display without aftermarket hardware? This independent community project collects reproducible evidence for each platform separately.
 
+[How NTG6 gained full-width and wireless CarPlay and Android Auto](research/fullscreen-and-wireless.md) · What the Pico does and what API 081 can establish.
+
 **Project website:** <https://time4cs.github.io/mercedes-ntg6-hu6-research/>
 
 [Firmware Compatibility Registry](https://time4cs.github.io/mercedes-ntg6-hu6-research/firmware-registry.html) · [Community Research Board](https://time4cs.github.io/mercedes-ntg6-hu6-research/community-research.html) · [Measurement Report v2](https://github.com/time4cs/mercedes-ntg6-hu6-research/issues/new?template=measurement-report.yml)
