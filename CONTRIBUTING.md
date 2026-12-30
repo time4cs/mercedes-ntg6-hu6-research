@@ -37,14 +37,6 @@ Expected output is `Width 75.00% | Height 100.00% | Rectangular area 75.00%`. Do
 
 Edit the English chapters, sidebar and footer in [docs/wiki](docs/wiki). The research files are the detailed evidence record. Link to them when an observation changes. Run the site generator and link checks above or follow the [Wiki checklist](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/Contributing).
 
-After merging, maintainers can publish from the repository root using a fresh checkout. Review any edits made directly on the Wiki before copying the Markdown. The Pages workflow validates links and deploys the site. Wiki publication is a separate Git push.
+The [Sync Wiki workflow](https://github.com/time4cs/mercedes-ntg6-hu6-research/actions/workflows/wiki.yml) publishes top-level Markdown files in `docs/wiki` after a push to main. Use letters, digits, underscores and hyphens in file names. Update Home and the sidebar when adding or renaming a chapter. Changes to research notes alone appear through their existing links. Edit the relevant chapter to change its summary.
 
-```sh
-git clone https://github.com/time4cs/mercedes-ntg6-hu6-research.wiki.git ../ntg6-wiki
-git diff --no-index -- docs/wiki/Home.md ../ntg6-wiki/Home.md
-cp docs/wiki/*.md ../ntg6-wiki/
-git -C ../ntg6-wiki diff
-git -C ../ntg6-wiki add -- '*.md'
-git -C ../ntg6-wiki commit -m "Update the English research guide"
-git -C ../ntg6-wiki push
-```
+The workflow checks links, stages additions, edits and removals, and skips empty commits. It preserves unrelated Wiki pages and stops on conflicting direct edits. Reconcile those changes in the source files and rerun **Sync Wiki** on main. The Wiki must be initialized and its branch must be master.

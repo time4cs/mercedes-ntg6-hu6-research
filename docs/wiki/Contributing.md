@@ -20,3 +20,7 @@ python3 tools/check_pages.py
 ```
 
 [Contribution guide](https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/CONTRIBUTING.md) · [Discussions](https://github.com/time4cs/mercedes-ntg6-hu6-research/discussions)
+
+### How updates reach the Wiki
+
+Edit the [English Markdown sources](https://github.com/time4cs/mercedes-ntg6-hu6-research/tree/main/docs/wiki) through a pull request. After merge, [Sync Wiki](https://github.com/time4cs/mercedes-ntg6-hu6-research/actions/workflows/wiki.yml) checks the chapter links and publishes changes automatically. Include new chapters in Home and the sidebar. Direct Wiki edits can conflict with the reviewed sources.
