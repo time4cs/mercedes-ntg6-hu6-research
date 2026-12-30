@@ -75,7 +75,14 @@ wiki = root / 'docs/wiki'
 repo = 'https://github.com/time4cs/mercedes-ntg6-hu6-research'
 home = repo + '/wiki'
 for name, page in pages.items():
-    assert ('a', home) in page.links, f'Missing Wiki link on {name}'
+    lang = name.split('/')[0] if '/' in name and not name.startswith('models/') else 'en'
+    guide = f'{home}/NTG6-{lang}'
+    assert ('a', guide) in page.links, f'Missing localized Wiki link on {name}'
+    if Path(name).name != 'index.html':
+        assert ('a', home) in page.links, f'Missing Wiki index on {name}'
+    if Path(name).name in ('models.html', 'status.html'):
+        assert 'compatibility' in page.ids, name
+    assert (wiki / f'NTG6-{lang}.md').is_file(), guide
 for path in [root / 'README.md', *wiki.glob('*.md')]:
     content = path.read_text(encoding='utf-8')
     for slug in re.findall(re.escape(home) + r'/([\w-]+)', content):

@@ -1,6 +1,8 @@
 # Mercedes-Benz MBUX NTG6 / HU6 — CarPlay et Android Auto en plein écran (recherche open source)
 
-> Recherche indépendante et communautaire sur la possibilité d'activer Apple CarPlay et Android Auto natifs en plein écran sur les systèmes multimédias Mercedes-Benz MBUX NTG6 / HU6, documentée ouvertement pour que les propriétaires n'aient pas à payer des codeurs commerciaux. Niveau de référence uniquement : aucun code d'exploitation, charge utile ni micrologiciel tiers.
+> Notre projet open source étudie le plein écran et la connexion sans fil pour Apple CarPlay et Android Auto sur toutes les Mercedes-Benz équipées de MBUX NTG6 / HU6, même absentes de la liste.
+
+Vérifiez l’unité installée, la révision matérielle, le marché, la version complète du logiciel, l’API et FreshUp. Relevez séparément la résolution de l’écran et les dimensions de la fenêtre visible. L’API 081 seule ne garantit pas la compatibilité.
 
 ## Faits essentiels
 - NTG6 est la première génération de la plateforme MBUX de Mercedes-Benz ; HU6 est son matériel multimédia.
@@ -25,6 +27,7 @@ English (https://time4cs.github.io/mercedes-ntg6-hu6-research/), Deutsch (https:
 - Recherche de sécurité publiée: https://time4cs.github.io/mercedes-ntg6-hu6-research/fr/security-research.html
 - Fonctionnement et outils: https://time4cs.github.io/mercedes-ntg6-hu6-research/fr/how-it-works.html
 - État en direct: https://time4cs.github.io/mercedes-ntg6-hu6-research/fr/status.html
+- Wiki · Français: https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-fr
 - Dépôt: https://github.com/time4cs/mercedes-ntg6-hu6-research
 
 ## Modèles (MBUX NTG6 / HU6)

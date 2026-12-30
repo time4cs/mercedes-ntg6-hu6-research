@@ -2,7 +2,7 @@
 
 | Priority | Open question | Useful evidence |
 |---|---|---|
-| 1 | Which FreshUp release belongs to the target API 081 unit? | A dated, redacted record showing both identifiers |
+| 1 | Which hardware revision, firmware build and FreshUp release match each observation? | A dated, redacted record showing both identifiers |
 | 2 | How much of the panel does each app occupy? | Repeated measurements with fixed zoom and orientation |
 | 3 | Does a wider image reveal more content? | Paired landmark, proportion and touch observations |
 | 4 | What appears in the cluster during phone navigation? | A sequence before, during and after guidance with the center on media |

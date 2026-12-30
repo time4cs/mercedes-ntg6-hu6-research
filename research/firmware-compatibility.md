@@ -1,5 +1,7 @@
 # HU6 compatibility matrix
 
+All regions and NTG6 vehicle series are included. Match the hardware revision, full firmware build and native resolution before applying any finding to another vehicle. Unknown hardware or build details leave compatibility unresolved. Record USB, direct wireless and adapter behavior separately.
+
 | Reported build | FreshUp | Display | CarPlay | Android Auto | Evidence |
 |---|---|---|---|---|---|
 | 080 | Unknown | Unknown | Untested | Untested | Pending |

@@ -16,7 +16,7 @@ The sources leave the exact interval and first developer unknown. We cannot subs
 
 On one [reported API 081 CarPlay baseline](firmware-compatibility.md), a 1920 × 720 panel showed a 1280 × 708 window. At the same height and scale, 1920 pixels would provide 50% more horizontal space than 1280. That is a geometric example, not a measured after-state.
 
-The [community reconstruction](archive-review.md) points to projection settings and the RemoteUI renderer as possible parts of the CarPlay change. A phone can supply a wider frame, the receiver can allocate a wider surface, and touch positions must still match. We lack a matched original and modified W213 ECE build. The CarPlay material cannot establish Android Auto's implementation.
+The [community reconstruction](archive-review.md) points to projection settings and the RemoteUI renderer as possible parts of the CarPlay change. A phone can supply a wider frame, the receiver can allocate a wider surface, and touch positions must still match. We lack a matched pair from the same head unit and software build. The CarPlay material cannot establish Android Auto's implementation.
 
 **A useful visual test** is to keep map zoom, center, orientation and phone constant while parked. Look for additional landmarks on both sides, unchanged top and bottom landmarks, round icons and accurate touch positions. Stretching distorts circles. Cropping loses content. Neither demonstrates additional map coverage.
 
@@ -34,7 +34,7 @@ The [community reconstruction](archive-review.md) points to projection settings 
 
 A direct connection after modification does not prove factory support. The Wi-Fi used by a programming accessory during setup is separate from the phone's wireless projection session.
 
-## What would settle the W213 facelift ECE API 081 question?
+## How can owners check their NTG6 configuration?
 
 MBTools specifically warns that **FreshUp3_4 may require an update for fullscreen Android Auto even at API 081**. Record the full software release and an explicit FreshUp source. For each phone, record the wired baseline, then whether projection reconnects after a fresh start with all USB accessories removed. Measure the visible window separately for each connection. Report adapter results separately. An unsuccessful test is useful too.
 

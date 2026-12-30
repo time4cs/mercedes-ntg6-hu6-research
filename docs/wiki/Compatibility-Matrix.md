@@ -8,10 +8,10 @@ The [repository matrix](https://github.com/time4cs/mercedes-ntg6-hu6-research/bl
 |---|---|---|---|
 | API 080 | Unknown | Unknown | Unverified |
 | API 081, reported 12.3-inch panel | 1280 × 708 factory window reported | Unknown | Reported |
-| W213 facelift ECE API 081 | Full-width behavior unresolved | Full-width behavior unresolved | Unverified |
+| GLE W167, API 081 | Unknown | No paired measurements | Unverified |
 | Browser renderer | Synthetic geometry | Synthetic geometry | Experimental |
 
-The reported 12.3-inch observation does not identify a complete W213 software build. Wireless connectivity and cluster maps require separate observations.
+The 12.3-inch report leaves the series and full build unknown. Match hardware revision, region, firmware build and native panel resolution before comparing results. API 081 alone cannot establish compatibility. Wireless connectivity and cluster maps require separate observations.
 
 ### Add a result
 

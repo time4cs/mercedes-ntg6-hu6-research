@@ -12,7 +12,7 @@ body:
     id: model
     attributes:
       label: Vehicle series and model year
-      placeholder: W213 facelift, 2021
+      placeholder: W177, W167, W213…
     validations:
       required: true
   - type: input
@@ -22,6 +22,10 @@ body:
       placeholder: ECE
     validations:
       required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: HU6 hardware revision, excluding serial numbers
   - type: input
     id: api
     attributes:

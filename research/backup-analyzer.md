@@ -14,7 +14,7 @@ Comparison uses case-insensitive basenames. Duplicate matches remain unresolved.
 
 ## Firmware Metadata Explorer
 
-[Explore local manifests](https://time4cs.github.io/mercedes-ntg6-hu6-research/configuration-explorer.html#metadata) or read the [W213 source review, supported formats and limitations](firmware-metadata.md). The example deliberately leaves FreshUp unknown.
+[Explore local manifests](https://time4cs.github.io/mercedes-ntg6-hu6-research/configuration-explorer.html#metadata) or read the [W213 example, supported formats and limitations](firmware-metadata.md). The example deliberately leaves FreshUp unknown.
 
 ## Inspect an existing backup
 

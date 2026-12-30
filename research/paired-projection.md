@@ -6,7 +6,7 @@
 
 ## Evidence and limits
 
-The [compatibility matrix](firmware-compatibility.md) records a contributor's CarPlay observation of 1280 × 708 on a 1920 × 720 panel. If both measurements share a coordinate system, the window covers 66.7% of the width and 65.6% of the area. The report does not establish how the remaining space is used. It is not a measurement of our target W213. The reported 900 × 540 value has no confirmed role.
+The [compatibility matrix](firmware-compatibility.md) records a contributor's CarPlay observation of 1280 × 708 on a 1920 × 720 panel. If both measurements share a coordinate system, the window covers 66.7% of the width and 65.6% of the area. The report does not establish how the remaining space is used. The vehicle series is unknown. The reported 900 × 540 value has no confirmed role.
 
 A separate Windows bench observation found that a desktop client completed a board firmware download before a failed write with the board absent. Two local copies, collected eleven days apart, matched byte for byte. The same client displayed separate projection and fullscreen options for each platform. With no vehicle session the fullscreen option could not be selected. A short observation of selected directories and connection states showed no new matching file or new connection during the attempted selection. An existing connection remained open. No traffic contents were examined. No vehicle changes were made.
 
@@ -20,7 +20,7 @@ The desktop observations come from a single bench. Independent confirmation is p
 
 ## First field study
 
-Start with a parked W213 facelift, verified HU6 API 081, 12.3-inch panel and already working wired CarPlay. Seek another owner with an existing wider setup. A documented before/after pair on the same unit is stronger than two different cars. Record the full build and FreshUp source. Mark unknown values explicitly. Use a separate report for Android Auto.
+Start with any parked NTG6 vehicle with working phone projection. Record its region, hardware revision, API, panel resolution and connection type. Seek another owner with an existing wider setup. A documented before/after pair on the same unit is stronger than two different cars. Record the full build and FreshUp source. Mark unknown values explicitly. Use a separate report for Android Auto.
 
 1. Choose a public place away from home. Use a flat north-up map with no navigation, traffic, auto-zoom or overlays. Keep the app, phone, zoom, center, orientation and UI state fixed.
 2. Take a straight-on panel photo and a phone projection screenshot where supported. Repeat after reconnecting. Compare panel photos with panel photos and screenshots with screenshots. Exclude photos taken at an angle or resized unevenly.

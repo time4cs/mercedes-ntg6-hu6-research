@@ -618,7 +618,7 @@ def head(lang, title, desc, kw, canonical, kind, slug=None, jsonld=None, cinemat
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:site_name" content="Mercedes NTG6 / HU6 Fullscreen Research">
+<meta property="og:site_name" content="Mercedes NTG6 / HU6 Fullscreen and Wireless Research">
 <meta property="og:locale" content="{lang}">
 <meta property="og:image" content="{BASE}/og.png">
 <meta property="og:image:secure_url" content="{BASE}/og.png">
@@ -758,6 +758,7 @@ def footer(lang):
 <p><a href="{REPO}/blob/main/research/fullscreen-and-wireless.md" hreflang="en">Fullscreen &amp; wireless · EN</a></p>
 <p><a href="{href(lang,'board')}" hreflang="{'ru' if lang=='ru' else 'en'}">{'Задачи сообщества' if lang=='ru' else 'Research Board · EN'}</a></p>
 <p><a href="{href(lang,'registry')}" hreflang="{'ru' if lang=='ru' else 'en'}">{'Реестр прошивок' if lang=='ru' else 'Firmware Registry · EN'}</a></p>
+<p><a href="{REPO}/wiki/NTG6-{lang}">Wiki · {LANG_NAME[lang]}</a></p>
 <p><a href="{REPO}/wiki" hreflang="en">Wiki · EN</a></p>
 <p><a href="{FORM}">{t(lang,'report_cta')}</a></p>
 <p><a href="{REPO}/blob/main/SECURITY.md">Responsible disclosure</a></p>
@@ -839,25 +840,38 @@ exec(compile(open(_wl, encoding="utf-8").read(), _wl, "exec"), _ns)
 for _l in LANGS:
     S[_l].update(_ns["S_WIRELESS"][_l])
 
+# The reviewed Wiki introductions also supply the localized site copy.
+def scope_text(lang):
+    page = PROJECT / "docs/wiki" / f"NTG6-{lang}.md"
+    title, intro, hardware, test, _ = page.read_text(encoding="utf-8").strip().split("\n\n", 4)
+    assert title.startswith("## ") and "NTG6" in intro and "081" in hardware
+    return title[3:], intro, hardware, test
+
+
+SCOPE = {lang: scope_text(lang) for lang in LANGS}
+
+
+def compatibility(lang):
+    title, intro, hardware, test = map(html.escape, SCOPE[lang])
+    return f"""<section class="glass pad" id="compatibility">
+<h2>{title}</h2><p>{intro}</p><p>{hardware}</p><p>{test}</p>
+<div class="btns"><a class="cta ghost" href="{REPO}/wiki/NTG6-{lang}">Wiki · {LANG_NAME[lang]}</a>
+<a class="cta ghost" href="{REPO}/discussions/26">GitHub #26</a></div></section>"""
+
+
 print("translations loaded for:", ", ".join(LANGS))
 
 # ===========================================================================
 # PAGE BUILDERS
 # ===========================================================================
-HOME_WIRELESS_CTA = {
- "en":"Wireless CarPlay","de":"Drahtloses CarPlay","fr":"CarPlay sans fil","it":"CarPlay wireless",
- "es":"CarPlay inalámbrico","ro":"CarPlay wireless","ru":"Беспроводной CarPlay","nl":"Draadloos CarPlay",
- "pl":"Bezprzewodowe CarPlay","pt":"CarPlay sem fios","tr":"Kablosuz CarPlay","zh":"无线 CarPlay",
- "uk":"Бездротовий CarPlay","cs":"Bezdrátové CarPlay","sv":"Trådlöst CarPlay"}
-
 def page_index(lang):
     canonical = absurl(lang,"index")
-    title = t(lang,"home_title"); desc = t(lang,"home_desc")
+    title = t(lang,"home_title"); desc = SCOPE[lang][1]
     kw = ("Mercedes fullscreen CarPlay, Mercedes Android Auto full screen, NTG6, HU6, MBUX, native fullscreen, "
-          "open source, W213 W177 W247 H247 X247, 1920, projection")
+          "open source, wireless projection, all NTG6 models")
     qas = [(t(lang,"aa_q1"),t(lang,"aa_a1")),(t(lang,"cp_q1"),t(lang,"cp_a1")),(t(lang,"aa_q3"),t(lang,"aa_a3"))]
     jl = [
-      {"@context":"https://schema.org","@type":"WebSite","name":"Mercedes NTG6 / HU6 Fullscreen Research","url":canonical,"description":desc,"inLanguage":lang},
+      {"@context":"https://schema.org","@type":"WebSite","name":"Mercedes NTG6 / HU6 Fullscreen and Wireless Research","url":canonical,"description":desc,"inLanguage":lang},
       faq_jsonld(qas),
     ]
     stats = [("#",len(MODELS),"",0,"stat1_lbl"),(">",1920,"",0,"stat2_lbl"),("*",2,"",0,"stat3_lbl"),("%",100,"%",0,"stat4_lbl")]
@@ -880,14 +894,14 @@ def page_index(lang):
     <span class="trust-pill">{t(lang,'trust_pill')}</span>
   </div>
   <h1 class="headline"><span>FULL SCREEN</span><span>CARPLAY · ANDROID AUTO</span></h1>
-  <p class="sub anim" style="--d:0.28s">{t(lang,'home_sub')}</p>
+  <p class="sub anim" style="--d:0.28s">{html.escape(SCOPE[lang][1])}</p>
   <div class="cta-row">
     <a class="cta" style="--d:0.4s" href="{href(lang,'how')}">{t(lang,'cta_how')}</a>
-    <a class="cta ghost" style="--d:0.44s" href="{href(lang,'wireless')}">{HOME_WIRELESS_CTA[lang]}</a>
+    <a class="cta ghost" style="--d:0.44s" href="{href(lang,'wireless')}">{t(lang,'nav_wireless')}</a>
 {explorer}    <a class="cta ghost" style="--d:0.48s" href="{href(lang,'status')}">{t(lang,'cta_status')}</a>
     <a class="cta ghost" style="--d:0.52s" href="{href(lang,'plain')}#tasks">{t(lang,'cta_tasks')}</a>
     <a class="cta ghost" style="--d:0.53s" href="{href(lang,'board')}" hreflang="{'ru' if lang=='ru' else 'en'}">{'Задачи сообщества' if lang=='ru' else 'Research Board · EN'}</a>
-    <a class="cta ghost" style="--d:0.54s" href="{REPO}/wiki" hreflang="en">Wiki · EN</a>
+    <a class="cta ghost" style="--d:0.54s" href="{REPO}/wiki/NTG6-{lang}">Wiki · {LANG_NAME[lang]}</a>
     <a class="cta ghost" style="--d:0.56s" href="{REPO}">{t(lang,'cta_github')}</a>
   </div>
 </section>
@@ -1041,6 +1055,7 @@ def page_models(lang):
         f'<p class="lede anim" style="--d:0.28s">{t(lang,"models_lede")}</p>')
     b=f"""{top}
 <section class="glass pad"><div class="chips">{model_chips(lang)}</div></section>
+{compatibility(lang)}
 <section class="glass pad">
   <div class="btns"><a class="cta" href="{FORM}">{t(lang,'report_cta')}</a>
   <a class="cta ghost" href="{href(lang,'plain')}">{t(lang,'nav_plain')}</a></div>
@@ -1180,6 +1195,7 @@ def page_status(lang):
     status_url = ROOT + ("status.json" if lang=="en" else f"status.{lang}.json")
     b=f"""{top}
 {measured(lang)}
+{compatibility(lang)}
 <section class="glass pad"><h2>{t(lang,'status_progress_h')}</h2><div class="bars" id="bars"></div></section>
 <div class="grid c2">
 <section class="glass pad"><h2 class="good">✓ {t(lang,'status_have_h')}</h2><ul class="clean" id="have"></ul></section>
@@ -1266,7 +1282,7 @@ def registry_page(lang):
         assert r["source"].startswith("https://")
         assert r["evidence"] in ("Reported","Unverified","Verified")
         fields = [('API level','api'),('Region','region'),('E_STAND','estand'),('FreshUp','freshup'),
-                  ('Panel','display'),('Visible window','window')]
+                  ('Hardware revision','hardware'),('Panel','display'),('Panel resolution','resolution'),('Visible window','window')]
         values = ''.join(f'<div><dt>{label}</dt><dd>{html.escape(r[key] or "Unknown")}</dd></div>' for label,key in fields)
         info = {k:html.escape(v or 'Unknown') for k,v in r.items()}
         cards.append(f"""<article class="card" data-platform="{info['platform']}" data-level="{info['evidence']}">
@@ -1276,7 +1292,7 @@ def registry_page(lang):
     shutil.copyfile(source,OUT/source.name)
     content = f"""<section class="glass pad registry"><h2>Vehicle observations</h2>
 <p class="sub">Search by series, API, market, E_STAND or FreshUp. Each result describes one platform. Unknown fields stay open until a source identifies them.</p>
-<div class="filters"><label>Search records<input type="search" id="findRecord" placeholder="W167, 081, ECE…"></label>
+<div class="filters"><label>Search records<input type="search" id="findRecord" placeholder="W167, 081, 1920…"></label>
 <label>Platform<select id="pickPlatform"><option value="">All platforms</option><option>Apple CarPlay</option><option>Android Auto</option></select></label>
 <label>Evidence<select id="pickLevel"><option value="">All levels</option><option>Reported</option><option>Unverified</option><option>Verified</option></select></label>
 <button id="clearFilters" type="button">Reset</button></div>
@@ -1286,7 +1302,7 @@ def registry_page(lang):
 <a class="cta ghost" href="configuration-explorer.html#metadata">Check local metadata</a></div></section>
 <section class="glass pad"><h2>How to read the registry</h2>
 <p><strong>Reported</strong> means a contributor described a measurement. <strong>Unverified</strong> means key evidence is missing. <strong>Verified</strong> requires an independent repeat on the identified build.</p>
-<p>The W213 facelift ECE API 081 remains a research target. We cannot assign an observation with an unknown series to that vehicle.</p>
+<p>All NTG6 vehicles and markets are welcome. Match hardware revision, firmware build and panel resolution. API 081 alone cannot establish compatibility.</p>
 <a href="{REPO}/wiki/Compatibility-Matrix">Read the compatibility guide ↗</a></section>
 <script src="registry.js"></script>"""
     return community_page('registry','HU6 Firmware Compatibility Registry',
@@ -1331,7 +1347,7 @@ def page_renderer(lang):
         for name in ("index.html","projection.js","dual.js","test.cjs","README.md","LICENSE"):
             archive.write(source / name, name)
     title = "HU6 Projection Renderer"
-    desc = "Explore the W213 facelift cockpit. Follow animated guidance or play two independent local videos."
+    desc = "Explore dual displays using the W213 as an example. Follow animated guidance or play two independent local videos."
     if lang == "ru":
         title, desc = tool_ru.label(title), tool_ru.label(desc)
     top = head(lang,title+" v0.3 · NTG6",desc,"HU6, MBUX, projection, viewport",absurl(lang,"renderer"),"renderer")
@@ -1346,7 +1362,7 @@ def page_renderer(lang):
 <p class="sub after">Media stays in this tab. Videos play silently. Tap the preview to map a point back to the source. Press Escape to leave fullscreen.</p>
 </section>
 <section class="glass pad"><h2>What can two screens show?</h2>
-<p class="sub">Apple and Google document secondary navigation views. In this simulator, each display can play its own local video. The animated route uses synthetic map data. W213 API 081 compatibility remains unverified.</p>
+<p class="sub">Apple and Google document secondary navigation views. In this simulator, each display can play its own local video. The animated route uses synthetic map data. The simulation cannot establish vehicle compatibility.</p>
 <p class="more"><a href="{REPO}/blob/main/research/display-architecture.md#w213-facelift-dual-display">Dual Display report and test procedure ↗</a></p></section>
 <section class="glass pad"><h2>Read the test pattern</h2>
 <div class="grid c3">
@@ -1568,11 +1584,14 @@ for L in LANGS:
         f"- {T['p_sec']}: {BASE}/{pref}security-research.html",
         f"- {T['p_how']}: {BASE}/{pref}how-it-works.html",
         f"- {T['p_status']}: {BASE}/{pref}status.html",
+        f"- Wiki · {LANG_NAME[L]}: {REPO}/wiki/NTG6-{L}",
         f"- {T['p_repo']}: {REPO}",
     ])
     doc = f"""# Mercedes-Benz MBUX NTG6 / HU6 — {T['tagline']}
 
-> {T['summary']}
+> {SCOPE[L][1]}
+
+{SCOPE[L][2]}
 
 ## {T['h_facts']}
 {facts}

@@ -26,7 +26,7 @@ See the [paired measurement report](paired-projection.md) for the landmark metho
 
 [Try HU6 Projection Renderer v0.3](https://time4cs.github.io/mercedes-ntg6-hu6-research/projection-renderer.html) · [MIT source](../tools/projection/)
 
-The simulator uses two independent 1920 × 720 reference canvases. We chose the same dimensions for layout comparisons. Physical panel dimensions, negotiated video sizes and available drawing regions on the target W213 remain unverified. The speed, route, gauges and media card are synthetic.
+The simulator uses two independent 1920 × 720 reference canvases. We chose the same dimensions for layout comparisons. Physical panel dimensions, negotiated video sizes and available drawing regions on the W213 example remain unverified. The speed, route, gauges and media card are synthetic.
 
 ### Platform support and open questions
 
@@ -41,4 +41,4 @@ The simulator uses two independent 1920 × 720 reference canvases. We chose the 
 2. Keep the route position fixed and switch the center to 1280 × 720. Fit should use 66.7% of the panel. Crop should retain 66.7% of the source. Stretch should change the circles into ovals. The cluster should stay unchanged.
 3. For an owner observation with the vehicle parked, record model, market, full build, FreshUp, cluster configuration, phone OS and connection type. Compare the cluster before, during and after phone guidance with factory navigation inactive. Switch the center to media. Record map, turn prompts or neither, and redact locations and personal identifiers. Mark the source unknown unless independently established.
 
-**Status** — W213 facelift, ECE, API 081. No vehicle validation, wireless negotiation or second stream capture has been performed by this renderer.
+**Example configuration** — W213 facelift, ECE, API 081. No vehicle validation, wireless negotiation or second stream capture has been performed by this renderer.

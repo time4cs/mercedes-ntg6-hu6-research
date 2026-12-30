@@ -1,6 +1,6 @@
 ## Identify the connection before comparing images
 
-**Unverified** — Native wireless support on the target W213 API 081 configuration remains open. Record the connection separately from fullscreen and cluster behavior.
+**Unverified** — Direct wireless support depends on the receiver hardware and firmware in each vehicle. Confirm it separately for each platform. Record the connection separately from fullscreen and cluster behavior.
 
 | Observation | Record as |
 |---|---|

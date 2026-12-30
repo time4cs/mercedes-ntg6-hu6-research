@@ -1,6 +1,6 @@
 ### Can I enable fullscreen from this Wiki?
 
-The project has no verified activation procedure for a confirmed European API 081 build. The [tools](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/Open-Source-Tools) analyze local files and simulate display layouts.
+The project has no verified activation procedure that applies across all NTG6 configurations. The [tools](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/Open-Source-Tools) analyze local files and simulate display layouts.
 
 ### My display measures 12.3 inches. Is it 1920 × 720?
 

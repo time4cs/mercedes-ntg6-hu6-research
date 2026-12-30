@@ -1,6 +1,8 @@
 # Mercedes-Benz MBUX NTG6 / HU6 — 全屏 CarPlay 与 Android Auto（开源研究）
 
-> 一项独立的、由社区推动的研究，探讨能否在梅赛德斯-奔驰 MBUX NTG6 / HU6 车机上启用原生全屏 Apple CarPlay 和 Android Auto，并公开记录，使车主无需向商业刷机者付费。仅为参考层面：不提供漏洞利用代码、载荷或第三方固件。
+> 本开源项目研究所有配备 MBUX NTG6 / HU6 的梅赛德斯-奔驰车型上 Apple CarPlay 和 Android Auto 的全屏显示与无线连接，包括未列出的车型。
+
+请确认主机型号、硬件版本、销售地区、完整固件版本、API 和 FreshUp。分别记录屏幕分辨率和可见投影窗口的尺寸。仅凭 API 081 无法确认兼容性。
 
 ## 关键事实
 - NTG6 是梅赛德斯-奔驰 MBUX 平台的第一代；HU6 是其车机硬件。
@@ -25,6 +27,7 @@ English (https://time4cs.github.io/mercedes-ntg6-hu6-research/), Deutsch (https:
 - 已发布的安全研究: https://time4cs.github.io/mercedes-ntg6-hu6-research/zh/security-research.html
 - 工作原理与工具: https://time4cs.github.io/mercedes-ntg6-hu6-research/zh/how-it-works.html
 - 实时状态: https://time4cs.github.io/mercedes-ntg6-hu6-research/zh/status.html
+- Wiki · 中文: https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-zh
 - 代码仓库: https://github.com/time4cs/mercedes-ntg6-hu6-research
 
 ## 车型（MBUX NTG6 / HU6）
