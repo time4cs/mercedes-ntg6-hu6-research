@@ -750,6 +750,7 @@ def footer(lang):
 </div>
 <div>
 <p><a href="{REPO}">GitHub</a></p>
+<p><a href="{REPO}/wiki" hreflang="en">Wiki · EN</a></p>
 <p><a href="{FORM}">{t(lang,'report_cta')}</a></p>
 <p><a href="{REPO}/blob/main/SECURITY.md">Responsible disclosure</a></p>
 </div>
@@ -872,6 +873,7 @@ def page_index(lang):
     <a class="cta ghost" style="--d:0.44s" href="{href(lang,'wireless')}">{HOME_WIRELESS_CTA[lang]}</a>
 {explorer}    <a class="cta ghost" style="--d:0.48s" href="{href(lang,'status')}">{t(lang,'cta_status')}</a>
     <a class="cta ghost" style="--d:0.52s" href="{href(lang,'plain')}#tasks">{t(lang,'cta_tasks')}</a>
+    <a class="cta ghost" style="--d:0.54s" href="{REPO}/wiki" hreflang="en">Wiki · EN</a>
     <a class="cta ghost" style="--d:0.56s" href="{REPO}">{t(lang,'cta_github')}</a>
   </div>
 </section>

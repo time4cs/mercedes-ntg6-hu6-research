@@ -4,6 +4,8 @@ Can Apple CarPlay and Android Auto use the full width of the factory NTG6 displa
 
 **Project website:** <https://time4cs.github.io/mercedes-ntg6-hu6-research/>
 
+[**English Wiki**](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki) · [Compatibility matrix](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/Compatibility-Matrix) · [Tools guide](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/Open-Source-Tools) · [FAQ](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/FAQ)
+
 [Open NTG6 Configuration Explorer](https://time4cs.github.io/mercedes-ntg6-hu6-research/configuration-explorer.html) to compare numeric INI display settings locally. [Backup Analyzer v0.6](https://time4cs.github.io/mercedes-ntg6-hu6-research/configuration-explorer.html#backup) compares component fingerprints across TAR, TGZ and ZIP backups in your browser. [ELF Metadata Explorer](https://time4cs.github.io/mercedes-ntg6-hu6-research/configuration-explorer.html#elf) compares local ELF headers, GNU Build IDs and SHA-256. [Firmware Metadata Explorer](https://time4cs.github.io/mercedes-ntg6-hu6-research/configuration-explorer.html#metadata) reads explicit build fields and package license declarations. [W213 evidence and file guide](research/firmware-metadata.md). [Formats, privacy and limitations](research/backup-analyzer.md). Review the Markdown export before sharing. The included example uses synthetic data.
 
 [HU6 Projection Renderer v0.3 · Dual Display](https://time4cs.github.io/mercedes-ntg6-hu6-research/projection-renderer.html) · [W213 evidence report](research/display-architecture.md#w213-facelift-dual-display) · [MIT source and tests](tools/projection/) · [Archive notes](research/archive-notes/)

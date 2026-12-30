@@ -68,3 +68,28 @@ print(f"Verified {len(pages)} pages and {len(files)} language inventories.")
 explorer_html = (site / "configuration-explorer.html").read_text(encoding="utf-8")
 assert 'class="explorer-row"' in explorer_html and 'class="bar"' not in explorer_html
 assert "className='bar result'" not in explorer_html
+
+# Wiki links are external to Pages, but the Markdown sources live here.
+import re
+wiki = root / 'docs/wiki'
+repo = 'https://github.com/time4cs/mercedes-ntg6-hu6-research'
+home = repo + '/wiki'
+for name, page in pages.items():
+    assert ('a', home) in page.links, f'Missing Wiki link on {name}'
+for path in [root / 'README.md', *wiki.glob('*.md')]:
+    content = path.read_text(encoding='utf-8')
+    for slug in re.findall(re.escape(home) + r'/([\w-]+)', content):
+        assert (wiki / (slug + '.md')).is_file(), (path, slug)
+    if path.parent == wiki:
+        for local in re.findall(re.escape(repo) + r'/(?:blob|tree)/main/([^#)]+)', content):
+            assert (root / local).exists(), (path, local)
+        for target in re.findall(re.escape(base) + r'([^)]*)\)', content):
+            name, _, anchor = target.partition('#')
+            page = pages[name or 'index.html']
+            assert not anchor or anchor in page.ids, (path, target)
+for index in ['Home.md', '_Sidebar.md']:
+    contents = (wiki / index).read_text(encoding='utf-8')
+    for chapter in wiki.glob('*.md'):
+        if not chapter.name.startswith('_') and chapter.name != index:
+            assert f'({home}/{chapter.stem})' in contents, (index, chapter)
+print('Verified Wiki navigation, source paths and project site links.')
