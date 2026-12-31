@@ -6,6 +6,71 @@ Match the head unit hardware revision, market, full firmware build, FreshUp and 
 
 [English](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-en) · [Deutsch](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-de) · [Français](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-fr) · [Italiano](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-it) · [Español](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-es) · [Română](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-ro) · [Русский](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-ru) · [Nederlands](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-nl) · [Polski](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-pl) · [Português](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-pt) · [Türkçe](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-tr) · [中文](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-zh) · [Українська](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-uk) · [Čeština](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-cs) · [Svenska](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-sv)
 
+### [First milestone reached](https://github.com/time4cs/mercedes-ntg6-hu6-research/milestone/1)
+
+Thank you to CyberNinjaNo9 for publishing [MBUX-NTG6-Toolkit](https://github.com/CyberNinjaNo9/MBUX-NTG6-Toolkit), an independent open-source project for NTG6, under GPL-3.0. Compatibility still needs independent verification for each configuration.
+
+<details>
+<summary>14 more languages · Alte limbi</summary>
+
+### [Erster Meilenstein erreicht](https://github.com/time4cs/mercedes-ntg6-hu6-research/milestone/1)
+
+Danke an CyberNinjaNo9 für die Veröffentlichung des unabhängigen Open-Source-Projekts [MBUX-NTG6-Toolkit](https://github.com/CyberNinjaNo9/MBUX-NTG6-Toolkit) unter der GPL-3.0. Die Kompatibilität muss für jede Konfiguration unabhängig geprüft werden.
+
+### [Première étape franchie](https://github.com/time4cs/mercedes-ntg6-hu6-research/milestone/1)
+
+Merci à CyberNinjaNo9 pour la publication de [MBUX-NTG6-Toolkit](https://github.com/CyberNinjaNo9/MBUX-NTG6-Toolkit), un projet open source indépendant sous licence GPL-3.0. La compatibilité reste à vérifier indépendamment pour chaque configuration.
+
+### [Primo traguardo raggiunto](https://github.com/time4cs/mercedes-ntg6-hu6-research/milestone/1)
+
+Grazie a CyberNinjaNo9 per aver pubblicato [MBUX-NTG6-Toolkit](https://github.com/CyberNinjaNo9/MBUX-NTG6-Toolkit), un progetto open source indipendente con licenza GPL-3.0. La compatibilità richiede ancora una verifica indipendente per ogni configurazione.
+
+### [Primer hito alcanzado](https://github.com/time4cs/mercedes-ntg6-hu6-research/milestone/1)
+
+Gracias a CyberNinjaNo9 por publicar [MBUX-NTG6-Toolkit](https://github.com/CyberNinjaNo9/MBUX-NTG6-Toolkit), un proyecto independiente de código abierto con licencia GPL-3.0. Falta verificar de forma independiente la compatibilidad con cada configuración.
+
+### [Primul obiectiv atins](https://github.com/time4cs/mercedes-ntg6-hu6-research/milestone/1)
+
+Îi mulțumim lui CyberNinjaNo9 pentru publicarea [MBUX-NTG6-Toolkit](https://github.com/CyberNinjaNo9/MBUX-NTG6-Toolkit), un proiect open-source independent sub licența GPL-3.0. Compatibilitatea rămâne de verificat independent pentru fiecare configurație.
+
+### [Первая цель достигнута](https://github.com/time4cs/mercedes-ntg6-hu6-research/milestone/1)
+
+Благодарим CyberNinjaNo9 за публикацию [MBUX-NTG6-Toolkit](https://github.com/CyberNinjaNo9/MBUX-NTG6-Toolkit) — независимого проекта с открытым исходным кодом под лицензией GPL-3.0. Совместимость с каждой конфигурацией ещё предстоит проверить независимо.
+
+### [Eerste mijlpaal bereikt](https://github.com/time4cs/mercedes-ntg6-hu6-research/milestone/1)
+
+Dank aan CyberNinjaNo9 voor de publicatie van [MBUX-NTG6-Toolkit](https://github.com/CyberNinjaNo9/MBUX-NTG6-Toolkit), een onafhankelijk opensourceproject onder GPL-3.0. De compatibiliteit moet voor elke configuratie nog onafhankelijk worden getoetst.
+
+### [Pierwszy cel osiągnięty](https://github.com/time4cs/mercedes-ntg6-hu6-research/milestone/1)
+
+Dziękujemy CyberNinjaNo9 za opublikowanie [MBUX-NTG6-Toolkit](https://github.com/CyberNinjaNo9/MBUX-NTG6-Toolkit), niezależnego projektu z otwartym kodem na licencji GPL-3.0. Zgodność z każdą konfiguracją wymaga jeszcze niezależnego potwierdzenia.
+
+### [Primeiro marco alcançado](https://github.com/time4cs/mercedes-ntg6-hu6-research/milestone/1)
+
+Agradecemos a CyberNinjaNo9 pela publicação de [MBUX-NTG6-Toolkit](https://github.com/CyberNinjaNo9/MBUX-NTG6-Toolkit), um projeto independente de código aberto sob a licença GPL-3.0. A compatibilidade com cada configuração ainda precisa de verificação independente.
+
+### [İlk hedefe ulaştık](https://github.com/time4cs/mercedes-ntg6-hu6-research/milestone/1)
+
+Bağımsız bir açık kaynak projesi olan [MBUX-NTG6-Toolkit](https://github.com/CyberNinjaNo9/MBUX-NTG6-Toolkit) projesini GPL-3.0 lisansıyla yayımladığı için CyberNinjaNo9’a teşekkür ederiz. Her yapılandırma için uyumluluğun bağımsız olarak doğrulanması gerekiyor.
+
+### [首个里程碑已达成](https://github.com/time4cs/mercedes-ntg6-hu6-research/milestone/1)
+
+感谢 CyberNinjaNo9 以 GPL-3.0 许可证发布独立开源项目 [MBUX-NTG6-Toolkit](https://github.com/CyberNinjaNo9/MBUX-NTG6-Toolkit)。各项配置的兼容性仍需独立验证。
+
+### [Першої мети досягнуто](https://github.com/time4cs/mercedes-ntg6-hu6-research/milestone/1)
+
+Дякуємо CyberNinjaNo9 за публікацію [MBUX-NTG6-Toolkit](https://github.com/CyberNinjaNo9/MBUX-NTG6-Toolkit) — незалежного проєкту з відкритим кодом за ліцензією GPL-3.0. Сумісність із кожною конфігурацією ще потребує незалежної перевірки.
+
+### [První milník splněn](https://github.com/time4cs/mercedes-ntg6-hu6-research/milestone/1)
+
+Děkujeme CyberNinjaNo9 za zveřejnění nezávislého projektu [MBUX-NTG6-Toolkit](https://github.com/CyberNinjaNo9/MBUX-NTG6-Toolkit) s otevřeným kódem pod licencí GPL-3.0. Kompatibilitu je ještě třeba nezávisle ověřit pro každou konfiguraci.
+
+### [Första milstolpen nådd](https://github.com/time4cs/mercedes-ntg6-hu6-research/milestone/1)
+
+Tack till CyberNinjaNo9 för publiceringen av [MBUX-NTG6-Toolkit](https://github.com/CyberNinjaNo9/MBUX-NTG6-Toolkit), ett oberoende projekt med öppen källkod under GPL-3.0. Kompatibiliteten behöver fortfarande verifieras oberoende för varje konfiguration.
+
+</details>
+
 [How NTG6 gained full-width and wireless CarPlay and Android Auto](research/fullscreen-and-wireless.md) · What the Pico does and what API 081 can establish.
 
 **Project website:** <https://time4cs.github.io/mercedes-ntg6-hu6-research/>

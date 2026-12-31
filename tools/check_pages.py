@@ -78,6 +78,10 @@ repo = 'https://github.com/time4cs/mercedes-ntg6-hu6-research'
 home = repo + '/wiki'
 for name, page in pages.items():
     lang = name.split('/')[0] if '/' in name and not name.startswith('models/') else 'en'
+    if Path(name).name in ('index.html', 'status.html'):
+        assert 'milestone-1' in page.ids, name
+        assert ('a', repo + '/milestone/1') in page.links, name
+        assert ('a', 'https://github.com/CyberNinjaNo9/MBUX-NTG6-Toolkit') in page.links, name
     guide = f'{home}/NTG6-{lang}'
     assert ('a', guide) in page.links, f'Missing localized Wiki link on {name}'
     if Path(name).name != 'index.html':

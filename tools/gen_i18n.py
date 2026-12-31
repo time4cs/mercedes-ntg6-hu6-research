@@ -851,6 +851,20 @@ def scope_text(lang):
 SCOPE = {lang: scope_text(lang) for lang in LANGS}
 
 
+def milestone(lang):
+    # Share the reviewed translation with the Wiki. Render only the two known links.
+    page = (PROJECT / "docs/wiki" / f"NTG6-{lang}.md").read_text(encoding="utf-8")
+    heading, text = page.split("### [", 1)[1].strip().split("\n\n", 1)
+    title, target = heading.split("](", 1)
+    assert target == REPO + "/milestone/1)"
+    project = "https://github.com/CyberNinjaNo9/MBUX-NTG6-Toolkit"
+    before, after = text.split(f"[MBUX-NTG6-Toolkit]({project})")
+    return f"""<section class="milestone" id="milestone-1">
+<h2><a href="{REPO}/milestone/1"><span aria-hidden="true">✓ </span>{html.escape(title)}</a></h2>
+<p>{html.escape(before)}<a href="{project}">MBUX-NTG6-Toolkit</a>{html.escape(after)}</p>
+</section>"""
+
+
 def compatibility(lang):
     title, intro, hardware, test = map(html.escape, SCOPE[lang])
     return f"""<section class="glass pad" id="compatibility">
@@ -906,6 +920,7 @@ def page_index(lang):
   </div>
 </section>
 
+{milestone(lang)}
 <div class="stats">{stats_html}</div>
 </main>
 </div>
@@ -1194,6 +1209,7 @@ def page_status(lang):
         f'<p class="lede" id="headline">{t(lang,"status_loading")}</p><p class="updated" id="updated"></p>')
     status_url = ROOT + ("status.json" if lang=="en" else f"status.{lang}.json")
     b=f"""{top}
+{milestone(lang)}
 {measured(lang)}
 {compatibility(lang)}
 <section class="glass pad"><h2>{t(lang,'status_progress_h')}</h2><div class="bars" id="bars"></div></section>

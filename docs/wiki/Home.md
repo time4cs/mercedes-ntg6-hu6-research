@@ -2,6 +2,10 @@
 
 [English](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-en) · [Deutsch](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-de) · [Français](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-fr) · [Italiano](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-it) · [Español](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-es) · [Română](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-ro) · [Русский](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-ru) · [Nederlands](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-nl) · [Polski](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-pl) · [Português](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-pt) · [Türkçe](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-tr) · [中文](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-zh) · [Українська](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-uk) · [Čeština](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-cs) · [Svenska](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/NTG6-sv)
 
+### [First milestone reached](https://github.com/time4cs/mercedes-ntg6-hu6-research/milestone/1)
+
+Thank you to CyberNinjaNo9 for publishing [MBUX-NTG6-Toolkit](https://github.com/CyberNinjaNo9/MBUX-NTG6-Toolkit), an independent open-source project for NTG6, under GPL-3.0. Compatibility still needs independent verification for each configuration.
+
 
 **All Mercedes-Benz vehicles equipped with MBUX NTG6 / HU6 are welcome, regardless of model, market or API level.** We study fullscreen and wireless connections independently for each platform.
 

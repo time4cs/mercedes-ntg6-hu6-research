@@ -184,3 +184,9 @@ body.home{
     transition-duration:.01ms!important;scroll-behavior:auto!important}
   .bg .glow,.bg .grid{animation:none!important}
 }
+
+.milestone{width:100%;max-width:760px;margin:20px auto 0;padding:16px 20px;text-align:center;border:1px solid var(--panel-brd,rgba(255,255,255,.2));border-radius:18px;background:var(--tile,rgba(255,255,255,.06));overflow-wrap:anywhere}
+.milestone h2{margin:0;font:600 16px/1.4 var(--font-sans)}
+.milestone p{margin:6px 0 0;font-size:14px;line-height:1.55;color:#d4d8e2}
+.milestone a{color:#8ce4d5;text-decoration:none}
+.milestone a:hover,.milestone a:focus-visible{text-decoration:underline}
