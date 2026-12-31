@@ -1,10 +1,10 @@
-# Firmware Metadata Explorer · Backup Analyzer v0.6
+# Firmware Metadata Explorer · Backup Analyzer v0.7
 
 [Open the local viewer](https://time4cs.github.io/mercedes-ntg6-hu6-research/configuration-explorer.html#metadata) · [Download the offline kit](https://time4cs.github.io/mercedes-ntg6-hu6-research/hu6-offline-tools.zip)
 
-## What Mercedes-Benz discloses for the W213
+## What Mercedes-Benz discloses for the E-Class
 
-The [2022 E-Class MBUX manual, p. 48](https://static.oneweb.mercedes-benz.com/css-oom-assets/en-mt/pdf/mercedes-e-class-sedan-2022-july-w213-mbux-owners-manual-1.pdf#page=48) points owners to the vehicle documentation and online license information. The [Mercedes-Benz license portal](https://www.mercedes-benz.com/opensource) supplies an [E-Class 213 license document](https://moba.i.mercedes-benz.com/bai-cars/ba/foss/content/en/Cars/pdfs/FOSS_License_E-Class_213.pdf).
+The [Mercedes-Benz license portal](https://www.mercedes-benz.com/opensource) supplies an [E-Class 213 license document](https://moba.i.mercedes-benz.com/bai-cars/ba/foss/content/en/Cars/pdfs/FOSS_License_E-Class_213.pdf).
 
 The **Headunit** column on pages 4–6 marks the following examples. These are license entries across model configurations. Mercedes cautions on page 4 that equipment and country can affect applicability.
 

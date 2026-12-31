@@ -34,16 +34,16 @@
 #state {color:#ffd58b}
 #err {color:#ffb09f}
 @media(max-width:740px){.explorer .compare-grid{grid-template-columns:1fr}}
-#metadata,#elf{margin:22px 0;padding:18px;border:1px solid var(--panel-brd);background:var(--tile);border-radius:18px}
+#integrity,#metadata,#elf{margin:22px 0;padding:18px;border:1px solid var(--panel-brd);background:var(--tile);border-radius:18px}
 #elfSource,#metaSource,#metaCount{color:var(--good);font-size:14px}
 #metaRows td,#elfRows td{vertical-align:top;max-width:260px;overflow-wrap:anywhere}
 #metaRows small{color:var(--body);font-size:11px}
 #metadata th,#elf th{position:sticky;top:0;background:#131622}
-#metadata h3,#elf h3{margin:0;font-size:20px}
+#integrity h3,#metadata h3,#elf h3{margin:0;font-size:20px}
 </style>
 <div class="explorer">
 <section class="glass pad" id="backup" aria-labelledby="archive-title">
-<div class="explorer-row"><h2 id="archive-title">Backup Analyzer <small>v0.6</small></h2><button id="sample">Try sample archives</button></div>
+<div class="explorer-row"><h2 id="archive-title">Backup Analyzer <small>v0.7</small></h2><button id="sample">Try sample archives</button></div>
 <p>Compare authorized backups from the same head unit and software build. Select TAR, TGZ, ZIP, ELF or individual metadata files for one or both sides. Files stay in your browser.</p>
 <div class="compare-grid">
 <label><b>A · Reference</b><input id="archives" type="file" multiple></label>
@@ -51,6 +51,18 @@
 </div>
 <div class="explorer-row"><button class="cta" id="compareFiles">Scan &amp; compare</button><button id="cancelScan" hidden>Stop</button><button id="forget">Clear all</button></div>
 <div id="scanStatus" role="status">No files selected. You can also paste INI text below.</div>
+<div id="integrity" style="scroll-margin-top:110px">
+<div class="explorer-row"><h3>ZIP integrity comparison</h3><button id="zipCheck">Compare ZIP contents</button></div>
+<p>Select one ZIP in A and one in B above. Compare SHA-256 for both archives and each file at the same path. Paths stay in this tab.</p>
+<div role="status" id="zipStatus"></div>
+<div id="zipResults" hidden>
+<div class="grid c2" id="zipHashes"></div>
+<div class="grid c2" id="zipTotals"></div>
+<details id="zipDetails"><summary>Changed paths</summary><ul id="zipPaths" style="max-height:300px;overflow:auto"></ul></details>
+</div>
+<details><summary>Limits and interpretation</summary><p>Standard ZIP only. Up to 64 MiB per archive, 2,000 entries, 32 MiB per file and 128 MiB expanded per archive. Directories are excluded from counts. Repacking can change the archive hash without changing file contents. Matching hashes do not verify authorship, safety or vehicle compatibility.</p></details>
+<a href="https://time4cs.github.io/mercedes-ntg6-hu6-research/archive-review.html#revisions">See the two reference archives ↗</a>
+</div>
 <div id="elf" style="scroll-margin-top:110px">
 <div class="explorer-row"><h3>ELF Metadata Explorer</h3><span id="elfSource">Local only</span></div>
 <p id="elfStatus" role="status">Choose an ELF file on either side or try the sample archives. Compare architecture, GNU Build ID and file fingerprints.</p>
@@ -345,7 +357,52 @@ function showElf(sides,sample,failed){
   }
   select.onchange=update;el('elfResults').hidden=false;update();
 }
+function resetZip(){
+  el('zipStatus').textContent='';
+  el('zipResults').hidden=true;
+  el('zipDetails').open=false;
+  for(const id of ['zipHashes','zipTotals','zipPaths'])el(id).replaceChildren();
+}
+el('zipCheck').onclick=async()=>{
+  job?.abort();job=null;
+  clearComparison();
+  el('inventory').replaceChildren();el('scanStatus').textContent='';
+  el('cancelScan').hidden=true;
+  const a=el('archives').files,b=el('archivesB').files,status=el('zipStatus');
+  if(a.length!==1||b.length!==1){
+    status.textContent='Choose one ZIP on each side.';return;
+  }
+  const task=new AbortController();
+  job=task;el('cancelScan').hidden=false;
+  status.textContent='Checking CRC and SHA-256 locally…';
+  try{
+    const {sha256,counts,changes}=await BackupAnalyzer.compareZip(a[0],b[0],task.signal);
+    if(job!==task)return;
+    const labels={same:'Unchanged',changed:'Changed',added:'Added',removed:'Removed'};
+    const card=(id,title,value)=>{
+      const item=document.createElement('article'),heading=document.createElement('strong');
+      heading.textContent=title;
+      item.append(heading,document.createElement('br'),value);
+      el(id).append(item);
+    };
+    sha256.forEach((hash,i)=>card('zipHashes',(i?'B':'A')+' · SHA-256',hash));
+    for(const [key,value] of Object.entries(counts))card('zipTotals',labels[key],String(value));
+    for(const {path,state} of changes){
+      const li=document.createElement('li');li.textContent=labels[state]+' · '+path;
+      el('zipPaths').append(li);
+    }
+    el('zipDetails').hidden=!changes.length;
+    el('zipResults').hidden=false;
+    status.textContent=sha256[0]===sha256[1]?'Identical ZIP files.':changes.length?
+      'File contents or paths differ.':'Same files and paths. ZIP bytes differ.';
+  }catch(error){
+    if(job===task){resetZip();status.textContent='Comparison incomplete. '+error.message}
+  }finally{
+    if(job===task){job=null;el('cancelScan').hidden=true}
+  }
+};
 function clearComparison(){
+  resetZip();
   resetElf();
   resetMetadata();
   el('comparison').hidden=true;

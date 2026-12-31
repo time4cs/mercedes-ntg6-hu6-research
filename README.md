@@ -14,11 +14,11 @@ Match the head unit hardware revision, market, full firmware build, FreshUp and 
 
 [**English Wiki**](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki) · [Compatibility matrix](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/Compatibility-Matrix) · [Tools guide](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/Open-Source-Tools) · [FAQ](https://github.com/time4cs/mercedes-ntg6-hu6-research/wiki/FAQ)
 
-[Open NTG6 Configuration Explorer](https://time4cs.github.io/mercedes-ntg6-hu6-research/configuration-explorer.html) to compare numeric INI display settings locally. [Backup Analyzer v0.6](https://time4cs.github.io/mercedes-ntg6-hu6-research/configuration-explorer.html#backup) compares component fingerprints across TAR, TGZ and ZIP backups in your browser. [ELF Metadata Explorer](https://time4cs.github.io/mercedes-ntg6-hu6-research/configuration-explorer.html#elf) compares local ELF headers, GNU Build IDs and SHA-256. [Firmware Metadata Explorer](https://time4cs.github.io/mercedes-ntg6-hu6-research/configuration-explorer.html#metadata) reads explicit build fields and package license declarations. [Firmware metadata guide · W213 example](research/firmware-metadata.md). [Formats, privacy and limitations](research/backup-analyzer.md). Review the Markdown export before sharing. The included example uses synthetic data.
+[Open NTG6 Configuration Explorer](https://time4cs.github.io/mercedes-ntg6-hu6-research/configuration-explorer.html) to compare numeric INI display settings locally. [Compare ZIP integrity](https://time4cs.github.io/mercedes-ntg6-hu6-research/configuration-explorer.html#integrity) checks every file in two small ZIP archives. [Backup Analyzer v0.7](https://time4cs.github.io/mercedes-ntg6-hu6-research/configuration-explorer.html#backup) compares component fingerprints across TAR, TGZ and ZIP backups in your browser. [ELF Metadata Explorer](https://time4cs.github.io/mercedes-ntg6-hu6-research/configuration-explorer.html#elf) compares local ELF headers, GNU Build IDs and SHA-256. [Firmware Metadata Explorer](https://time4cs.github.io/mercedes-ntg6-hu6-research/configuration-explorer.html#metadata) reads explicit build fields and package license declarations. [Firmware metadata guide](research/firmware-metadata.md). [Formats, privacy and limitations](research/backup-analyzer.md). Review the Markdown export before sharing. The included example uses synthetic data.
 
-[HU6 Projection Renderer v0.3 · Dual Display](https://time4cs.github.io/mercedes-ntg6-hu6-research/projection-renderer.html) · [Dual-display study · W213 example](research/display-architecture.md#w213-facelift-dual-display) · [MIT source and tests](tools/projection/) · [Archive notes](research/archive-notes/)
+[HU6 Projection Renderer v0.3 · Dual Display](https://time4cs.github.io/mercedes-ntg6-hu6-research/projection-renderer.html) · [Dual-display study](research/display-architecture.md#dual-display-geometry) · [MIT source and tests](tools/projection/) · [Archive notes](research/archive-notes/)
 
-[HU6 archive review](https://time4cs.github.io/mercedes-ntg6-hu6-research/archive-review.html) · [38-entry inventory](research/archive-review.md#file-inventory) · [Credits and sources](research/archive-review.md#credits-and-provenance) · [FUP3 and FUP4 evidence](research/firmware-compatibility.md#european-api-081-evidence) · [Build form](research/hu6-build-evidence.md)
+[HU6 archive review](https://time4cs.github.io/mercedes-ntg6-hu6-research/archive-review.html) · [Revision history and fingerprints](research/archive-review.md#archive-revisions) · [43-entry inventory](research/archive-review.md#file-inventory) · [Credits and sources](research/archive-review.md#credits-and-provenance) · [FUP3 and FUP4 evidence](research/firmware-compatibility.md#european-api-081-evidence) · [Build form](research/hu6-build-evidence.md)
 
 **Status — open question.** No standard coding procedure or compatible HU6 build has been verified here. Contributor reports describe separate Windows applications. None establishes which changes are necessary on a vehicle.
 
@@ -36,7 +36,7 @@ Match the head unit hardware revision, market, full firmware build, FreshUp and 
 | SUV | GLC / GLC Coupé | X253 / C253 | Facelift, 2019–2023 |
 | SUV | GLE / GLE Coupé | V167 / C167 | From 2018–2019 |
 | SUV | GLS | X167 | From 2019 |
-| Passenger car | E-Class sedan / estate | W213 / S213 | Facelift, 2020–2023 |
+| Passenger car | E-Class sedan / estate | Series 213 | Facelift, 2020–2023 |
 | Passenger car | E-Class Coupé / Cabriolet | C238 / A238 | Facelift, 2020–2023 |
 | Passenger car | CLS | C257 | Varies by model year |
 | Performance | Mercedes-AMG GT 4-Door Coupé | X290 | Varies by model year |

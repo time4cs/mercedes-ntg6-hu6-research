@@ -12,7 +12,7 @@ body:
     id: model
     attributes:
       label: Vehicle series and model year
-      placeholder: W177, W167, W213…
+      placeholder: W177, W167, X247…
     validations:
       required: true
   - type: input

@@ -22,6 +22,7 @@ Can the factory MBUX display show more of a phone app without stretching it? Thi
 
 - **Verified** — A repeatable check supports the specific claim within its stated scope.
 - **Reported** — A contributor or source describes the result. Independent confirmation is pending.
+- **Contributor-supplied · unverified** — An owner or operator provided an identifier or observation without independent confirmation.
 - **Unverified** — The available evidence cannot establish the claim.
 - **Experimental** — A simulation or working model illustrates an idea.
 

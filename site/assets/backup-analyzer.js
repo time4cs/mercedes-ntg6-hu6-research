@@ -179,7 +179,7 @@ const BackupAnalyzer = (() => {
     return {read, finish, close:()=>reader.cancel().catch(()=>{})};
   }
   const inflate = (file, type) => file.stream().pipeThrough(new DecompressionStream(type));
-  async function scan(file, signal = new AbortController().signal, progress = ()=>{}) {
+  async function scan(file, signal = new AbortController().signal, progress = ()=>{}, integrity = false) {
     const found = [];
     let manifestBytes=0, metadataRows=0;
     let hashed = 0, entries = 0, retained = 0, skipped = 0;
@@ -233,12 +233,19 @@ const BackupAnalyzer = (() => {
       check(start >= 0 && length >= 0 && start+length <= file.size);
       return new Uint8Array(await file.slice(start, start+length).arrayBuffer());
     };
-    if(file.size>=4 && isElf(await slice(0,4))){
+    const hashes = new Map();
+    if(integrity){
+      check(file.size<=64*MiB, 'ZIP exceeds 64 MiB.');
+      check(globalThis.crypto?.subtle,'SHA-256 unavailable');
+      const signature=new DataView((await slice(0,4)).buffer).getUint32(0,true);
+      check(signature===0x04034b50 || signature===0x06054b50,'Select a standard ZIP file.');
+    }
+    if(!integrity && file.size>=4 && isElf(await slice(0,4))){
       check(file.size<=64*MiB,'Select an ELF file up to 64 MiB.');
       await collect(file.name||'local.elf',file.size,true,()=>slice(0,file.size),true);
       return {found,entries:1,skipped};
     }
-    if(file.name && metadataName.test(file.name)){
+    if(!integrity && file.name && metadataName.test(file.name)){
       await collect(file.name,file.size,true,()=>slice(0,file.size));
       return {found,entries:1,skipped};
     }
@@ -254,6 +261,7 @@ const BackupAnalyzer = (() => {
       check(!end.getUint32(i+4,true) && n===end.getUint16(i+8,true) && n<65535 &&
             length<=32*MiB && start+length===file.size-tail.length+i, 'Unsupported ZIP layout, ZIP64 or split archive.');
       const data=await slice(start,length), view=new DataView(data.buffer);
+      if(integrity)check(n<=2000,'ZIP exceeds 2,000 entries.');
       let pos=0;
       for(let j=0;j<n;j++){
         tick();
@@ -263,7 +271,7 @@ const BackupAnalyzer = (() => {
         const nameLen=u16(28), off=u32(42), kind=(u32(38)>>>28), next=pos+46+nameLen+u16(30)+u16(32);
         check(next<=length && !u16(34) && Math.max(size,packed,off)<0xffffffff,'Invalid or ZIP64 entry.');
         const path=decode(data.subarray(pos+46,pos+46+nameLen));
-        if(!path.endsWith('/')) await collect(path,size,kind===0||kind===8,async()=>{
+        const readEntry=async()=>{
           check(!(flags&1) && (method===0||method===8) && packed<=65*MiB,'Encrypted or unsupported ZIP component entry.');
           const h=new DataView((await slice(off,30)).buffer);
           check(h.getUint32(0,true)===0x04034b50 && h.getUint16(8,true)===method && !(h.getUint16(6,true)&1));
@@ -282,10 +290,23 @@ const BackupAnalyzer = (() => {
             check((~sum>>>0)===crc,'ZIP component checksum mismatch.');
             return bytes;
           } finally { await r.close(); }
-        });
+        };
+        if(integrity){
+          const directory=path.endsWith('/');
+          check(path && path.length<=1024 && !/[\x00-\x1f\u007f\u202a-\u202e\ufffd]/.test(path)
+            && !hashes.has(path) && !(flags&1) && (directory?size===0:(kind===0||kind===8)),
+            'Duplicate, special or invalid ZIP entry.');
+          check(size<=32*MiB && (hashed+=size)<=128*MiB,'Decompressed size limit exceeded.');
+          const bytes=await readEntry();
+          if(!directory)hashes.set(path,await fingerprint(bytes));
+        }else if(!path.endsWith('/')) await collect(path,size,kind===0||kind===8,readEntry);
         pos=next;
       }
       check(pos===length);
+      if(integrity){
+        signal.throwIfAborted();
+        return {hashes,sha256:await fingerprint(await file.arrayBuffer())};
+      }
     } else {
       const gzip=magic[0]===31 && magic[1]===139;
       const r=streamReader(gzip?inflate(file,'gzip'):file.stream(),signal,limit);
@@ -338,6 +359,24 @@ const BackupAnalyzer = (() => {
       return {name:name==='remoteui'?'RemoteUI':name,labels,result};
     });
   }
-  return {scan,compare,metadata,elf};
+  async function fingerprint(bytes){
+    const value=await crypto.subtle.digest('SHA-256',bytes);
+    return Array.from(new Uint8Array(value),b=>b.toString(16).padStart(2,'0')).join('');
+  }
+  async function compareZip(a,b,signal=new AbortController().signal){
+    const left=await scan(a,signal,undefined,true);
+    signal.throwIfAborted();
+    const right=await scan(b,signal,undefined,true);
+    signal.throwIfAborted();
+    const counts={same:0,changed:0,added:0,removed:0}, changes=[];
+    for(const path of new Set([...left.hashes.keys(),...right.hashes.keys()])){
+      const x=left.hashes.get(path),y=right.hashes.get(path);
+      const state=!x?'added':!y?'removed':x===y?'same':'changed';
+      counts[state]++;
+      if(state!=='same')changes.push({path,state});
+    }
+    return {sha256:[left.sha256,right.sha256],counts,changes};
+  }
+  return {scan,compare,metadata,elf,compareZip};
 })();
 if (typeof module !== 'undefined') module.exports = BackupAnalyzer;

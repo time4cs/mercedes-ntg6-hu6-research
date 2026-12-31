@@ -2,9 +2,9 @@
 
 Open index.html locally in Chrome or Edge. No server, npm installation or network connection is required. Try the test pattern, or open a locally authorized PNG, JPEG, WebP or browser-supported video. Video playback is silent. Press Escape to leave fullscreen. Tap in the normal preview to see the mapping. Media stays in memory.
 
-## Dual-display example using the W213 facelift
+## Dual-display example for HU6
 
-Play the 45-second route or move the route slider and switch between dials, a wide map and turn guidance. The center display keeps its own source. Choose a test pattern for geometry checks or load local media. Fullscreen pair shows both panels together. All route and instrument data is simulated. Both 1920 × 720 canvases are design assumptions. See the [display report](https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/display-architecture.md#w213-facelift-dual-display).
+Play the 45-second route or move the route slider and switch between dials, a wide map and turn guidance. The center display keeps its own source. Choose a test pattern for geometry checks or load local media. Fullscreen pair shows both panels together. All route and instrument data is simulated. Both 1920 × 720 canvases are design assumptions. See the [display report](https://github.com/time4cs/mercedes-ntg6-hu6-research/blob/main/research/display-architecture.md#dual-display-geometry).
 
 ## Two local videos
 

@@ -52,8 +52,8 @@ while queue:
             if tag == "a":
                 queue.append(dest)
 assert seen == pages.keys(), pages.keys() - seen
-assert {"backup","elf","elfSelect","elfRows","elfCSV","elfJSON","metadata","metaRows","metaSave"} <= pages["configuration-explorer.html"].ids
-assert {"inventory", "evidence", "credits", "fileQuery", "fileType"} <= pages["archive-review.html"].ids
+assert {"backup","integrity","zipCheck","zipResults","elf","elfSelect","elfRows","elfCSV","elfJSON","metadata","metaRows","metaSave"} <= pages["configuration-explorer.html"].ids
+assert {"inventory", "evidence", "credits", "revisions", "provenance", "fileQuery", "fileType"} <= pages["archive-review.html"].ids
 assert {"run", "clusterFile", "clusterPlay", "clusterScale", "cluster", "clusterMode", "both", "pair", "route", "panel", "mode", "demo", "stats", "full"} <= pages["projection-renderer.html"].ids
 files = list(site.rglob("llms.txt"))
 assert len(files) >= 15
@@ -62,6 +62,8 @@ for path in files:
     assert path.stat().st_size and path.read_bytes() == source.read_bytes(), source
     suffix = "" if path.parent == site else "." + path.parent.name
     json.loads((site / f"status{suffix}.json").read_text())
+assert (site / "archive-review.html").read_text().count("revisions/") >= 5
+assert "v0.7" in (site / "configuration-explorer.html").read_text()
 print(f"Verified {len(pages)} pages and {len(files)} language inventories.")
 
 # The shared .bar class clips content to an 8px progress track.

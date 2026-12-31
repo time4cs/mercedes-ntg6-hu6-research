@@ -10,7 +10,7 @@
     "id": "HU6-002",
     "series": "GLE W167 pre-facelift", "region": null, "hardware": null, "resolution": null, "api": "081", "estand": null, "freshup": null,
     "platform": "Android Auto", "display": null, "window": null,
-    "evidence": "Unverified", "result": "An owner identified this vehicle and API level. No paired Android Auto measurements were supplied.",
+    "evidence": "Contributor-supplied · unverified", "result": "An owner identified this vehicle and API level. No paired Android Auto measurements were supplied.",
     "source": "https://benzpro.ru/forum/posts/101755/"
   }
 ]

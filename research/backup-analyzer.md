@@ -1,6 +1,14 @@
-# Backup Analyzer v0.6
+# Backup Analyzer v0.7
 
 [Open the analyzer](https://time4cs.github.io/mercedes-ntg6-hu6-research/configuration-explorer.html#backup). Use **Try sample archives**, then **Load A** on the first result and **Load B** on the second. The example uses fabricated INI data. On a 1920 × 720 panel the two rectangles cover 65.6% and 100% of the area. A larger rectangle does not establish that more content is visible.
+
+## ZIP integrity comparison
+
+[Compare two ZIP archives](https://time4cs.github.io/mercedes-ntg6-hu6-research/configuration-explorer.html#integrity) by selecting one authorized ZIP in A and one in B and choosing **Compare ZIP contents**. This optional check reads every regular file, including files outside the normal component scan. It checks each CRC and calculates SHA-256 for the ZIP bytes and the decompressed contents of each exact path. Changing compression, timestamps or order can change the outer fingerprint alone. Renaming a file counts as removal and addition. Empty directories are excluded.
+
+The browser needs Web Crypto and support for the ZIP compression method. Use standard stored or deflated ZIP files with UTF-8 paths, up to 64 MiB per archive, 2,000 entries, 32 MiB per file and 128 MiB expanded per side. Unsupported entries, duplicate file paths and damaged data stop comparison. Nothing is executed or written to disk. Paths stay in this tab. The sample TAR pair demonstrates the regular scan only.
+
+The [reference comparison](archive-review.md#archive-revisions) has 37 unchanged, one changed, five added and zero removed files. File equality does not authenticate a contributor's vehicle claim.
 
 ## ELF Metadata Explorer
 
@@ -14,7 +22,7 @@ Comparison uses case-insensitive basenames. Duplicate matches remain unresolved.
 
 ## Firmware Metadata Explorer
 
-[Explore local manifests](https://time4cs.github.io/mercedes-ntg6-hu6-research/configuration-explorer.html#metadata) or read the [W213 example, supported formats and limitations](firmware-metadata.md). The example deliberately leaves FreshUp unknown.
+[Explore local manifests](https://time4cs.github.io/mercedes-ntg6-hu6-research/configuration-explorer.html#metadata) or read the [E-Class example, supported formats and limitations](firmware-metadata.md). The example deliberately leaves FreshUp unknown.
 
 ## Inspect an existing backup
 

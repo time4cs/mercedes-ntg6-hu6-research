@@ -538,7 +538,7 @@ def t(lang, key):
 # ---------------------------------------------------------------------------
 # Models
 MODELS = [
- ("e-class-w213","E-Class","sedan and estate","W213 / S213","2016–2023","E-Class W213"),
+ ("e-class-sedan-estate","E-Class","sedan and estate","Series 213","2016–2023","E-Class"),
  ("a-class-w177","A-Class","hatchback and sedan","W177 / V177","2018–2025","A-Class W177"),
  ("b-class-w247","B-Class","compact MPV","W247","2019–2025","B-Class W247"),
  ("cla-c118","CLA","coupe","C118 / X118","2019–2025","CLA C118"),
@@ -1280,7 +1280,7 @@ def registry_page(lang):
     cards = []
     for r in records:
         assert r["source"].startswith("https://")
-        assert r["evidence"] in ("Reported","Unverified","Verified")
+        assert r["evidence"] in ("Reported","Unverified","Verified","Contributor-supplied · unverified")
         fields = [('API level','api'),('Region','region'),('E_STAND','estand'),('FreshUp','freshup'),
                   ('Hardware revision','hardware'),('Panel','display'),('Panel resolution','resolution'),('Visible window','window')]
         values = ''.join(f'<div><dt>{label}</dt><dd>{html.escape(r[key] or "Unknown")}</dd></div>' for label,key in fields)
@@ -1294,13 +1294,14 @@ def registry_page(lang):
 <p class="sub">Search by series, API, market, E_STAND or FreshUp. Each result describes one platform. Unknown fields stay open until a source identifies them.</p>
 <div class="filters"><label>Search records<input type="search" id="findRecord" placeholder="W167, 081, 1920…"></label>
 <label>Platform<select id="pickPlatform"><option value="">All platforms</option><option>Apple CarPlay</option><option>Android Auto</option></select></label>
-<label>Evidence<select id="pickLevel"><option value="">All levels</option><option>Reported</option><option>Unverified</option><option>Verified</option></select></label>
+<label>Evidence<select id="pickLevel"><option value="">All levels</option><option>Reported</option><option>Unverified</option><option>Verified</option><option>Contributor-supplied · unverified</option></select></label>
 <button id="clearFilters" type="button">Reset</button></div>
 <p role="status" id="recordCount">{len(records)} records</p>
 <div class="grid c2" id="records">{''.join(cards)}</div>
 <div class="btns"><a class="cta ghost" download href="hu6-registry.json">Download all records · JSON</a>
 <a class="cta ghost" href="configuration-explorer.html#metadata">Check local metadata</a></div></section>
 <section class="glass pad"><h2>How to read the registry</h2>
+<p><strong>Contributor-supplied · unverified</strong> marks an owner or operator statement awaiting independent evidence.</p>
 <p><strong>Reported</strong> means a contributor described a measurement. <strong>Unverified</strong> means key evidence is missing. <strong>Verified</strong> requires an independent repeat on the identified build.</p>
 <p>All NTG6 vehicles and markets are welcome. Match hardware revision, firmware build and panel resolution. API 081 alone cannot establish compatibility.</p>
 <a href="{REPO}/wiki/Compatibility-Matrix">Read the compatibility guide ↗</a></section>
@@ -1347,7 +1348,7 @@ def page_renderer(lang):
         for name in ("index.html","projection.js","dual.js","test.cjs","README.md","LICENSE"):
             archive.write(source / name, name)
     title = "HU6 Projection Renderer"
-    desc = "Explore dual displays using the W213 as an example. Follow animated guidance or play two independent local videos."
+    desc = "Explore dual displays in the HU6 simulator. Follow animated guidance or play two independent local videos."
     if lang == "ru":
         title, desc = tool_ru.label(title), tool_ru.label(desc)
     top = head(lang,title+" v0.3 · NTG6",desc,"HU6, MBUX, projection, viewport",absurl(lang,"renderer"),"renderer")
@@ -1363,7 +1364,7 @@ def page_renderer(lang):
 </section>
 <section class="glass pad"><h2>What can two screens show?</h2>
 <p class="sub">Apple and Google document secondary navigation views. In this simulator, each display can play its own local video. The animated route uses synthetic map data. The simulation cannot establish vehicle compatibility.</p>
-<p class="more"><a href="{REPO}/blob/main/research/display-architecture.md#w213-facelift-dual-display">Dual Display report and test procedure ↗</a></p></section>
+<p class="more"><a href="{REPO}/blob/main/research/display-architecture.md#dual-display-geometry">Dual Display report and test procedure ↗</a></p></section>
 <section class="glass pad"><h2>Read the test pattern</h2>
 <div class="grid c3">
 <div class="card"><h3>Fit</h3><p>Keep both circles round and all four edges visible. A narrower image leaves space on each side.</p></div>
@@ -1395,7 +1396,7 @@ def page_explorer(lang):
     policy = LOCAL_POLICY
     top = top.replace("<head>", "<head>\n"+policy).replace("</head>", style+"</style>\n</head>")
     hero = inner_top(lang,"","explorer",None,"Configuration Explorer",[APPLE,ANDROID],
-                     "Local processing · v0.6","Configuration Explorer",f'<p class="lede">{desc}</p>')
+                     "Local processing · v0.7","Configuration Explorer",f'<p class="lede">{desc}</p>')
     if lang == "ru":
         hero = tool_ru.fragment(hero)
     page = "\n".join([top, hero.replace("\n  \n", "\n"), content, "</main>", footer(lang), page_end()])
@@ -1446,7 +1447,7 @@ def page_evidence():
     desc = review.split("\n\n")[1]
     header_html = head("en",title+" · NTG6 RemoteUI",desc,"HU6, RemoteUI, API 081",absurl("en","evidence"),"evidence")
     hero = inner_top("en","how","evidence",None,title,[APPLE,icon("file-lines")],
-        "38 files · Static review",title,f'<p class="lede">{desc}</p>',
+        "38 → 43 files · Static review",title,f'<p class="lede">{desc}</p>',
         '<div class="btns"><a class="cta" href="#evidence">Check compatibility</a><a class="cta ghost" href="#inventory">File inventory</a><a class="cta ghost" href="#credits">Credits</a></div>')
     comparison = section(review,"Comparing the two accounts")
     # Render the controlled Markdown list from the report, with HTTPS links only.
@@ -1459,6 +1460,13 @@ def page_evidence():
         credits.append(f'<article class="card"><p><strong>{html.escape(name)}</strong> {body}</p></article>')
     guide = section(review,"Reading the inventory")
     return [header_html,hero,f"""
+<section class="glass pad" id="revisions" style="overflow-wrap:anywhere;scroll-margin-top:110px"><h2>Archive revisions</h2>
+{paragraphs(section(review,"Archive revisions").split(chr(10)*2)[0])}
+{table("Archive fingerprints",section(review,"Archive revisions"),2)}
+<div class="btns"><a class="cta" href="configuration-explorer.html#integrity">Compare ZIP files locally</a><a class="cta ghost" href="#inventory">Browse 43 entries</a></div></section>
+<section class="glass pad" id="provenance" style="overflow-wrap:anywhere"><h2>Identifier provenance</h2>
+{table("Source and verification",section(review,"Identifier provenance"),3)}
+{paragraphs(section(review,"Identifier provenance").split(chr(10)*2)[-1])}</section>
 <section class="glass pad"><h2>Stream, window and panel</h2>
 <div class="grid c2">{screen("Observed window · 1280 × 708")}{screen("Proposed full width · 1920 × 720",True)}</div>
 {paragraphs(section(review,"How projection fits together"))}
@@ -1476,13 +1484,14 @@ def page_evidence():
 <section class="glass pad" style="overflow-wrap:anywhere" id="inventory"><h2>Inside the archive</h2>
 {paragraphs(guide.split(chr(10)*2)[0])}
 {table("Evidence by category",guide,6)}
-<details class="file-list" open><summary>File inventory · 38 entries</summary>
+<details class="file-list" open><summary>Revised inventory · 43 entries</summary>
+{paragraphs(section(review,"File inventory").split(chr(10)*2)[0])}
 <div class="inventory-tools" hidden>
 <label>Find a file<input id="fileQuery" type="search" placeholder="Name or subject" autocomplete="off"></label>
 <label>File type<select id="fileType"><option value="">All files</option><option value="py">Python scripts</option><option value="md">Markdown documents</option><option value="data">Data records</option></select></label>
 <button class="cta ghost" id="clearFilter" type="button">Reset</button>
 <output id="matchCount" aria-live="polite"></output></div>
-{table("Archive inventory",section(review,"File inventory"),38)}</details>
+{table("Archive inventory",section(review,"File inventory"),43)}</details>
 {paragraphs(section(review,"What the archive establishes"))}</section>
 <section class="glass pad" id="credits"><h2>Credits and provenance</h2>
 <div class="grid c2">{"".join(credits)}</div></section>
@@ -1556,7 +1565,7 @@ langs_line = ", ".join(f"{LANG_NAME[l]} ({BASE}/{'' if l=='en' else l+'/'})" for
 llms_links = ", ".join(f"{LANG_NAME[l]}: {BASE}/{'' if l=='en' else l+'/'}llms.txt" for l in LANGS)
 MODELS_BLOCK = (
 "A-Class W177, B-Class W247, CLA C118, CLA Shooting Brake X118, GLA H247, GLB X247, GLC X253, GLE V167,\n"
-"GLS X167, E-Class W213, E-Class Coupé/Cabriolet C238/A238, CLS C257, AMG GT X290, EQA H243, EQB X243, EQC N293, V-Class/EQV W447, Sprinter W907,\n"
+"GLS X167, E-Class, E-Class Coupé/Cabriolet C238/A238, CLS C257, AMG GT X290, EQA H243, EQB X243, EQC N293, V-Class/EQV W447, Sprinter W907,\n"
 "T-Class/Citan/EQT W420.")
 
 # short label for the wireless page in the llms.txt page list (sourced from the merged nav + page title)

@@ -2,15 +2,34 @@
 
 The recovered record describes an attempt to display native Apple CarPlay across a 1920 × 720 panel. Its final report leaves the vehicle test pending. No matched stock and modified RemoteUI pair was supplied. Compatibility with European API 081 remains unknown.
 
+## Archive revisions
+
+The updated ZIP contains 43 entries with 42 distinct contents. Comparing exact paths and uncompressed SHA-256 digests found 37 unchanged files, one revised README, five additions under revisions/ and no removals. All 35 files in toolchain/, verification/ and record/ match the original. Each ZIP passed entry CRC checks. No supplied code was run.
+
+| Archive | ZIP bytes | Files | SHA-256 |
+| --- | --- | --- | --- |
+| Original | 2,428,089 | 38 | 97782aef77661683740cfd569cfafb52ea5c4c795f5ed145f23b33add21e4778 |
+| Revised | 2,468,748 | 43 | 9eebf94272c1ddec79753eb857fc1f5c43f37c7b26f63b73594a6d8e7b85ff21 |
+
+## Identifier provenance
+
+| Evidence level | Observation | Limits |
+| --- | --- | --- |
+| Measured locally | Archive sizes, file counts, CRC and SHA-256 | Checks file identity only. |
+| Recorded in source | Six Build ID and size pairs appear in the revised README. RemoteUI is listed as b131e418742c7c1b8b68b391ba5f8f4bc068a1c6 and 17,815,712 bytes. | No original ELF was available for independent measurement. |
+| Contributor-supplied · unverified | RL_NTG6_E420.502_19185AC2 appears in the revised README. | The original record lacks SoftwareVersion contents. The proposed E_STAND association remains unconfirmed. |
+
+A Build ID identifies a build artifact. An archive hash describes the ZIP bytes. Neither establishes the vehicle software release, FreshUp, API level or working fullscreen and wireless features. Keep the supplied release string outside verified build matches until a separate record links it to the same unit.
+
 ## What the archive establishes
 
 A local review of ntg6_full_package.zip found 38 entries with 37 distinct contents. All entries passed their ZIP integrity checks. Those checks cannot establish authorship, safety or vehicle compatibility. The archive attributes the material to Dr.Binary. We could not independently verify that attribution or identify a redistribution license for the collection.
 
-The inventory below describes the supplied files in archive order. Sizes refer to uncompressed bytes. This review does not reproduce code, conversation text, private identifiers or raw attachments. The project’s MIT tools are separate from the contributed material. No supplied code was executed for this review.
+The inventory below preserves the original reference numbers. Sizes refer to uncompressed bytes. This review does not reproduce code, conversation text, private identifiers or raw attachments. The project’s MIT tools are separate from the contributed material. No supplied code was executed for this review.
 
 The contributor clarified that they reconstructed the package from an archived discussion and did not develop or test it on their own hardware. They reported that the SoftwareVersion contents were unavailable in both the thread and the BR_167 diagnostic record. The exact RL_NTG6 and E_STAND remain unknown. The transcript and the verification report repeat a RemoteUI identifier and size. Both derive from the same material. No original ELF was available to measure those values independently.
 
-The Google Drive copy matched the repository ZIP byte for byte. Both files measured 2,428,089 bytes with SHA-256 97782aef77661683740cfd569cfafb52ea5c4c795f5ed145f23b33add21e4778. This establishes that the two copies examined were identical. It provides no independent evidence of installation or compatibility.
+The original Google Drive copy matched the repository ZIP byte for byte. Both files measured 2,428,089 bytes with SHA-256 97782aef77661683740cfd569cfafb52ea5c4c795f5ed145f23b33add21e4778. This establishes that the two copies examined were identical. It provides no independent evidence of installation or compatibility.
 
 ## Credits and provenance
 
@@ -21,7 +40,7 @@ The Google Drive copy matched the repository ZIP byte for byte. Both files measu
 
 ## Reading the inventory
 
-The collection has 26 Python files, nine Markdown documents including the transcript, two JSON records and one compressed HTML page. One pair of Python files is byte-identical. Multiple copies of a conversation or script do not provide independent corroboration.
+The original collection has 26 Python files, nine Markdown documents including the transcript, two JSON records and one compressed HTML page. One pair of Python files is byte-identical. Multiple copies of a conversation or script do not provide independent corroboration.
 
 | Category | Entries | What the record can show |
 | --- | --- | --- |
@@ -50,10 +69,12 @@ Both scripts calculate output fingerprints. Neither establishes what MBTools Ful
 
 ## File inventory
 
+The table follows the revised package. Rows 1–38 preserve the original numbering. Entry 2 grew from 14,030 to 20,867 bytes. Entries 39–43 are additions.
+
 | No. | File | Subject | Bytes |
 | --- | --- | --- | --- |
 | 1 | PROJECT_OVERVIEW_EN.md | Recovery notes | 6,273 |
-| 2 | README.md | Recovery notes | 14,030 |
+| 2 | README.md | Revised documentation | 20,867 |
 | 3 | REPLAY_MANIFEST.md | Recovery notes | 4,620 |
 | 4 | Conversation transcript (name redacted) | Conversation record | 2,172,770 |
 | 5 | messages_resolved.json | Conversation record | 2,330,437 |
@@ -90,6 +111,11 @@ Both scripts calculate output fingerprints. Neither establishes what MBTools Ful
 | 36 | INFORME_POR_REGION.md | Reported results | 6,981 |
 | 37 | RESUMEN_FINAL.md | Reported results | 5,994 |
 | 38 | VERIFICACION_FLASHEO.md | Reported results | 3,397 |
+| 39 | revisions/FUNCTION_ALLOCATION.md | Reference document | 18,549 |
+| 40 | revisions/REVISIONS.md | Revision history | 5,389 |
+| 41 | revisions/migrate_emmc_tables_rev2_operator.py | Unexecuted source | 15,531 |
+| 42 | revisions/patch_emmc_msg163_a_rev1_operator.py | Unexecuted source | 15,216 |
+| 43 | revisions/sysAct_patcher_v5_rev1_operator.py | Unexecuted source | 64,186 |
 
 ## Related research
 

@@ -16,6 +16,10 @@ For the 12.3″ row, a contributor reported that the Apple CarPlay window render
 
 Record FreshUp 3.7 or FreshUp 4 only when independently observed alongside a build. Keep separate rows for different panels and connection modes. Link each result to a redacted report. Mark a result replicated only after a second independent observation on the same configuration.
 
+## Contributor-supplied · unverified
+
+The [revised archive](archive-review.md#identifier-provenance) names RL_NTG6_E420.502_19185AC2 without a matching vehicle record. Keep it separate from confirmed firmware matches. Do not infer FreshUp or API level from this claim.
+
 ## European API 081 evidence
 
 | FreshUp | Stock build verified | msg139 | msg153 |
